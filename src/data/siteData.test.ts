@@ -230,7 +230,7 @@ describe('siteData catalog integrity', () => {
     expect(CONTACT_INFO.whatsappUrl).toBe('https://wa.me/919995534830');
     expect(CONTACT_INFO.fullAddress.toLowerCase()).not.toContain('pulimoodu');
     expect(CONTACT_INFO.addressLine1.toLowerCase()).not.toContain('pulimoodu');
-    expect(CONTACT_INFO.mapDirectionsUrl).toBe('https://maps.app.goo.gl/XauMLj4ZQkyad34a8');
+    expect(CONTACT_INFO.mapDirectionsUrl).toBe('https://www.google.com/maps/search/?api=1&query=Care4%20Associates%2C%20Shanum%2C%20TC-26%2F1960%2C%20GPO%20Lane%2C%20Statue%2C%20Thiruvananthapuram%20695001%2C%20Kerala%2C%20India');
   });
 
   it('ensures every category filter has at least one associated product', () => {

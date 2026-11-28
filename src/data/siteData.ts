@@ -2566,5 +2566,6 @@ export const CONTACT_INFO = {
   ],
   whatsapp: '+91 99955 34830',
   whatsappUrl: 'https://wa.me/919995534830',
-  mapDirectionsUrl: 'https://maps.app.goo.gl/XauMLj4ZQkyad34a8'
+  // Universal Maps URL: opens the web map on desktop, offers the app on mobile. The old maps.app.goo.gl short link only worked in the app.
+  mapDirectionsUrl: 'https://www.google.com/maps/search/?api=1&query=Care4%20Associates%2C%20Shanum%2C%20TC-26%2F1960%2C%20GPO%20Lane%2C%20Statue%2C%20Thiruvananthapuram%20695001%2C%20Kerala%2C%20India'
 };
