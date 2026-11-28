@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, MapPin, Mail, Phone, Smartphone } from 'lucide-react';
+import { ArrowRight, MapPin, Mail, Phone, Smartphone, MessageCircle } from 'lucide-react';
 import { CATEGORY_FILTERS, CONTACT_INFO } from '../data/siteData';
 
 interface FooterProps {
@@ -96,6 +96,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
                       {idx < CONTACT_INFO.mobiles.length - 1 && <span className="footer-sep"> | </span>}
                     </React.Fragment>
                   ))}
+                </p>
+              </div>
+
+              <div className="footer-info-row">
+                <MessageCircle size={15} className="footer-row-icon" />
+                <p className="footer-tel-text">
+                  <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    WhatsApp: {CONTACT_INFO.whatsapp}
+                  </a>
                 </p>
               </div>
 

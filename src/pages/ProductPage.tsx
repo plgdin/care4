@@ -27,7 +27,8 @@ import {
   CATEGORY_FILTERS,
   SECTION_INTROS,
   ProductCatalogCard,
-  brandColor
+  brandColor,
+  productCopyFor
 } from '../data/siteData';
 import { ProductDetailModal } from '../components/ProductDetailModal';
 import '../styles/product-page.css';
@@ -743,7 +744,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                       >
                         {product.title}
                       </h3>
-                      <p className="lb-card-desc">{product.subtitle || product.details}</p>
+                      <p className="lb-card-desc">
+                        {product.subtitle || productCopyFor(product.id)?.tagline || product.details}
+                      </p>
                     </>
                   )}
 

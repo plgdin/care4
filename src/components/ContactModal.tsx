@@ -8,7 +8,7 @@ import {
   Clock, 
   Send, 
   CheckCircle, 
-  ExternalLink 
+  MessageCircle 
 } from 'lucide-react';
 import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
@@ -256,7 +256,7 @@ ${formData.message || 'General hospitality inquiry'}`
           {/* Section Divider */}
           <div className="modal-section-divider">
             <span className="divider-line" />
-            <span className="divider-label">OR VISIT &amp; CONTACT US DIRECTLY</span>
+            <span className="divider-label">VISIT OR CONTACT US DIRECTLY</span>
             <span className="divider-line" />
           </div>
 
@@ -270,15 +270,6 @@ ${formData.message || 'General hospitality inquiry'}`
                     <h3 className="map-card-title">Location Map</h3>
                     <p className="map-card-address">Statue, Trivandrum, Kerala</p>
                   </div>
-                  <a 
-                    href={CONTACT_INFO.mapDirectionsUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="modal-directions-btn"
-                  >
-                    <span>Open in Maps</span>
-                    <ExternalLink size={14} />
-                  </a>
                 </div>
 
                 <div className="modal-map-embed">
@@ -378,6 +369,26 @@ ${formData.message || 'General hospitality inquiry'}`
                           {mob}
                         </a>
                       ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* WhatsApp */}
+                <div className="info-detail-row">
+                  <div className="detail-icon-box">
+                    <MessageCircle size={18} />
+                  </div>
+                  <div className="detail-text-box">
+                    <span className="detail-label">WhatsApp</span>
+                    <div className="modal-mobile-tags">
+                      <a
+                        href={CONTACT_INFO.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="modal-mobile-pill"
+                      >
+                        {CONTACT_INFO.whatsapp}
+                      </a>
                     </div>
                   </div>
                 </div>

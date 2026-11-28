@@ -564,7 +564,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Glass Covers & Glass Coasters',
     subtitle: '',
     details: 'glass covers and glass coasters provides a useful in-room or bathroom item for hotel guests.',
-    image: '/images/HotelAmenities.png',
+    image: '/images/glass_covers_coasters.jpg',
     category: 'Guest Amenities',
     brands: [],
     industries: [],
@@ -1586,6 +1586,92 @@ export const KITCHEN_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
       'A spiral hook mixes and kneads evenly, cutting preparation time in a busy bakery.',
       'Sturdy construction and simple controls make daily dough production reliable and repeatable.'
     ]
+  },
+  'engineering-fresh-air-exhaust': {
+    tagline: 'Smart ventilation, sustainable comfort.',
+    writeup: [
+      'High suction, low noise and energy saving, built for a smoke-free, cool and fresh kitchen.'
+    ]
+  },
+  'engineering-fryers': {
+    tagline: 'Everyday favorites, fried smarter.',
+    writeup: [
+      'Commercial fryer with precision temperature control, fast and even heating for golden, crispy and delicious frying.'
+    ]
+  },
+  'engineering-griddles': {
+    tagline: 'Even heat across every inch.',
+    writeup: [
+      'Fast and even heating with a smooth plate for perfect dosa, burger, sandwich and grill.'
+    ]
+  },
+  'engineering-ice-cube-machine': {
+    tagline: 'Chill perfect. Serve cool.',
+    writeup: [
+      'Premium automatic ice cube machine with quick freezing and pure crystal cubes for fresh, hygienic and chilled drinks.'
+    ]
+  },
+  'engineering-induction-cookers': {
+    tagline: 'Heat fast. Cook smart.',
+    writeup: [
+      'Engineered for the intense demands of commercial kitchens, delivering instant high-wattage heat directly to your cookware for rapid service and maximum energy efficiency.',
+      'Its flameless, cool-touch design keeps your back-of-house safer and cooler with precise temperature control and lower electricity bills.'
+    ]
+  },
+  'engineering-industrial-hood': {
+    tagline: 'Clear air. Clean kitchen.',
+    writeup: [
+      'Smoke and heat removal with powerful suction and stainless steel baffle filters for a fresh, hygienic kitchen any time.'
+    ]
+  },
+  'engineering-meat-mincer': {
+    tagline: 'Grind fast. Taste fresh.',
+    writeup: [
+      'Built for speed and hygiene in busy commercial kitchens, delivering consistent high-volume grinding for fresh sausages, burgers and custom blends.',
+      'Durable stainless steel construction, precision-engineered blades and easy-to-disassemble parts ensure reliable performance and effortless end-of-day cleaning.'
+    ]
+  },
+  'engineering-pizza-oven': {
+    tagline: 'Bake perfect. Every slice.',
+    writeup: [
+      'Heavy-duty pizza oven with a stone base that delivers rapid, even heat distribution for perfectly blistered crusts and consistent bakes during peak rush hours.',
+      'Built with durable stainless steel and precision temperature controls to maximise hourly throughput while retaining heat for superior energy efficiency.'
+    ]
+  },
+  'engineering-pulverizer': {
+    tagline: 'Flawless consistency.',
+    writeup: [
+      'Turn whole spices, grains and pulses into ultra-fine, aromatic powder in seconds while retaining aroma.',
+      'Ideal for commercial kitchens and food processing units.'
+    ]
+  },
+  'engineering-shawarma-machine': {
+    tagline: 'Pure heat, pure flavour.',
+    writeup: [
+      'Serve succulent, evenly roasted shawarma non-stop with high-efficiency burners and smooth 360-degree rotation that locks in flavour and juiciness.',
+      'Built with heavy-duty food-grade stainless steel, adjustable skewer distance and a removable grease tray for easy cleaning every time.'
+    ]
+  },
+  'engineering-ss-tables-sinks': {
+    tagline: 'Organized workspaces for high-speed kitchens.',
+    writeup: [
+      'Food-grade stainless steel tables and sinks engineered for heavy-duty daily preparation and effortless cleaning, resisting rust, stains and heavy impact.',
+      'Features reinforced undershelves, deep-drawn basins and smooth curved corners to keep your back-of-house organised, hygienic and compliant.'
+    ]
+  },
+  'engineering-undercounter-chillers': {
+    tagline: 'Compact chill. Everything fresh, right where you prepare.',
+    writeup: [
+      'Acts as both worktop and storage, keeping fresh ingredients chilled right at arm’s reach during peak service.',
+      'Built with food-grade stainless steel, precision digital temperature controls and energy-efficient cooling to withstand non-stop commercial shifts.'
+    ]
+  },
+  'engineering-water-cooler': {
+    tagline: 'Safe, clean, and chilled water, for every workplace.',
+    writeup: [
+      'Delivers chilled drinking water non-stop for high-footfall workplaces, schools and commercial kitchens.',
+      'Built with a food-grade stainless steel tank, rapid-cooling compressor and energy-efficient insulation for safe, refreshing water all day long.'
+    ]
   }
 };
 
@@ -1842,6 +1928,16 @@ const SPEC_OVERRIDES: Record<string, ProductHighlight[]> = {
     { label: 'Durability', value: 'Strong & long lasting — withstands heavy foot traffic' },
     { label: 'Maintenance', value: 'Easy to clean — vacuum & shampoo, no fading, no shedding' },
     { label: 'Look', value: 'Rich, elegant & neat — gives lobby and room a luxury look' }
+  ],
+  'linen-curtains': [
+    { label: 'Size', value: 'Standard — 5 ft, 7 ft, 9 ft length — custom width' },
+    { label: 'Colour', value: 'Pure White / Beige / Grey / Dark Colours' },
+    { label: 'Fabric', value: 'Cotton / Polyester Blend / Blackout — soft, smooth & breathable' },
+    { label: 'Feel', value: 'Soft & smooth — gentle drape, comfortable for guests' },
+    { label: 'Fit', value: 'Eyelet / hook / pleated — hangs neatly, no gap, full coverage' },
+    { label: 'Durability', value: 'Strong & long lasting — withstands daily hotel use & washing' },
+    { label: 'Maintenance', value: 'Easy to wash, dry & iron — no fading, no shrinking' },
+    { label: 'Look', value: 'Elegant, fresh & neat — gives room a luxury finish' }
   ],
   'linen-cushions': [
     { label: 'Size', value: 'Standard — 16×16, 18×18, 20×20 inch' },
@@ -2122,13 +2218,14 @@ const SPEC_OVERRIDES: Record<string, ProductHighlight[]> = {
     { label: 'Design', value: 'Elegant, slim & professional' }
   ],
   'engineering-dosa-plates': [
-    { label: 'Material', value: 'Heavy cast iron' },
-    { label: 'Plate Size', value: '600 mm / 750 mm / 900 mm diameter' },
-    { label: 'Heating', value: 'LPG burner assembly — as per model' },
-    { label: 'Surface', value: 'Smooth finish with even heat distribution' },
-    { label: 'Feature', value: 'Pre-seasoned, durable & easy to maintain' },
-    { label: 'Use', value: 'Hotels, restaurants, canteens & commercial kitchens' },
-    { label: 'Design', value: 'Heavy duty & professional' }
+    { label: 'Material', value: 'Cast Iron / MS — heavy duty, food grade, even heating' },
+    { label: 'Type', value: 'Round Flat / Rectangular / Square' },
+    { label: 'Size', value: 'As per customer requirements' },
+    { label: 'Thickness', value: 'Heavy thick plate — no bending, retains heat' },
+    { label: 'Power', value: 'Gas operated — works with dosa stove / burner' },
+    { label: 'Feature', value: 'Smooth surface, even heat distribution, crispy dosa, long lasting' },
+    { label: 'Use', value: 'Hotels, restaurants, canteens, fast food & dosa counters' },
+    { label: 'Design', value: 'Heavy duty, sturdy & professional — with seasoned surface' }
   ],
   'engineering-dough-kneader': [
     { label: 'Material', value: 'Stainless steel bowl with food-grade body' },
@@ -2140,6 +2237,125 @@ const SPEC_OVERRIDES: Record<string, ProductHighlight[]> = {
     { label: 'Feature', value: 'Heavy-duty motor, stainless steel bowl, easy to clean' },
     { label: 'Use', value: 'Bakeries, hotels, restaurants & commercial kitchens' },
     { label: 'Design', value: 'Sturdy, compact & professional' }
+  ],
+  'engineering-fresh-air-exhaust': [
+    { label: 'Material', value: 'Stainless steel / GI duct + heavy-duty fan — rust free, food grade' },
+    { label: 'Type', value: 'Fresh Air & Exhaust System — wall mount / roof mount / duct type' },
+    { label: 'Capacity', value: 'As per kitchen size — 1,000 CFM to 10,000 CFM — customised' },
+    { label: 'Power', value: '220 V / 440 V — high-speed motor, low noise, energy saving' },
+    { label: 'Feature', value: 'Removes smoke, heat & odour, fresh air in, SS louvers, easy cleaning' },
+    { label: 'Use', value: 'Hotels, restaurants, commercial kitchens, bakeries & canteens' },
+    { label: 'Design', value: 'Heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-fryers': [
+    { label: 'Material', value: 'Stainless steel body + SS tank — food grade, rust free' },
+    { label: 'Type', value: 'Fryer — single tank / double tank — gas / electric' },
+    { label: 'Capacity', value: '8 Ltr / 12 Ltr / 18 Ltr / 25 Ltr — as per model' },
+    { label: 'Power', value: 'Gas / 220 V — high-efficiency burner / heater, fast heating' },
+    { label: 'Feature', value: 'Quick heating, even frying, thermostat control, oil drain valve, easy cleaning' },
+    { label: 'Use', value: 'Hotels, restaurants, fast food, bakeries, snack units & canteens' },
+    { label: 'Design', value: 'Heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-griddles': [
+    { label: 'Material', value: 'Stainless steel body + heavy-duty MS / SS plate — food grade, rust free' },
+    { label: 'Type', value: 'Griddle — flat / grooved — gas / electric — counter top / free standing' },
+    { label: 'Size', value: '2 ft / 3 ft / 4 ft — as per model — custom size available' },
+    { label: 'Power', value: 'Gas / 220 V — high-efficiency burner / heater, fast & even heating' },
+    { label: 'Feature', value: 'Even heat distribution, thermostat control, oil tray, easy cleaning' },
+    { label: 'Use', value: 'Hotels, restaurants, fast food, bakeries, dosa, burger & grill units' },
+    { label: 'Design', value: 'Heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-ice-cube-machine': [
+    { label: 'Material', value: 'Stainless steel body — food grade, rust free' },
+    { label: 'Type', value: 'Ice Cube Machine — air cooled / water cooled — automatic' },
+    { label: 'Capacity', value: '25 kg / 40 kg / 60 kg / 100 kg / 150 kg per day — as per model' },
+    { label: 'Power', value: '220 V — high-efficiency compressor, fast ice making' },
+    { label: 'Feature', value: 'Automatic ice making, quick freezing, food-grade ice cubes, easy cleaning, low noise' },
+    { label: 'Use', value: 'Hotels, restaurants, cafes, bars, juice shops, bakeries & canteens' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-induction-cookers': [
+    { label: 'Material', value: 'Stainless steel body — heat resistant, easy to clean' },
+    { label: 'Type', value: 'Commercial, single burner / double burner — touch control' },
+    { label: 'Capacity', value: '2,000 W / 3,000 W / 3,500 W / 5,000 W — as per model' },
+    { label: 'Power', value: '220 V — fast heating, energy saving, precise temperature control' },
+    { label: 'Feature', value: 'Touch control, overheat protection, auto shut off, fast cooking, low noise' },
+    { label: 'Use', value: 'Hotels, restaurants, cafes, canteens, homes & cloud kitchens' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-industrial-hood': [
+    { label: 'Material', value: 'Stainless steel body — heat resistant, easy to clean' },
+    { label: 'Type', value: 'Commercial kitchen exhaust hood — wall type / island type' },
+    { label: 'Capacity', value: 'Custom size — 3 ft / 4 ft / 5 ft / 6 ft — as per kitchen' },
+    { label: 'Power', value: 'Exhaust fan / blower — powerful suction, low noise, smoke & heat removal' },
+    { label: 'Feature', value: 'SS baffle filter, oil collector tray, easy cleaning, strong suction, durable' },
+    { label: 'Use', value: 'Hotels, restaurants, cafes, canteens, bakeries & cloud kitchens' },
+    { label: 'Design', value: 'Heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-meat-mincer': [
+    { label: 'Material', value: 'Stainless steel body — food grade, easy to clean' },
+    { label: 'Type', value: 'Commercial electric mincer — heavy duty' },
+    { label: 'Capacity', value: '200 kg/hr / 300 kg/hr / 500 kg/hr — as per model' },
+    { label: 'Power', value: '220 V — high-torque motor, fast grinding, low noise' },
+    { label: 'Feature', value: 'SS blade & plates, reverse function, overload protection, fast & hygienic' },
+    { label: 'Use', value: 'Hotels, restaurants, butcher shops, supermarkets & cloud kitchens' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-pizza-oven': [
+    { label: 'Material', value: 'Stainless steel body — heat resistant' },
+    { label: 'Type', value: 'Commercial electric / gas pizza oven — single deck / double deck' },
+    { label: 'Capacity', value: '1 pizza / 2 pizza / 4 pizza — 12 inch / 16 inch — as per model' },
+    { label: 'Power', value: 'Electric 220 V / gas — high-temp heating, fast baking, even heat' },
+    { label: 'Feature', value: 'Stone base, temp control, timer, top & bottom heating, fast & crispy' },
+    { label: 'Use', value: 'Hotels, restaurants, pizza shops, cafes, bakeries & cloud kitchens' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-pulverizer': [
+    { label: 'Material', value: 'Stainless steel body & chamber — food grade, easy to clean' },
+    { label: 'Type', value: 'Commercial electric pulverizer — heavy duty' },
+    { label: 'Capacity', value: '10–15 kg/hr (dry spices) — as per model' },
+    { label: 'Power', value: '220 V — powerful motor, fast grinding, low noise' },
+    { label: 'Feature', value: 'SS grinding chamber, fine mesh options, overload protection' },
+    { label: 'Use', value: 'Hotels, restaurants, bakeries, spice & food processing units' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-ss-tables-sinks': [
+    { label: 'Material', value: 'SS 304 — food-grade stainless steel, rust proof, easy to clean' },
+    { label: 'Type', value: 'Commercial kitchen — heavy duty' },
+    { label: 'Table Size', value: '3 ft / 4 ft / 5 ft / 6 ft — with undershelf, as per model' },
+    { label: 'Sink Size', value: 'Single sink / double sink / three sink — deep bowl, as per model' },
+    { label: 'Feature', value: 'Sturdy legs, adjustable bullet feet, splash back, drain board, heavy-duty frame' },
+    { label: 'Use', value: 'Hotels, restaurants, commercial kitchens, canteens, bakeries & food processing units' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-undercounter-chillers': [
+    { label: 'Material', value: 'SS 304 — food-grade stainless steel, rust proof, easy to clean' },
+    { label: 'Type', value: 'Commercial kitchen — storage + work top' },
+    { label: 'Size', value: '3 ft / 4 ft / 5 ft / 6 ft — 2 door / 3 door / 4 door, as per model' },
+    { label: 'Capacity', value: '200 Ltr / 300 Ltr / 400 Ltr / 550 Ltr — as per model' },
+    { label: 'Temperature', value: '0°C to 8°C — digital temperature controller, auto defrost' },
+    { label: 'Feature', value: 'Heavy-duty compressor, work top, undershelf, adjustable shelves, lockable door' },
+    { label: 'Use', value: 'Hotels, restaurants, bakeries, cafes, canteens & commercial kitchens' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-vegetable-cutter': [
+    { label: 'Material', value: 'SS 304 — food-grade stainless steel, rust proof, easy to clean' },
+    { label: 'Type', value: 'Commercial kitchen — electric' },
+    { label: 'Capacity', value: '200 kg/hr / 300 kg/hr / 500 kg/hr — as per model' },
+    { label: 'Power', value: '0.5 HP / 1 HP — 230 V, single phase — as per model' },
+    { label: 'Feature', value: 'Multi-cutting blades, slicing, dicing, shredding, heavy-duty motor, safety switch' },
+    { label: 'Use', value: 'Hotels, restaurants, canteens, bakeries, mess & commercial kitchens' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
+  ],
+  'engineering-water-cooler': [
+    { label: 'Material', value: 'SS 304 — food-grade stainless steel, rust proof, easy to clean' },
+    { label: 'Type', value: 'Water Cooler — commercial — storage type / instant type' },
+    { label: 'Capacity', value: '20 Ltr / 40 Ltr / 80 Ltr / 120 Ltr / 150 Ltr — as per model' },
+    { label: 'Cooling', value: 'Fast cooling compressor, chilled water 8°C to 12°C' },
+    { label: 'Power', value: '230 V, single phase — as per model' },
+    { label: 'Feature', value: 'SS tank, heavy-duty compressor, tap, drain, auto cut-off, safety' },
+    { label: 'Use', value: 'Hotels, restaurants, offices, schools, hospitals, factories & commercial spaces' },
+    { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
   ]
 };
 
@@ -2346,10 +2562,10 @@ export const CONTACT_INFO = {
   ],
   mobiles: [
     '+91 99954 65830',
-    '+91 98470 11830',
-    '+91 99959 11830',
-    '+91 93491 98950'
+    '+91 98470 11830'
   ],
+  whatsapp: '+91 99955 34830',
+  whatsappUrl: 'https://wa.me/919995534830',
   mapEmbedUrl: 'https://maps.google.com/maps?q=Care4+Associates,+GPO+Lane,+Statue,+Thiruvananthapuram,+Kerala+695001&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  mapDirectionsUrl: 'https://www.google.com/maps/search/Care4+Associates,+GPO+Lane,+Statue,+Thiruvananthapuram,+Kerala+695001'
+  mapDirectionsUrl: 'https://maps.app.goo.gl/XauMLj4ZQkyad34a8'
 };
