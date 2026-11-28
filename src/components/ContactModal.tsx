@@ -8,7 +8,8 @@ import {
   Clock, 
   Send, 
   CheckCircle, 
-  MessageCircle 
+  MessageCircle,
+  ExternalLink
 } from 'lucide-react';
 import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
@@ -270,19 +271,21 @@ ${formData.message || 'General hospitality inquiry'}`
                     <h3 className="map-card-title">Location Map</h3>
                     <p className="map-card-address">Statue, Trivandrum, Kerala</p>
                   </div>
+                  <a 
+                    href={CONTACT_INFO.mapDirectionsUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="modal-directions-btn"
+                  >
+                    <span>Google Maps Location</span>
+                    <ExternalLink size={14} />
+                  </a>
                 </div>
 
                 <div className="modal-map-embed">
-                  <iframe
-                    title="Care 4 Associates Location"
-                    src={CONTACT_INFO.mapEmbedUrl}
-                    width="100%"
-                    height="270"
-                    style={{ border: 0 }}
-                    allowFullScreen={false}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
+                  <MapPin size={26} className="modal-map-embed-icon" />
+                  <span className="modal-map-embed-title">{CONTACT_INFO.company}</span>
+                  <span className="modal-map-embed-address">{CONTACT_INFO.fullAddress}</span>
                 </div>
               </div>
             </div>
@@ -757,13 +760,29 @@ ${formData.message || 'General hospitality inquiry'}`
         .modal-map-embed {
           flex: 1;
           min-height: 250px;
-          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          padding: 24px;
+          text-align: center;
+          background: linear-gradient(135deg, #eff6ff, #f8fafc);
         }
-        .modal-map-embed iframe {
-          display: block;
-          width: 100%;
-          height: 100%;
-          min-height: 250px;
+        .modal-map-embed-icon {
+          color: var(--color-primary);
+        }
+        .modal-map-embed-title {
+          font-family: var(--font-heading);
+          font-size: 14px;
+          font-weight: 700;
+          color: var(--color-navy-dark);
+        }
+        .modal-map-embed-address {
+          font-family: var(--font-body);
+          font-size: 12px;
+          color: #64748b;
+          max-width: 300px;
         }
 
         /* Right: Contact Information */

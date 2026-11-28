@@ -2566,6 +2566,5 @@ export const CONTACT_INFO = {
   ],
   whatsapp: '+91 99955 34830',
   whatsappUrl: 'https://wa.me/919995534830',
-  mapEmbedUrl: 'https://maps.google.com/maps?q=Care4+Associates,+GPO+Lane,+Statue,+Thiruvananthapuram,+Kerala+695001&t=&z=16&ie=UTF8&iwloc=&output=embed',
   mapDirectionsUrl: 'https://maps.app.goo.gl/XauMLj4ZQkyad34a8'
 };

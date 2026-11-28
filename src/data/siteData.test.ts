@@ -230,7 +230,7 @@ describe('siteData catalog integrity', () => {
     expect(CONTACT_INFO.whatsappUrl).toBe('https://wa.me/919995534830');
     expect(CONTACT_INFO.fullAddress.toLowerCase()).not.toContain('pulimoodu');
     expect(CONTACT_INFO.addressLine1.toLowerCase()).not.toContain('pulimoodu');
-    expect(CONTACT_INFO.mapEmbedUrl.toLowerCase()).not.toContain('pulimoodu');
+    expect(CONTACT_INFO.mapDirectionsUrl).toBe('https://maps.app.goo.gl/XauMLj4ZQkyad34a8');
   });
 
   it('ensures every category filter has at least one associated product', () => {
