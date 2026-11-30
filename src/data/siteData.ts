@@ -83,7 +83,7 @@ export const CATEGORIES_DATA: CategoryItem[] = [
     id: 'kitchen-utensils',
     title: 'Kitchen Utensils',
     subtitle: 'Heavy-gauge commercial cookware, chef knives & prep tools.',
-    image: '/images/pradeep_catering_degchis.jpg'
+    image: '/images/kitchen_utensils_category.jpg'
   },
   {
     id: 'housekeeping',
@@ -729,7 +729,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Commercial Roll-Top Chafing Dishes & Buffet Stations',
     subtitle: '',
     details: 'commercial roll-top chafing dishes and buffet stations supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/pradeep_catering_degchis.jpg',
+    image: '/images/pradeep_chafing_dishes.jpg',
     category: 'Kitchen Utensils',
     brands: ['Pradeep'],
     industries: [],
