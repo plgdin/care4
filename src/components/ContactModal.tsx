@@ -492,8 +492,8 @@ ${formData.message || 'General hospitality inquiry'}`
           background: #ffffff;
           border-radius: 24px;
           width: 100%;
-          max-width: 920px;
-          max-height: 90vh;
+          max-width: 1120px;
+          max-height: 92vh;
           position: relative;
           box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
           display: flex;
@@ -705,7 +705,7 @@ ${formData.message || 'General hospitality inquiry'}`
           display: flex;
           align-items: center;
           justify-content: center;
-          background: #25d366;
+          background: var(--color-accent-red);
           color: #ffffff;
           padding: 11px 20px;
           border-radius: 8px;
@@ -716,7 +716,7 @@ ${formData.message || 'General hospitality inquiry'}`
           transition: background 0.15s ease;
         }
         .btn-contact-whatsapp:hover {
-          background: #1ebd5a;
+          background: var(--color-accent-red-hover);
         }
         .btn-contact-email {
           display: flex;
@@ -828,21 +828,21 @@ ${formData.message || 'General hospitality inquiry'}`
           display: block;
         }
         .detail-icon-whatsapp {
-          background: #dcfce7;
-          color: #16a34a;
-          border-color: #bbf7d0;
+          background: #fef2f2;
+          color: var(--color-accent-red);
+          border-color: #fecaca;
         }
         .modal-whatsapp-pill {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background: #f0fdf4 !important;
-          color: #15803d !important;
-          border-color: #bbf7d0 !important;
+          background: #fff5f5 !important;
+          color: var(--color-accent-red) !important;
+          border-color: #fecaca !important;
           font-weight: 600;
         }
         .modal-whatsapp-pill:hover {
-          background: #dcfce7 !important;
+          background: #fee2e2 !important;
         }
         .info-socials-row {
           padding-top: 8px;

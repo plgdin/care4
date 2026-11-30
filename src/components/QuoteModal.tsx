@@ -390,7 +390,7 @@ ${formData.message || 'General catalog quotation'}`
           align-items: center;
           justify-content: center;
           gap: 8px;
-          background: #25d366;
+          background: var(--color-accent-red);
           color: #ffffff;
           padding: 12px 20px;
           border-radius: var(--radius-xs);
@@ -401,7 +401,7 @@ ${formData.message || 'General catalog quotation'}`
           transition: background var(--transition-fast);
         }
         .btn-modal-whatsapp:hover {
-          background: #1ebd5a;
+          background: var(--color-accent-red-hover);
         }
         .btn-modal-email {
           display: flex;
