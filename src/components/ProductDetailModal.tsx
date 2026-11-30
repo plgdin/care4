@@ -48,7 +48,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   // Brand-free ranges: no brand pills, no product catalogues.
   const isGenericRange = ['Linen', 'Guest Amenities', 'Kitchen Equipments'].includes(product.category);
-  const copyDetail = isGenericRange ? productCopyFor(product.id) : null;
+  // Client-supplied tagline + write-up (brand-free ranges and Cleaning Chemicals).
+  const copyDetail = productCopyFor(product.id);
 
   // Retrieved detail strip, or an honest fallback built from the card itself
   const specSheet: ProductDetailInfo =
@@ -177,6 +178,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </>
             ) : (
               <>
+                {copyDetail && (
+                  <div className="pdm-writeup-section">
+                    <div className="pdm-hl-head">
+                      <FileText size={18} className="pdm-hl-ico" />
+                      <span>Overview &amp; Benefits</span>
+                    </div>
+                    <ul className="pdm-writeup-list">
+                      {copyDetail.writeup.map((line, idx) => (
+                        <li key={idx}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 {/* Product Highlights */}
                 <div className="pdm-highlights-section">
                   <div className="pdm-hl-head">

@@ -256,7 +256,7 @@ describe('siteData catalog integrity', () => {
       }
     }
 
-    expect(Object.keys(KITCHEN_PRODUCT_DETAILS).length).toBe(23);
+    expect(Object.keys(KITCHEN_PRODUCT_DETAILS).length).toBe(24);
     expect(Object.keys(GUEST_PRODUCT_DETAILS).length).toBe(guest.length);
     for (const detail of Object.values({ ...KITCHEN_PRODUCT_DETAILS, ...GUEST_PRODUCT_DETAILS })) {
       expect(detail.tagline.trim()).toBeTruthy();

@@ -223,12 +223,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           {/* Featured Turnkey Kitchens & Consultation Banner */}
           <div className="offer-turnkey-feature">
             <div className="turnkey-feature-left">
-              <div className="turnkey-badge">PROJECT SUPPLY &amp; CONSULTATION</div>
+              <div className="turnkey-badge">PROJECT SUPPLY &amp; EXPERT CONSULTATION</div>
               <h3 className="turnkey-title">
                 We Don't Just Supply Equipment, We Build Kitchens that Perform.
               </h3>
               <p className="turnkey-text">
-                Planning a new hotel, resort, cloud kitchen, or restaurant? Our team helps you get it right — layout planning, equipment sizing, and budgeting for your space — then supplies everything from a single teaspoon to a complete commercial kitchen, backed by dependable after-sales support.
+                Planning a new hotel, resort, cloud kitchen, or restaurant? Through our{' '}
+                <strong className="turnkey-highlight-word">Expert Consultation</strong>, our team helps you get layout planning, equipment sizing, and budgeting right — then delivers complete{' '}
+                <strong className="turnkey-highlight-word">Project Supply</strong> from a single teaspoon to a full commercial kitchen, backed by dependable after-sales support.
               </p>
             </div>
             <div className="turnkey-feature-right">
@@ -576,12 +578,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
         }
         .offer-card-highlight:hover {
-          box-shadow: 0 8px 24px rgba(217, 27, 42, 0.2);
+          box-shadow: 0 12px 28px rgba(217, 27, 42, 0.24);
+          border-color: var(--color-red-alt);
         }
         .offer-card-highlight {
-          border-left: 4px solid var(--color-red-alt);
-          background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
-          box-shadow: 0 4px 18px rgba(217, 27, 42, 0.14);
+          border: 1.5px solid rgba(217, 27, 42, 0.35);
+          border-left: 5px solid var(--color-red-alt);
+          background: linear-gradient(145deg, #fff5f5 0%, #ffffff 65%, #f0f6ff 100%);
+          box-shadow: 0 8px 24px rgba(217, 27, 42, 0.14);
+        }
+        .offer-card-highlight .offer-card-title {
+          color: var(--color-red-alt);
+          font-weight: 800;
         }
         .offer-card-top {
           display: flex;
@@ -618,11 +626,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 0.08em;
-          color: var(--color-navy-deep);
-          background: rgba(2, 52, 141, 0.08);
-          padding: 4px 10px;
+          color: #ffffff;
+          background: linear-gradient(135deg, var(--color-red-alt) 0%, #b51522 100%);
+          padding: 5px 12px;
           border-radius: var(--radius-full);
           text-transform: uppercase;
+          box-shadow: 0 3px 10px rgba(217, 27, 42, 0.28);
         }
         .offer-card-content {
           display: flex;
@@ -661,10 +670,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           font-family: var(--font-inter);
           font-size: 12px;
           font-weight: 800;
-          letter-spacing: 0.14em;
+          letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #fca5a5;
-          margin-bottom: 12px;
+          color: #ffffff;
+          background: linear-gradient(135deg, var(--color-red-alt) 0%, #b51522 100%);
+          padding: 6px 14px;
+          border-radius: var(--radius-full);
+          margin-bottom: 14px;
+          box-shadow: 0 4px 14px rgba(217, 27, 42, 0.35);
+        }
+        .turnkey-highlight-word {
+          color: #fde047;
+          font-weight: 700;
         }
         .turnkey-title {
           font-family: var(--font-heading), var(--font-inter), sans-serif;

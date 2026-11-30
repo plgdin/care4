@@ -88,7 +88,7 @@ Sent via Care4 Associates Web Portal`
 *Requirements:*
 ${formData.message || 'General catalog quotation'}`
     );
-    return `https://wa.me/919995911830?text=${text}`;
+    return `${CONTACT_INFO.whatsappUrl}?text=${text}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -128,7 +128,7 @@ ${formData.message || 'General catalog quotation'}`
                 rel="noopener noreferrer" 
                 className="btn-modal-whatsapp"
               >
-                Chat on WhatsApp (+91 99959 11830)
+                Chat on WhatsApp ({CONTACT_INFO.whatsapp})
               </a>
               <a 
                 href={generateMailtoUrl()} 

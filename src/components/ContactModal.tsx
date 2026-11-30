@@ -8,7 +8,6 @@ import {
   Clock, 
   Send, 
   CheckCircle, 
-  MessageCircle,
   ExternalLink
 } from 'lucide-react';
 import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
@@ -89,7 +88,7 @@ Sent via Care4 Associates Web Portal`
 *Message:*
 ${formData.message || 'General hospitality inquiry'}`
     );
-    return `https://wa.me/919995911830?text=${text}`;
+    return `${CONTACT_INFO.whatsappUrl}?text=${text}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -153,7 +152,7 @@ ${formData.message || 'General hospitality inquiry'}`
                     rel="noopener noreferrer" 
                     className="btn-contact-whatsapp"
                   >
-                    Chat on WhatsApp (+91 99959 11830)
+                    Chat on WhatsApp ({CONTACT_INFO.whatsapp})
                   </a>
                   <a 
                     href={generateMailtoUrl()} 
@@ -283,9 +282,14 @@ ${formData.message || 'General hospitality inquiry'}`
                 </div>
 
                 <div className="modal-map-embed">
-                  <MapPin size={26} className="modal-map-embed-icon" />
-                  <span className="modal-map-embed-title">{CONTACT_INFO.company}</span>
-                  <span className="modal-map-embed-address">{CONTACT_INFO.fullAddress}</span>
+                  <iframe
+                    src={CONTACT_INFO.mapEmbedUrl}
+                    title={`${CONTACT_INFO.company} Location Map`}
+                    className="modal-map-iframe"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
                 </div>
               </div>
             </div>
@@ -378,8 +382,10 @@ ${formData.message || 'General hospitality inquiry'}`
 
                 {/* WhatsApp */}
                 <div className="info-detail-row">
-                  <div className="detail-icon-box">
-                    <MessageCircle size={18} />
+                  <div className="detail-icon-box detail-icon-whatsapp" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                    </svg>
                   </div>
                   <div className="detail-text-box">
                     <span className="detail-label">WhatsApp</span>
@@ -388,9 +394,12 @@ ${formData.message || 'General hospitality inquiry'}`
                         href={CONTACT_INFO.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="modal-mobile-pill"
+                        className="modal-mobile-pill modal-whatsapp-pill"
                       >
-                        {CONTACT_INFO.whatsapp}
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+                        </svg>
+                        <span>{CONTACT_INFO.whatsapp}</span>
                       </a>
                     </div>
                   </div>
@@ -407,6 +416,54 @@ ${formData.message || 'General hospitality inquiry'}`
                       Monday – Saturday: 9:00 AM – 6:30 PM<br />
                       <span className="text-closed">Sunday: Closed</span>
                     </p>
+                  </div>
+                </div>
+
+                {/* Social Media Links */}
+                <div className="info-detail-row info-socials-row">
+                  <div className="detail-text-box">
+                    <span className="detail-label">Connect With Us</span>
+                    <div className="modal-social-links">
+                      <a
+                        href="https://www.linkedin.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                        className="modal-social-btn modal-social-linkedin"
+                        title="LinkedIn"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
+                        </svg>
+                        <span>LinkedIn</span>
+                      </a>
+                      <a
+                        href="https://www.facebook.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Facebook"
+                        className="modal-social-btn modal-social-facebook"
+                        title="Facebook"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+                        </svg>
+                        <span>Facebook</span>
+                      </a>
+                      <a
+                        href="https://www.instagram.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                        className="modal-social-btn modal-social-instagram"
+                        title="Instagram"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                        </svg>
+                        <span>Instagram</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -759,31 +816,66 @@ ${formData.message || 'General hospitality inquiry'}`
         }
         .modal-map-embed {
           flex: 1;
-          min-height: 250px;
+          min-height: 280px;
           display: flex;
-          flex-direction: column;
+          background: #e2e8f0;
+        }
+        .modal-map-iframe {
+          width: 100%;
+          height: 100%;
+          min-height: 280px;
+          border: 0;
+          display: block;
+        }
+        .detail-icon-whatsapp {
+          background: #dcfce7;
+          color: #16a34a;
+          border-color: #bbf7d0;
+        }
+        .modal-whatsapp-pill {
+          display: inline-flex;
           align-items: center;
-          justify-content: center;
-          gap: 10px;
-          padding: 24px;
-          text-align: center;
-          background: linear-gradient(135deg, #eff6ff, #f8fafc);
+          gap: 6px;
+          background: #f0fdf4 !important;
+          color: #15803d !important;
+          border-color: #bbf7d0 !important;
+          font-weight: 600;
         }
-        .modal-map-embed-icon {
-          color: var(--color-primary);
+        .modal-whatsapp-pill:hover {
+          background: #dcfce7 !important;
         }
-        .modal-map-embed-title {
-          font-family: var(--font-heading);
-          font-size: 14px;
-          font-weight: 700;
-          color: var(--color-navy-dark);
+        .info-socials-row {
+          padding-top: 8px;
+          border-top: 1px dashed #e2e8f0;
         }
-        .modal-map-embed-address {
+        .modal-social-links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: 6px;
+        }
+        .modal-social-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border-radius: 8px;
           font-family: var(--font-body);
           font-size: 12px;
-          color: #64748b;
-          max-width: 300px;
+          font-weight: 600;
+          text-decoration: none;
+          border: 1px solid #e2e8f0;
+          background: #ffffff;
+          color: var(--color-navy-dark);
+          transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
         }
+        .modal-social-btn:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+        }
+        .modal-social-linkedin { color: #0a66c2; border-color: #bfdbfe; background: #eff6ff; }
+        .modal-social-facebook { color: #1877f2; border-color: #bfdbfe; background: #eff6ff; }
+        .modal-social-instagram { color: #e1306c; border-color: #fbcfe8; background: #fdf2f8; }
 
         /* Right: Contact Information */
         .modal-info-card {

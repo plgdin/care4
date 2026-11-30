@@ -1057,9 +1057,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'chemicals-diversey',
     title: 'Professional Cleaning Concentrates',
-    subtitle: '',
-    details: 'professional cleaning concentrates is used for routine cleaning and hygiene tasks in hospitality and food-service spaces.',
-    image: '/images/cleaning_concentrates.png',
+    subtitle: 'Building a safer & healthier world through sustainable innovation…',
+    details: 'Biological, enzyme-based, and plant-derived eco-friendly cleaning lines for commercial kitchens, hospitality, healthcare, and facility management across India.',
+    image: '/images/chemicals_diversey.jpg',
     category: 'Cleaning Chemicals',
     brands: ['Diversey'],
     industries: [],
@@ -1068,22 +1068,22 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'chemicals-sac',
     title: 'Commercial Hygiene Chemicals',
-    subtitle: '',
-    details: 'commercial hygiene chemicals is used for routine cleaning and hygiene tasks in hospitality and food-service spaces.',
-    image: '/images/image__cleaning_chemicals__b85bdd2d.webp',
+    subtitle: 'Provide Innovative Solutions, to satisfy Customer needs…',
+    details: 'Commercial housekeeping, healthcare infection-control, and industrial cleaning solutions, offering a budget-friendly domestic alternative to multinational brands.',
+    image: '/images/chemicals_sac.jpg',
     category: 'Cleaning Chemicals',
     brands: ['SAC'],
     industries: [],
     factors: []
   },
   {
-    id: 'chemicals-sdb-biotic',
+    id: 'chemicals-biotic',
     title: 'Eco-Enzyme & Kitchen Hygiene Concentrates',
-    subtitle: '',
-    details: 'eco-enzyme and kitchen hygiene concentrates is used for routine cleaning and hygiene tasks in hospitality and food-service spaces.',
-    image: '/images/eco_enzyme_kitchen_hygiene_concentrates.png',
+    subtitle: 'Creating Culture for Greener Environment...',
+    details: '100% enzyme-based, eco-safe range of housekeeping products that deliver high performance without toxic residues — ideal for homes, offices, and hospitality sectors.',
+    image: '/images/chemicals_biotic.jpg',
     category: 'Cleaning Chemicals',
-    brands: ['SDB Biotic'],
+    brands: ['Biotic'],
     industries: [],
     factors: []
   },
@@ -1638,6 +1638,13 @@ export const KITCHEN_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
       'Built with durable stainless steel and precision temperature controls to maximise hourly throughput while retaining heat for superior energy efficiency.'
     ]
   },
+  'engineering-planetary-mixer': {
+    tagline: 'Mix with precision. Whip with power.',
+    writeup: [
+      'Heavy-duty commercial planetary mixer engineered for bakeries, hotels and restaurants — effortlessly kneading dough, whipping cream and blending batters.',
+      'Built with a food-grade stainless steel bowl, safety guard, multi-speed gear drive and three interchangeable attachments (whisk, flat beater and dough hook).'
+    ]
+  },
   'engineering-pulverizer': {
     tagline: 'Flawless consistency.',
     writeup: [
@@ -1765,12 +1772,42 @@ export const SECTION_INTROS: Record<string, { tagline: string; writeup: string }
   }
 };
 
-/** Copy for the brand-free ranges: Linen, Guest Amenities and Kitchen Equipments. */
+/* ── Cleaning Chemicals: client tagline + write-up per brand ────────────── */
+export const CHEMICAL_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
+  'chemicals-diversey': {
+    tagline: 'Building a safer & healthier world through sustainable innovation…',
+    writeup: [
+      'Diversey India offers biological, enzyme-based, and plant-derived eco-friendly cleaning lines for commercial kitchens, hospitality, healthcare, and facility management across India.',
+      'Lower Cost-in-Use: Ultra-concentrated formulas and precision dosing eliminate chemical wastage and reduce per-litre cleaning costs.',
+      'Enhanced Staff Safety: Colour-coded, numbered labels and closed-loop dispensers prevent dilution errors and minimize chemical exposure.',
+      'Full Audit Compliance: Backed by complete MSDS / TDS documentation to meet FSSAI, HACCP, and healthcare hygiene standards.',
+      'Surface & Asset Protection: pH-balanced, material-safe formulations prevent corrosion on stainless steel, stone floors, and plumbing.'
+    ]
+  },
+  'chemicals-sac': {
+    tagline: 'Provide Innovative Solutions, to satisfy Customer needs…',
+    writeup: [
+      'SAC Chemicals (Surfactants And Allied Chemicals Pvt. Ltd.) is a leading manufacturer of commercial housekeeping, healthcare infection-control, and industrial cleaning solutions.',
+      'Offers a comprehensive, budget-friendly domestic alternative to multinational brands across housekeeping, kitchen, laundry, stone care, and disinfection.'
+    ]
+  },
+  'chemicals-biotic': {
+    tagline: 'Creating Culture for Greener Environment...',
+    writeup: [
+      'Biotic offers a 100% enzyme-based, eco-safe range of housekeeping products that deliver high performance without toxic residues — ideal for homes, offices, and hospitality sectors.',
+      'Effectively removes dirt, stains, grease, and odours using natural enzymes; biodegradable and non-toxic with zero water or soil contamination.',
+      'Improves indoor air quality with natural fragrance, reduces allergic reactions and chemical sensitivities, and supports green building certifications.'
+    ]
+  }
+};
+
+/** Copy for the brand-free ranges and Cleaning Chemicals. */
 export function productCopyFor(productId: string): LinenProductDetail | null {
   return (
     LINEN_PRODUCT_DETAILS[productId] ??
     GUEST_PRODUCT_DETAILS[productId] ??
     KITCHEN_PRODUCT_DETAILS[productId] ??
+    CHEMICAL_PRODUCT_DETAILS[productId] ??
     null
   );
 }
@@ -2310,6 +2347,16 @@ const SPEC_OVERRIDES: Record<string, ProductHighlight[]> = {
     { label: 'Use', value: 'Hotels, restaurants, pizza shops, cafes, bakeries & cloud kitchens' },
     { label: 'Design', value: 'Compact, heavy duty, sturdy & professional — with premium finish' }
   ],
+  'engineering-planetary-mixer': [
+    { label: 'Material', value: 'Stainless steel bowl & safety guard — food grade, easy to clean' },
+    { label: 'Type', value: 'Commercial planetary mixer — heavy duty, 3-speed gear drive' },
+    { label: 'Capacity', value: '10 Ltr / 20 Ltr / 30 Ltr / 40 Ltr — as per model' },
+    { label: 'Attachments', value: 'Stainless steel wire whisk, flat beater & spiral dough hook' },
+    { label: 'Power', value: '220 V AC, 50 Hz — high-torque motor, low noise' },
+    { label: 'Feature', value: 'Safety bowl guard, thermal overload protection, uniform mixing, easy cleaning' },
+    { label: 'Use', value: 'Bakeries, hotels, restaurants, pastry shops & commercial kitchens' },
+    { label: 'Design', value: 'Heavy duty, sturdy & professional — with premium finish' }
+  ],
   'engineering-pulverizer': [
     { label: 'Material', value: 'Stainless steel body & chamber — food grade, easy to clean' },
     { label: 'Type', value: 'Commercial electric pulverizer — heavy duty' },
@@ -2446,8 +2493,29 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
       else if (/floor machines/.test(title)) specs = [{ label: 'Motor', value: '1.5 HP single-disc motor' }, { label: 'Brush diameter', value: '17 in (430 mm)' }, { label: 'Speed', value: '175 rpm' }, { label: 'Supply', value: '230 V AC, 50 Hz' }];
       else specs = [{ label: 'Material', value: 'ABS plastic housing' }, { label: 'Power', value: '1,200 W' }, { label: 'Supply', value: '230 V AC, 50 Hz' }, { label: 'Packing', value: '1 unit per carton' }];
     } else if (product.category === 'Cleaning Chemicals') {
-      const cleaner = /biotic/.test(title) ? 'Enzyme-based kitchen degreaser' : /sac/.test(title) ? 'Neutral floor and surface cleaner' : 'Multi-purpose detergent cleaner';
-      specs = [{ label: 'Product type', value: cleaner }, { label: 'Appearance', value: 'Liquid concentrate' }, { label: 'Pack size', value: '5 L HDPE can' }, { label: 'Dilution (draft)', value: 'General cleaning: 1:100; heavy soil: 1:20' }, { label: 'Safety', value: 'Use PPE and follow the manufacturer label' }];
+      if (product.id === 'chemicals-diversey') {
+        specs = [
+          { label: 'Product Portfolio', value: 'Cleaning Tools, Equipments, Fabric Care, Floor Care, House Keeping Solutions, Infection Prevention, Kitchen Care, Personal Care, Pest Management Services' },
+          { label: 'Formulation', value: 'Biological, enzyme-based & plant-derived ultra-concentrates' },
+          { label: 'Dosing & Safety', value: 'Colour-coded numbered labels & closed-loop dispensers' },
+          { label: 'Compliance', value: 'Full MSDS / TDS documentation (FSSAI, HACCP & healthcare standards)' },
+          { label: 'Surface Safety', value: 'pH-balanced, material-safe for stainless steel, stone floors & plumbing' }
+        ];
+      } else if (product.id === 'chemicals-sac') {
+        specs = [
+          { label: 'Product Portfolio', value: 'Bleaching Agents, Carpet & Upholstery Care, Carwash Shampoo, Detergents, EPND & Silver Care, Floor Cleaning & Disinfection, Food Source Disinfection, Room Fresheners, Glass Cleaners, Hand Wash, Heavy Metal & Stain Removers, Hoods Cleaning, Insect Control, Machine Dishwashing, Natural Stone Care, Neutralising Agents, Rest Room & Shop Floor Cleaning, Softeners, Surface & Utensil Cleaners, Whitening Agents' },
+          { label: 'Range', value: '24+ specialized commercial housekeeping, healthcare & industrial solutions' },
+          { label: 'Value', value: 'Budget-friendly domestic alternative to multinational brands' },
+          { label: 'Safety', value: 'Use PPE and follow the manufacturer label' }
+        ];
+      } else {
+        specs = [
+          { label: 'Product Portfolio', value: 'Bath Room Cleaner & Sanitizer, Degreasing Solution, Descaling Solutions, Dish Washer, Floor Cleaner & Sanitizer, Furniture Polish, Glass Cleaner, Laundry Liquid Detergents, Liquid Hand Wash, Multipurpose Cleaner, Organic Air Freshener, Stain Remover, Stainless Steel Polish, Toilet Bowl Cleaner' },
+          { label: 'Formulation', value: '100% enzyme-based, biodegradable & non-toxic — zero toxic residues' },
+          { label: 'Key Benefits', value: 'Removes grease & odours naturally; zero water/soil contamination; improves indoor air quality' },
+          { label: 'Certifications', value: 'Certified by global safety & hygiene standards; supports green building certifications' }
+        ];
+      }
     } else {
       const engineeringSpecs: Record<string, ProductHighlight[]> = {
         'engineering-commercial-gas-ranges': [{ label: 'Burners', value: '4 × 6 kW open burners' }, { label: 'Gas input', value: '24 kW total; LPG/PNG jet options' }, { label: 'Dimensions', value: '800 × 700 × 850 mm' }, { label: 'Construction', value: '304 stainless-steel worktop' }],
@@ -2566,6 +2634,7 @@ export const CONTACT_INFO = {
   ],
   whatsapp: '+91 99955 34830',
   whatsappUrl: 'https://wa.me/919995534830',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Care4+Associates,+GPO+Lane,+Statue,+Thiruvananthapuram,+Kerala+695001&t=&z=16&ie=UTF8&iwloc=&output=embed',
   // Universal Maps URL: opens the web map on desktop, offers the app on mobile. The old maps.app.goo.gl short link only worked in the app.
   mapDirectionsUrl: 'https://www.google.com/maps/search/?api=1&query=Care4%20Associates%2C%20Shanum%2C%20TC-26%2F1960%2C%20GPO%20Lane%2C%20Statue%2C%20Thiruvananthapuram%20695001%2C%20Kerala%2C%20India'
 };
