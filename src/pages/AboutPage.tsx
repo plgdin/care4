@@ -3,7 +3,10 @@ import {
   ArrowRight, 
   Truck, 
   Users,
-  Award
+  Award,
+  PackageCheck,
+  Ruler,
+  Headphones
 } from 'lucide-react';
 import { 
   ABOUT_STATS, 
@@ -195,46 +198,64 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           </div>
 
           <div className="offer-cards-grid">
-            {WHAT_WE_OFFER.map((item) => {
-              const isHighlight = item.number === '5' || item.number === '6';
-              return (
-                <div 
-                  key={item.number} 
-                  className={`offer-card ${isHighlight ? 'offer-card-highlight' : ''}`}
-                >
-                  <div className="offer-card-top">
-                    <span className="offer-check-mark">✓</span>
-                    <span className="offer-number-doodle">{item.number}</span>
-                    {isHighlight && (
-                      <span className="offer-badge-tag">
-                        {item.number === '5' ? 'PROJECT SUPPLY' : 'EXPERT CONSULTATION'}
-                      </span>
-                    )}
-                  </div>
-                  <div className="offer-card-content">
-                    <h3 className="offer-card-title">{item.title}</h3>
-                    <p className="offer-card-desc">{item.description}</p>
-                  </div>
+            {WHAT_WE_OFFER.map((item) => (
+              <div key={item.number} className="offer-card">
+                <div className="offer-card-top">
+                  <span className="offer-check-mark">✓</span>
+                  <span className="offer-number-doodle">{item.number}</span>
                 </div>
-              );
-            })}
+                <div className="offer-card-content">
+                  <h3 className="offer-card-title">{item.title}</h3>
+                  <p className="offer-card-desc">{item.description}</p>
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Featured Turnkey Kitchens & Consultation Banner */}
           <div className="offer-turnkey-feature">
             <div className="turnkey-feature-left">
-              <div className="turnkey-badge">PROJECT SUPPLY &amp; EXPERT CONSULTATION</div>
               <h3 className="turnkey-title">
-                We Don't Just Supply Equipment, We Build Kitchens that Perform.
+                We Don't Just Supply Equipment —{' '}
+                <span className="turnkey-title-accent">We Build Kitchens that Perform.</span>
               </h3>
               <p className="turnkey-text">
                 Planning a new hotel, resort, cloud kitchen, or restaurant? Through our{' '}
-                <strong className="turnkey-highlight-word">Expert Consultation</strong>, our team helps you get layout planning, equipment sizing, and budgeting right — then delivers complete{' '}
-                <strong className="turnkey-highlight-word">Project Supply</strong> from a single teaspoon to a full commercial kitchen, backed by dependable after-sales support.
+                <strong>Expert Consultation</strong>, our team helps you get layout planning, equipment sizing, and budgeting right — then delivers complete{' '}
+                <strong>Project Supply</strong> from a single teaspoon to a full commercial kitchen, backed by dependable after-sales support.
               </p>
             </div>
             <div className="turnkey-feature-right">
-              <button className="btn-turnkey-quote" onClick={onOpenQuote}>
+              <div className="turnkey-mini-pillars">
+                <div className="turnkey-pillar-item">
+                  <div className="turnkey-pillar-icon turnkey-icon-blue">
+                    <Ruler size={18} />
+                  </div>
+                  <div>
+                    <strong>Expert Consultation</strong>
+                    <span>Layout planning, equipment sizing &amp; budgeting</span>
+                  </div>
+                </div>
+                <div className="turnkey-pillar-item">
+                  <div className="turnkey-pillar-icon turnkey-icon-red">
+                    <PackageCheck size={18} />
+                  </div>
+                  <div>
+                    <strong>Complete Project Supply</strong>
+                    <span>From a teaspoon to a full commercial kitchen</span>
+                  </div>
+                </div>
+                <div className="turnkey-pillar-item">
+                  <div className="turnkey-pillar-icon turnkey-icon-navy">
+                    <Headphones size={18} />
+                  </div>
+                  <div>
+                    <strong>Delivery &amp; Support</strong>
+                    <span>Pan-Kerala logistics &amp; after-sales service</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" className="btn-turnkey-quote" onClick={onOpenQuote}>
                 <span>Consult Our Kitchen Specialists</span>
                 <ArrowRight size={18} />
               </button>
@@ -577,20 +598,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           transform: translateY(-4px);
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
         }
-        .offer-card-highlight:hover {
-          box-shadow: 0 12px 28px rgba(217, 27, 42, 0.24);
-          border-color: var(--color-red-alt);
-        }
-        .offer-card-highlight {
-          border: 1.5px solid rgba(217, 27, 42, 0.35);
-          border-left: 5px solid var(--color-red-alt);
-          background: linear-gradient(145deg, #fff5f5 0%, #ffffff 65%, #f0f6ff 100%);
-          box-shadow: 0 8px 24px rgba(217, 27, 42, 0.14);
-        }
-        .offer-card-highlight .offer-card-title {
-          color: var(--color-red-alt);
-          font-weight: 800;
-        }
         .offer-card-top {
           display: flex;
           align-items: center;
@@ -609,29 +616,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           font-size: 14px;
           flex-shrink: 0;
         }
-        .offer-card-highlight .offer-check-mark {
-          background: rgba(217, 27, 42, 0.1);
-          color: var(--color-red-alt);
-        }
         .offer-number-doodle {
           font-family: var(--font-doodle);
           font-size: 32px;
           font-weight: 700;
           color: #1e1e1e;
           line-height: 1;
-        }
-        .offer-badge-tag {
-          margin-left: auto;
-          font-family: var(--font-inter);
-          font-size: 11px;
-          font-weight: 800;
-          letter-spacing: 0.08em;
-          color: #ffffff;
-          background: linear-gradient(135deg, var(--color-red-alt) 0%, #b51522 100%);
-          padding: 5px 12px;
-          border-radius: var(--radius-full);
-          text-transform: uppercase;
-          box-shadow: 0 3px 10px rgba(217, 27, 42, 0.28);
         }
         .offer-card-content {
           display: flex;
@@ -653,78 +643,124 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           text-align: justify;
         }
 
-        /* Turnkey Feature Banner */
+        /* Turnkey Feature Banner — Clean White Care4 Theme */
         .offer-turnkey-feature {
-          background: linear-gradient(135deg, #0c1c2e 0%, #152b45 100%);
-          border-radius: 12px;
-          padding: 40px 48px;
-          color: #ffffff;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 20px;
+          padding: 40px 44px;
+          color: #0f1c2d;
           display: grid;
-          grid-template-columns: 1.4fr 1fr;
-          gap: 40px;
+          grid-template-columns: 1.2fr 1fr;
+          gap: 36px;
           align-items: center;
-          box-shadow: 0 8px 30px rgba(12, 28, 46, 0.18);
-        }
-        .turnkey-badge {
-          display: inline-block;
-          font-family: var(--font-inter);
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: #ffffff;
-          background: linear-gradient(135deg, var(--color-red-alt) 0%, #b51522 100%);
-          padding: 6px 14px;
-          border-radius: var(--radius-full);
-          margin-bottom: 14px;
-          box-shadow: 0 4px 14px rgba(217, 27, 42, 0.35);
-        }
-        .turnkey-highlight-word {
-          color: #fde047;
-          font-weight: 700;
+          box-shadow: 0 10px 30px rgba(15, 28, 45, 0.06);
         }
         .turnkey-title {
           font-family: var(--font-heading), var(--font-inter), sans-serif;
-          font-size: clamp(23px, 2.2vw, 30px);
+          font-size: clamp(24px, 2.3vw, 32px);
           font-weight: 800;
-          color: #ffffff;
-          line-height: 1.25;
-          margin-bottom: 14px;
+          color: #0f1c2d;
+          line-height: 1.22;
+          margin-bottom: 16px;
           letter-spacing: -0.015em;
+        }
+        .turnkey-title-accent {
+          color: var(--color-accent-red);
         }
         .turnkey-text {
           font-family: var(--font-inter);
           font-size: 16px;
           line-height: 1.65;
-          color: rgba(255, 255, 255, 0.82);
+          color: #334155;
           margin: 0;
-          text-align: justify;
+          text-align: left;
+          max-width: 62ch;
+        }
+        .turnkey-text strong {
+          color: #0f1c2d;
+          font-weight: 700;
         }
         .turnkey-feature-right {
           display: flex;
-          justify-content: flex-end;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 20px;
+          padding-left: 36px;
+          border-left: 1px solid #e2e8f0;
+        }
+        .turnkey-mini-pillars {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .turnkey-pillar-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .turnkey-pillar-item strong {
+          display: block;
+          font-family: var(--font-inter);
+          font-size: 14.5px;
+          font-weight: 700;
+          color: #0f1c2d;
+          line-height: 1.25;
+        }
+        .turnkey-pillar-item span {
+          display: block;
+          font-family: var(--font-inter);
+          font-size: 13px;
+          color: #475569;
+          line-height: 1.4;
+        }
+        .turnkey-pillar-icon {
+          width: 38px;
+          height: 38px;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        .turnkey-icon-blue {
+          background: #eff6ff;
+          color: var(--color-primary);
+          border: 1px solid #bfdbfe;
+        }
+        .turnkey-icon-red {
+          background: var(--color-red-badge-bg);
+          color: var(--color-accent-red);
+          border: 1px solid #fca5a5;
+        }
+        .turnkey-icon-navy {
+          background: #f1f5f9;
+          color: var(--color-navy-dark);
+          border: 1px solid #cbd5e1;
         }
         .btn-turnkey-quote {
           display: inline-flex;
           align-items: center;
-          gap: 12px;
-          background: var(--color-red-alt);
+          justify-content: center;
+          gap: 10px;
+          width: 100%;
+          background: var(--color-accent-red);
           color: #ffffff;
           font-family: var(--font-inter);
           font-weight: 700;
-          font-size: 16px;
-          padding: 16px 28px;
+          font-size: 15.5px;
+          padding: 14px 26px;
           border-radius: var(--radius-full);
           transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-          box-shadow: 0 4px 16px rgba(217, 27, 42, 0.35);
+          box-shadow: 0 4px 16px rgba(217, 27, 42, 0.28);
           cursor: pointer;
           white-space: nowrap;
           border: none;
         }
         .btn-turnkey-quote:hover {
-          background-color: #b51522;
+          background-color: var(--color-accent-red-hover);
           transform: translateY(-2px);
-          box-shadow: 0 6px 22px rgba(217, 27, 42, 0.45);
+          box-shadow: 0 6px 22px rgba(217, 27, 42, 0.38);
         }
 
         @media (max-width: 992px) {
@@ -741,6 +777,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           }
           .turnkey-feature-right {
             justify-content: flex-start;
+            border-left: none;
+            padding-left: 0;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
           }
         }
         @media (max-width: 600px) {
