@@ -225,7 +225,7 @@ ${formData.message || 'General catalog quotation'}`
             <div className="modal-direct-contact">
               <span className="direct-contact-label">Or reach our Trivandrum office directly:</span>
               <p className="direct-contact-text">
-                <strong>{CONTACT_INFO.company}</strong> · Phone: <a href={`tel:${CONTACT_INFO.landlines[0].replace(/\s+/g, '')}`}>{CONTACT_INFO.landlines[0]}</a> · Mobile: <a href={`tel:${CONTACT_INFO.mobiles[0].replace(/\s+/g, '')}`}>{CONTACT_INFO.mobiles[0]}</a>
+                <strong>{CONTACT_INFO.company}</strong> · Phone: <a href={`tel:${CONTACT_INFO.landlines[0].replace(/\s+/g, '')}`}>{CONTACT_INFO.landlines[0]}</a> · Mobile: <a href={`tel:${CONTACT_INFO.mobiles[0].replace(/\s+/g, '')}`}>{CONTACT_INFO.mobiles[0]}</a> · WhatsApp: <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noopener noreferrer">{CONTACT_INFO.whatsapp}</a>
               </p>
             </div>
           </form>
