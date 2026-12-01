@@ -836,13 +836,6 @@ ${formData.message || 'General hospitality inquiry'}`
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background: #fff5f5 !important;
-          color: var(--color-accent-red) !important;
-          border-color: #fecaca !important;
-          font-weight: 600;
-        }
-        .modal-whatsapp-pill:hover {
-          background: #fee2e2 !important;
         }
         .info-socials-row {
           padding-top: 8px;
