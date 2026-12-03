@@ -65,7 +65,7 @@ export const CATEGORIES_DATA: CategoryItem[] = [
     id: 'cutlery',
     title: 'Cutlery',
     subtitle: 'Mirror & satin finished stainless steel flatware.',
-    image: '/images/cutlery_fork_spoon_knife.jpg'
+    image: '/images/cutlery_category_flatware.jpg'
   },
   {
     id: 'linen',
@@ -331,9 +331,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'cutlery-fns',
     title: 'Luxury Cutlery Collection',
-    subtitle: '',
-    details: 'Dining utensils for serving and eating meals. luxury cutlery collection supports table settings in hospitality venues.',
-    image: '/images/fns_luxury_cutlery.jpg',
+    subtitle: 'Where Elegance Meets Everyday Dining',
+    details: 'Recognized as India’s leading cutlery brand, FnS Hospitality manufactures heavy-gauge 2.5mm–5mm stainless steel flatware backed by a lifetime rust-proof guarantee. Available in mirror, matte, PVD, and 24K gold finishes with custom logo engraving, their spoons, forks, and knives elevate luxury hotels, restaurants, and banquets.',
+    image: '/images/cutlery_fns_luxury.jpg',
     category: 'Cutlery',
     brands: ['FNS'],
     industries: [],
@@ -342,9 +342,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'cutlery-shapes',
     title: 'Commercial Flatware',
-    subtitle: '',
-    details: 'Dining utensils for serving and eating meals. commercial flatware supports table settings in hospitality venues.',
-    image: '/images/cutlery_fork_spoon_knife.jpg',
+    subtitle: 'Designed to Shine, Crafted to Endure',
+    details: 'Backed by over 35 years of manufacturing excellence, Shapes Cutlery supplies heavy-gauge, commercial-grade spoons, forks, and knives to leading hotels, restaurants, and caterers. They offer mirror, satin, and brushed finishes with custom branding options across Oslo, Rio, Zodi, Delta, Silk, Gracia, and Orbit collections.',
+    image: '/images/cutlery_shapes_horeca.jpg',
     category: 'Cutlery',
     brands: ['Shapes'],
     industries: [],
@@ -353,9 +353,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'cutlery-supreme',
     title: 'Foodservice Cutlery',
-    subtitle: '',
-    details: 'Dining utensils for serving and eating meals. foodservice cutlery supports table settings in hospitality venues.',
-    image: '/images/cutlery_fork_spoon_knife.jpg',
+    subtitle: 'Quality is What Makes a Difference.',
+    details: 'Trusted across kitchens, catering events, and luxury hospitality, Supreme Cutlery offers heavy-duty, mirror-polished spoons, forks, and knives crafted from 202 and 304 food-grade stainless steel—from classic Elegance and Olympus lines to modern Hammered and Marino designs tailored for every dining style.',
+    image: '/images/cutlery_supreme_foodservice.jpg',
     category: 'Cutlery',
     brands: ['Supreme'],
     industries: [],
@@ -364,9 +364,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'cutlery-venus',
     title: 'Hospitality Cutlery',
-    subtitle: '',
-    details: 'Dining utensils for serving and eating meals. hospitality cutlery supports table settings in hospitality venues.',
-    image: '/images/fns_luxury_cutlery.jpg',
+    subtitle: 'Setting the Gold Standard in Luxury Hotel Dining.',
+    details: 'Crafted by India’s pioneering hotelware manufacturers, Venus Cutlery delivers heavy-gauge stainless steel spoons, forks, and knives built for high-end hospitality. Available in classic mirror, satin, and luxury PVD gold, rose-gold, or black finishes across 19 signature series.',
+    image: '/images/cutlery_venus_hotelware.jpg',
     category: 'Cutlery',
     brands: ['Venus'],
     industries: [],
@@ -1365,10 +1365,17 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
 ];
 
 
+export interface CutleryLineup {
+  spoons: string[];
+  forks: string[];
+  knives: string[];
+}
+
 /* ── Linen: one tagline + short write-up per item (no brands, no catalogues) ── */
 export interface LinenProductDetail {
   tagline: string;
   writeup: string[];
+  lineup?: CutleryLineup;
 }
 
 export const LINEN_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
@@ -1801,13 +1808,152 @@ export const CHEMICAL_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
   }
 };
 
-/** Copy for the brand-free ranges and Cleaning Chemicals. */
+/* ── Cutlery: client tagline, write-up & lineup per brand ─────────────────── */
+export const CUTLERY_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
+  'cutlery-fns': {
+    tagline: 'Where Elegance Meets Everyday Dining',
+    writeup: [
+      'Recognized as India’s leading cutlery brand, FnS Hospitality manufactures heavy-gauge 2.5mm–5mm stainless steel flatware backed by a lifetime rust-proof guarantee.',
+      'Available in mirror, matte, PVD, and 24K gold finishes with custom logo engraving, their spoons, forks, and knives elevate luxury hotels, restaurants, and banquets.'
+    ],
+    lineup: {
+      spoons: [
+        'Table Spoon',
+        'Dinner Spoon',
+        'Dessert Spoon',
+        'Soup Spoon',
+        'Tea Spoon',
+        'Coffee / Demitasse Spoon',
+        'Iced Tea / Parfait Spoon',
+        'Ice Cream Spoon',
+        'Baby Spoon',
+        'Serving / Service Spoon'
+      ],
+      forks: [
+        'Table Fork',
+        'Dinner Fork',
+        'Dessert Fork',
+        'Fish Fork',
+        'Fruit Fork',
+        'Cake / Pastry Fork',
+        'Baby Fork',
+        'Serving Fork'
+      ],
+      knives: [
+        'Table Knife',
+        'Dinner Knife',
+        'Steak Knife',
+        'Fish Knife',
+        'Dessert Knife',
+        'Butter Knife',
+        'Cheese Knife'
+      ]
+    }
+  },
+  'cutlery-shapes': {
+    tagline: 'Designed to Shine, Crafted to Endure',
+    writeup: [
+      'Backed by over 35 years of manufacturing excellence, Shapes Cutlery supplies heavy-gauge, commercial-grade spoons, forks, and knives to leading hotels, restaurants, and caterers. They offer mirror, satin, and brushed finishes with custom branding options.',
+      'Shapes’ signature HORECA cutlery collections can be explored under Oslo, Rio, Zodi, Delta, Silk, Gracia, and Orbit.'
+    ],
+    lineup: {
+      spoons: [
+        'Table / Dinner Spoon',
+        'Dessert (A.P.) Spoon',
+        'Soup Spoon',
+        'Tea Spoon',
+        'Coffee / Demitasse Spoon',
+        'Parfait / Sundae Spoon',
+        'Baby Spoon',
+        'Table Service / Serving Spoon'
+      ],
+      forks: [
+        'Table / Dinner Fork',
+        'Dessert (A.P.) Fork',
+        'Fish Fork',
+        'Cake / Pastry Fork',
+        'Table Service / Serving Fork'
+      ],
+      knives: [
+        'Table / Dinner Knife',
+        'Steak Knife',
+        'Fish Knife',
+        'Dessert / Butter Knife'
+      ]
+    }
+  },
+  'cutlery-supreme': {
+    tagline: 'Quality is What Makes a Difference.',
+    writeup: [
+      'Trusted across kitchens, catering events, and luxury hospitality, Supreme Cutlery offers heavy-duty, mirror-polished spoons, forks, and knives crafted from 202 and 304 food-grade stainless steel.',
+      'Discover Supreme’s extensive HORECA flatware collections—from classic ‘Elegance’ and ‘Olympus’ lines to modern ‘Hammered’ and ‘Marino’ designs tailored for every dining style.'
+    ],
+    lineup: {
+      spoons: [
+        'Coffee Spoon',
+        'Tea Spoon',
+        'Ice Cream Spoon',
+        'Baby Dessert Spoon',
+        'Baby Dessert Soup Spoon',
+        'Dessert Spoon / A.P. Spoon',
+        'Dessert Soup / Soup Spoon',
+        'Table Spoon / Service Spoon',
+        'Parfait Spoon'
+      ],
+      forks: [
+        'Fruit Fork',
+        'Baby Dessert Fork',
+        'Dessert Fork / A.P. Fork',
+        'Table Fork / Service Fork'
+      ],
+      knives: [
+        'Butter Knife',
+        'Dessert Knife / A.P. Knife'
+      ]
+    }
+  },
+  'cutlery-venus': {
+    tagline: 'Setting the Gold Standard in Luxury Hotel Dining.',
+    writeup: [
+      'Crafted by India’s pioneering hotelware manufacturers, Venus Cutlery delivers heavy-gauge stainless steel spoons, forks, and knives built for high-end hospitality. Available in classic mirror, satin, and luxury PVD gold, rose-gold, or black finishes.',
+      'The Venus cutlery is available under the following series: Montreal, Mapple, Ace, Elite, Accent, Alice, Baguette, Dune, Empire, Empress, Eva, Olga, Diamond, Emily, Imperial, Italiano, Profile, Opera, and Hexagon.'
+    ],
+    lineup: {
+      spoons: [
+        'Table / Dinner Spoon',
+        'Dessert (A.P.) Spoon',
+        'Soup Spoon',
+        'Tea Spoon',
+        'Coffee / Demitasse Spoon',
+        'Parfait / Sundae Spoon',
+        'Baby Spoon',
+        'Table Service / Serving Spoon'
+      ],
+      forks: [
+        'Table / Dinner Fork',
+        'Dessert (A.P.) Fork',
+        'Fish Fork',
+        'Cake / Pastry Fork',
+        'Table Service / Serving Fork'
+      ],
+      knives: [
+        'Table / Dinner Knife',
+        'Steak Knife',
+        'Fish Knife',
+        'Dessert / Butter Knife'
+      ]
+    }
+  }
+};
+
+/** Copy for the brand-free ranges, Cleaning Chemicals, and Cutlery. */
 export function productCopyFor(productId: string): LinenProductDetail | null {
   return (
     LINEN_PRODUCT_DETAILS[productId] ??
     GUEST_PRODUCT_DETAILS[productId] ??
     KITCHEN_PRODUCT_DETAILS[productId] ??
     CHEMICAL_PRODUCT_DETAILS[productId] ??
+    CUTLERY_PRODUCT_DETAILS[productId] ??
     null
   );
 }
@@ -2448,7 +2594,39 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
         specs = [{ label: 'Material', value: 'Vitrified ceramic, glazed finish' }, { label: 'Typical pieces', value: '27 cm dinner plate, 20 cm side plate, 15 cm bowl' }, { label: 'Temperature', value: 'Suitable for hot food service; avoid direct flame' }, { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }];
       }
     } else if (product.category === 'Cutlery') {
-      specs = [{ label: 'Material', value: '18/0 stainless steel (nominal chromium/nickel grade)' }, { label: 'Thickness', value: 'Approx. 2.0 mm spoon/fork; knife blade varies by pattern' }, { label: 'Finish', value: 'Polished mirror finish' }, { label: 'Packing', value: '12 pieces per item' }];
+      const cutlerySpecs: Record<string, ProductHighlight[]> = {
+        'cutlery-fns': [
+          { label: 'Material', value: 'Heavy-gauge stainless steel (lifetime rust-proof guarantee)' },
+          { label: 'Thickness', value: '2.5 mm – 5.0 mm' },
+          { label: 'Finishes', value: 'Mirror, Matte, PVD & 24K Gold' },
+          { label: 'Customisation', value: 'Custom logo engraving available' },
+          { label: 'Use', value: 'Luxury hotels, restaurants & banquets' }
+        ],
+        'cutlery-shapes': [
+          { label: 'Material', value: 'Heavy-gauge commercial-grade stainless steel' },
+          { label: 'Experience', value: '35+ years of manufacturing excellence' },
+          { label: 'Finishes', value: 'Mirror, Satin & Brushed finishes' },
+          { label: 'HORECA Collections', value: 'Oslo, Rio, Zodi, Delta, Silk, Gracia, Orbit' },
+          { label: 'Customisation', value: 'Custom branding options available' }
+        ],
+        'cutlery-supreme': [
+          { label: 'Material', value: '202 & 304 food-grade stainless steel' },
+          { label: 'Finish', value: 'Heavy-duty mirror-polished finish' },
+          { label: 'HORECA Collections', value: 'Elegance, Olympus, Hammered & Marino' },
+          { label: 'Use', value: 'Commercial kitchens, catering events & luxury hospitality' }
+        ],
+        'cutlery-venus': [
+          { label: 'Material', value: 'Heavy-gauge stainless steel' },
+          { label: 'Finishes', value: 'Mirror, Satin, PVD Gold, Rose-Gold & Black' },
+          { label: 'Series', value: 'Montreal, Mapple, Ace, Elite, Accent, Alice, Baguette, Dune, Empire, Empress, Eva, Olga, Diamond, Emily, Imperial, Italiano, Profile, Opera, Hexagon' },
+          { label: 'Use', value: 'High-end hospitality & luxury hotel dining' }
+        ]
+      };
+      specs = cutlerySpecs[product.id] ?? [
+        { label: 'Material', value: 'Food-grade stainless steel' },
+        { label: 'Finish', value: 'Polished mirror & satin finishes' },
+        { label: 'Use', value: 'Hotels, restaurants & commercial hospitality' }
+      ];
     } else if (product.category === 'Linen') {
       if (/bath towels/.test(title)) specs = [{ label: 'Material', value: '100% cotton terry' }, { label: 'Size', value: '70 × 140 cm' }, { label: 'Fabric weight', value: '500 GSM' }, { label: 'Packing', value: '10 pieces per bale' }];
       else if (/hand towels/.test(title)) specs = [{ label: 'Material', value: '100% cotton terry' }, { label: 'Size', value: '40 × 70 cm' }, { label: 'Fabric weight', value: '450 GSM' }, { label: 'Packing', value: '20 pieces per bale' }];

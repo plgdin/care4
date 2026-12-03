@@ -17,6 +17,7 @@ import {
   GUEST_PRODUCT_DETAILS,
   SECTION_INTROS,
   BRANDS_ROWS,
+  CUTLERY_PRODUCT_DETAILS,
   productCopyFor
 } from './siteData';
 
@@ -315,6 +316,33 @@ describe('siteData catalog integrity', () => {
       for (const brand of row) {
         expect(existsSync(resolve(process.cwd(), 'public', brand.logo.replace(/^\//, '')))).toBe(true);
       }
+    }
+  });
+
+  it('gives Cutlery brands distinct photos, copy, specifications, and Spoon/Fork/Knife lineups', () => {
+    const cutlery = CATALOG_PRODUCTS.filter(p => p.category === 'Cutlery');
+    expect(cutlery.map(p => p.id).sort()).toEqual([
+      'cutlery-fns',
+      'cutlery-shapes',
+      'cutlery-supreme',
+      'cutlery-venus'
+    ]);
+
+    expect(new Set(cutlery.map(p => p.image)).size).toBe(cutlery.length);
+    for (const product of cutlery) {
+      expect(
+        existsSync(resolve(process.cwd(), 'public', product.image.replace(/^\//, ''))),
+        `${product.image} must exist on disk`
+      ).toBe(true);
+
+      const copy = productCopyFor(product.id);
+      expect(copy, `${product.id} needs tagline & write-up`).not.toBeNull();
+      expect(copy?.tagline.trim()).toBeTruthy();
+      expect(copy?.writeup.length).toBeGreaterThan(0);
+      expect(copy?.lineup?.spoons.length).toBeGreaterThan(0);
+      expect(copy?.lineup?.forks.length).toBeGreaterThan(0);
+      expect(copy?.lineup?.knives.length).toBeGreaterThan(0);
+      expect(CUTLERY_PRODUCT_DETAILS[product.id]).toBeDefined();
     }
   });
 

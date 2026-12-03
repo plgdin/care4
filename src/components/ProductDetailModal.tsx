@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import {
   X,
   FileText,
-  ArrowRight
+  ArrowRight,
+  Utensils
 } from 'lucide-react';
 import {
   ProductCatalogCard,
@@ -207,6 +208,40 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     ))}
                   </div>
                 </div>
+
+                {/* Brand Cutlery Set Line-Up (Spoon | Fork | Knife) */}
+                {copyDetail?.lineup && (() => {
+                  const { spoons, forks, knives } = copyDetail.lineup;
+                  const rowCount = Math.max(spoons.length, forks.length, knives.length);
+                  return (
+                    <div className="pdm-lineup-section">
+                      <div className="pdm-hl-head">
+                        <Utensils size={18} className="pdm-hl-ico" />
+                        <span>Cutlery Set Line-Up</span>
+                      </div>
+                      <div className="pdm-lineup-scroll">
+                        <table className="pdm-lineup-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Spoon</th>
+                              <th scope="col">Fork</th>
+                              <th scope="col">Knife</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {Array.from({ length: rowCount }, (_, idx) => (
+                              <tr key={idx}>
+                                <td>{spoons[idx] ?? '—'}</td>
+                                <td>{forks[idx] ?? '—'}</td>
+                                <td>{knives[idx] ?? '—'}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Brand Catalogue */}
                 <div className="pdm-catalogue-box">
@@ -560,6 +595,65 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           color: #0f172a;
           font-weight: 500;
           line-height: 1.45;
+        }
+
+        /* Cutlery Set Line-Up Table */
+        .pdm-lineup-section {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-top: 18px;
+        }
+
+        .pdm-lineup-scroll {
+          width: 100%;
+          overflow-x: auto;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          background: #ffffff;
+        }
+
+        .pdm-lineup-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 14.5px;
+          text-align: left;
+        }
+
+        .pdm-lineup-table th {
+          background: #f8fafc;
+          color: #0f172a;
+          font-weight: 700;
+          font-size: 14px;
+          padding: 10px 12px;
+          border-bottom: 1px solid #e2e8f0;
+          border-right: 1px solid #f1f5f9;
+        }
+
+        .pdm-lineup-table th:last-child {
+          border-right: none;
+        }
+
+        .pdm-lineup-table td {
+          padding: 8px 12px;
+          color: #334155;
+          font-weight: 500;
+          border-bottom: 1px solid #f1f5f9;
+          border-right: 1px solid #f1f5f9;
+          vertical-align: top;
+          line-height: 1.4;
+        }
+
+        .pdm-lineup-table td:last-child {
+          border-right: none;
+        }
+
+        .pdm-lineup-table tbody tr:last-child td {
+          border-bottom: none;
+        }
+
+        .pdm-lineup-table tbody tr:nth-child(even) {
+          background: #fafbfc;
         }
 
         /* Modal Footer */
