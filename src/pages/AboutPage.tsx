@@ -77,7 +77,7 @@ const StatCountUp: React.FC<{ value: string; duration?: number }> = ({ value, du
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
   return (
-    <div className="about-page">
+    <main className="about-page">
       {/* Hero Banner Section */}
       <section className="about-hero-section">
         <div className="about-hero-bg-overlay" />
@@ -130,6 +130,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
                 src="/images/image__restaurant_setting__c005091f.webp" 
                 alt="Hospitality Dining Experience" 
                 className="story-img"
+                loading="lazy"
+                decoding="async"
               />
               {/* Floating Stats Card matching Figma */}
               <div className="floating-stats-card">
@@ -161,9 +163,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
 
           <div className="serve-cards-grid">
             {WHO_WE_SERVE.map((card, i) => (
-              <div key={i} className="serve-card" onClick={onOpenQuote}>
+              <div
+                key={i}
+                className="serve-card"
+                role="button"
+                tabIndex={0}
+                aria-label={`Request quote for ${card.title}`}
+                onClick={onOpenQuote}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpenQuote();
+                  }
+                }}
+              >
                 <div className="serve-card-image-box">
-                  <img src={card.image} alt={card.title} className="serve-card-img" />
+                  <img src={card.image} alt={card.title} className="serve-card-img" loading="lazy" decoding="async" />
                   <div className="serve-card-img-overlay">
                     <h3 className="serve-card-big-title">{card.title}</h3>
                   </div>
@@ -640,7 +655,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           font-size: 15px;
           line-height: 1.6;
           color: var(--color-text-body);
-          text-align: justify;
+          text-align: left;
         }
 
         /* Turnkey Feature Banner — Clean White Care4 Theme */
@@ -804,6 +819,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           }
         }
       `}</style>
-    </div>
+    </main>
   );
 };

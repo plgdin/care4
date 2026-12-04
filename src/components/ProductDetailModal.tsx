@@ -15,6 +15,7 @@ import {
   productCopyFor,
   CONTACT_INFO
 } from '../data/siteData';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ProductDetailModalProps {
   product: ProductCatalogCard | null;
@@ -28,22 +29,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onInquire
 }) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const dialogRef = useAccessibleModal(Boolean(product), onClose);
 
-  // Close on ESC key & reset index on product change
+  // Reset gallery thumbnail index when switching products
   useEffect(() => {
     setActiveImageIndex(0);
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (product) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    }
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
-    };
-  }, [product, onClose]);
+  }, [product]);
 
   if (!product) return null;
 
@@ -73,13 +64,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <div className="pdm-backdrop" onClick={onClose}>
-      <div className="pdm-dialog" onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={dialogRef}
+        className="pdm-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pdm-modal-title"
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Top Header */}
         <div className="pdm-header">
           <div className="pdm-breadcrumb">
             <span className="pdm-crumb-category">{product.category}</span>
           </div>
           <button
+            type="button"
             className="pdm-close-btn"
             onClick={onClose}
             aria-label="Close product dialog"
@@ -121,7 +121,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
           {/* Right Column: Title, Brand Pills, Highlights */}
           <div className="pdm-right-col">
-            <h2 className="pdm-title">{product.title}</h2>
+            <h2 id="pdm-modal-title" className="pdm-title">{product.title}</h2>
             {(copyDetail?.tagline || specSheet.tagline) && (
               <p className="pdm-tagline">{copyDetail?.tagline || specSheet.tagline}</p>
             )}
@@ -287,7 +287,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               className="pdm-btn-catalog"
               onClick={onClose}
             >
-              {isGenericRange ? 'Back to Catalogue' : 'Back to Catalog'}
+              Back to Catalogue
             </button>
             {!isGenericRange && (brochure ? (
               <a

@@ -74,6 +74,8 @@ interface TabPage {
   end: number;
 }
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 function usePagedTabs(count: number) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLElement | null>(null);
@@ -120,7 +122,7 @@ function usePagedTabs(count: number) {
     setPage({ start, end });
   }, [anchor, count]);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     measure();
     const viewport = viewportRef.current;
     if (!viewport) return;
@@ -383,16 +385,38 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   // Paged pill carousel state (arrows + smooth slide)
   const tabs = usePagedTabs(CATEGORY_TABS.length);
 
-  // Sync initial filter from navigation
+  // Sync initial URL query params (?q=, ?category=, ?brand=) after hydration
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get('q');
+    const catParam = params.get('category');
+    const brandParam = params.get('brand');
+    if (qParam) setSearchQuery(qParam);
+    if (catParam) {
+      const clean = (s: string) => s.toLowerCase().replace(/[-\s]+/g, '');
+      const match = CATEGORY_FILTERS.find(c => clean(c) === clean(catParam));
+      if (match) setActiveCategory(match);
+    }
+    if (brandParam) setSelectedBrand(brandParam);
+  }, []);
+
+  // Sync initial filter from navigation (supports both categories and footer industry links)
   useEffect(() => {
     if (initialFilter) {
+      const INDUSTRY_CATEGORY_MAP: Record<string, string> = {
+        hotels: 'Guest Amenities',
+        restaurants: 'Crockery',
+        cafes: 'Crockery',
+        catering: 'Kitchen Equipments'
+      };
       const normalizedFilter = initialFilter.toLowerCase().replace(/-/g, ' ');
       const clean = (s: string) => s.toLowerCase().replace(/[-\s]+/g, '');
+      const mappedIndustryCat = INDUSTRY_CATEGORY_MAP[clean(initialFilter)];
       const matchedCat = CATEGORY_FILTERS.find(c =>
         c.toLowerCase() === initialFilter.toLowerCase() ||
         c.toLowerCase() === normalizedFilter ||
         clean(c) === clean(initialFilter)
-      );
+      ) || mappedIndustryCat;
       if (matchedCat) {
         setActiveCategory(matchedCat);
       }
@@ -503,7 +527,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           <div className="product-hero-right">
             <div className="product-hero-image-card">
               <img
-                src="/images/product_catalog_hero_bright.jpg"
+                src="/images/product_catalog_hero_bright.webp"
                 alt="Hospitality Tableware & Equipment Collection"
                 className="product-hero-img"
               />
@@ -583,6 +607,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 <input
                   id="catalog-main-search-input"
                   type="text"
+                  aria-label="Search products and brands"
                   placeholder={`Search ${CATALOG_PRODUCTS.length} products & brands...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -698,7 +723,16 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               <article key={product.id} className="lb-product-card">
                 <div
                   className="lb-card-media"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View details for ${product.brands[0] ? `${product.brands[0]} ${product.title}` : product.title}`}
                   onClick={() => setSelectedDetailProduct(product)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedDetailProduct(product);
+                    }
+                  }}
                 >
                   <img
                     src={product.image}

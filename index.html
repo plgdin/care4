@@ -2,58 +2,105 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/images/care4_logo.webp" />
+    <link rel="icon" type="image/webp" href="/images/care4_logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Care4 Associates | Hospitality Refined</title>
+    <title>Care4 Associates | Hospitality Supplies in Kerala</title>
     <meta name="description" content="Care4 Associates supplies hotels, resorts, restaurants and hospitals across Kerala with commercial kitchen equipment, crockery, housekeeping products and guest amenities." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href="https://care4associates.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Care4 Associates" />
     <meta property="og:title" content="Care4 Associates | Hospitality Supplies in Kerala" />
     <meta property="og:description" content="Hospitality supplies, commercial kitchen equipment, crockery, housekeeping products and cleaning solutions across Kerala." />
     <meta property="og:url" content="https://care4associates.com/" />
-    <meta property="og:image" content="https://care4associates.com/images/product_catalog_hero_bright.jpg" />
+    <meta property="og:image" content="https://care4associates.com/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="896" />
     <meta property="og:image:alt" content="Hospitality tableware and commercial kitchen collection from Care4 Associates" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Care4 Associates | Hospitality Supplies in Kerala" />
     <meta name="twitter:description" content="Hospitality supplies, commercial kitchen equipment, crockery, housekeeping products and cleaning solutions across Kerala." />
-    <meta name="twitter:image" content="https://care4associates.com/images/product_catalog_hero_bright.jpg" />
+    <meta name="twitter:image" content="https://care4associates.com/og-cover.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://care4associates.com/#organization",
-        "name": "Care4 Associates",
-        "url": "https://care4associates.com/",
-        "logo": "https://care4associates.com/images/care4_logo.webp",
-        "description": "Hospitality and commercial supplies company based in Thiruvananthapuram, Kerala, India.",
-        "email": "info@care4associates.com",
-        "telephone": "+91 471 245 0977",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Shanum, TC-26/1960, GPO Lane, Statue",
-          "addressLocality": "Thiruvananthapuram",
-          "addressRegion": "Kerala",
-          "postalCode": "695001",
-          "addressCountry": "IN"
-        },
-        "areaServed": ["Kerala", "India"],
-        "knowsAbout": [
-          "Hospitality supplies",
-          "Commercial kitchen equipment",
-          "Crockery and tableware",
-          "Housekeeping supplies",
-          "Guest amenities",
-          "Professional cleaning products"
+        "@graph": [
+          {
+            "@type": ["Organization", "WholesaleStore"],
+            "@id": "https://care4associates.com/#organization",
+            "name": "Care4 Associates",
+            "url": "https://care4associates.com/",
+            "logo": "https://care4associates.com/images/care4_logo.webp",
+            "image": "https://care4associates.com/og-cover.jpg",
+            "description": "Hospitality and commercial supplies company based in Thiruvananthapuram, Kerala, India, supplying hotels, resorts, restaurants, cafes, hospitals and caterers.",
+            "email": "info@care4associates.com",
+            "telephone": "+91 471 245 0977",
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Care4%20Associates%2C%20Shanum%2C%20TC-26%2F1960%2C%20GPO%20Lane%2C%20Statue%2C%20Thiruvananthapuram%20695001%2C%20Kerala%2C%20India",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Shanum, TC-26/1960, GPO Lane, Statue",
+              "addressLocality": "Thiruvananthapuram",
+              "addressRegion": "Kerala",
+              "postalCode": "695001",
+              "addressCountry": "IN"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "09:00",
+                "closes": "18:30"
+              }
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91 471 245 0977",
+                "contactType": "sales",
+                "areaServed": "IN",
+                "availableLanguage": ["en", "ml"]
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+91 99954 65830",
+                "contactType": "customer service",
+                "areaServed": "IN",
+                "availableLanguage": ["en", "ml"]
+              }
+            ],
+            "areaServed": ["Thiruvananthapuram", "Kerala", "India"],
+            "knowsAbout": [
+              "Hospitality supplies",
+              "Commercial kitchen equipment",
+              "Crockery and tableware",
+              "Commercial cutlery",
+              "Hospitality linen",
+              "Guest amenities",
+              "Housekeeping supplies",
+              "Professional cleaning products"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://care4associates.com/#website",
+            "name": "Care4 Associates",
+            "url": "https://care4associates.com/",
+            "publisher": { "@id": "https://care4associates.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://care4associates.com/products/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
         ]
       }
     </script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Lexend+Deca:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Rubik+Doodle+Triangles&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,700;1,700&family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Lexend+Deca:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Rubik+Doodle+Triangles&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

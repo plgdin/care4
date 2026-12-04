@@ -19,6 +19,8 @@ export const HorecaBanner: React.FC = () => {
                   src="/images/horeca_logo.webp" 
                   alt="HO|RE|CA|" 
                   className="horeca-brand-logo-img" 
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -48,6 +50,8 @@ export const HorecaBanner: React.FC = () => {
                   src="/images/icon_hotel_lg.webp" 
                   alt="Hotels Icon" 
                   className="pillar-icon-img" 
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <h3 className="pillar-title">Hotels</h3>
@@ -68,6 +72,8 @@ export const HorecaBanner: React.FC = () => {
                   src="/images/icon_restaurant_lg.webp" 
                   alt="Restaurants & Cafes Icon" 
                   className="pillar-icon-img" 
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <h3 className="pillar-title">Restaurants &amp; Cafes</h3>
@@ -88,6 +94,8 @@ export const HorecaBanner: React.FC = () => {
                   src="/images/icon_catering_lg.webp" 
                   alt="Catering Icon" 
                   className="pillar-icon-img" 
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <h3 className="pillar-title">Catering</h3>

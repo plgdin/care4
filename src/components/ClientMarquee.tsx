@@ -50,8 +50,8 @@ const CLIENT_LOGOS: ClientLogo[] = [
   { name: 'Hotel Libra', file: 'hotel_libra_logo.webp', scale: 1.4 },
   { name: 'Hotel Thamburu', file: 'hotel_thamburu_logo.webp', scale: 1.35 },
   { name: 'Classic Avenue', file: 'classic_avenue_hotel_logo.svg', scale: 1.0 },
-  { name: 'Cordial Sopanam Hotel', file: 'cordial_sopanam_hotel_logo.png', scale: 1.25 },
-  { name: 'KTDC Hotels', file: 'ktdc_logo.jpg', scale: 1.15 },
+  { name: 'Cordial Sopanam Hotel', file: 'cordial_sopanam_hotel_logo.webp', scale: 1.25 },
+  { name: 'KTDC Hotels', file: 'ktdc_logo.webp', scale: 1.15 },
   { name: "B'Canti Beach Resort", file: 'bcanti_resort_logo.svg', scale: 1.0 },
   { name: 'Sun View Beach Resort', file: 'sun_view_resort_logo.svg', scale: 1.0 },
   { name: 'Spice Retreat', file: 'spice_retreat_logo.svg', scale: 1.0 },
@@ -59,13 +59,13 @@ const CLIENT_LOGOS: ClientLogo[] = [
   { name: 'Sri Mulam Club', file: 'sri_mulam_club_logo.webp', scale: 1.45 },
 
   // Artisan Cafes & Bakeries
-  { name: "Eve's Coffee", file: 'eves_coffee_logo.png', scale: 1.15 },
-  { name: 'Ambrosia Bakery & Cafe', file: 'ambrosia_logo.png', scale: 1.0 },
+  { name: "Eve's Coffee", file: 'eves_coffee_logo.webp', scale: 1.15 },
+  { name: 'Ambrosia Bakery & Cafe', file: 'ambrosia_logo.webp', scale: 1.0 },
   { name: 'Zam Zam Bun Cafe', file: 'zam_zam_vector.svg', scale: 1.45 },
   { name: 'Huddles Cafe', file: 'huddles_cafe_logo.svg', scale: 1.0 },
-  { name: 'Patty & Bun', file: 'patty_and_bun_logo.png', scale: 1.0 },
-  { name: 'Cafe Marisol', file: 'cafe_marisol_logo.png', scale: 1.1 },
-  { name: 'Old Skool Cafe', file: 'old_skool_cafe_logo.png', scale: 1.25 },
+  { name: 'Patty & Bun', file: 'patty_and_bun_logo.webp', scale: 1.0 },
+  { name: 'Cafe Marisol', file: 'cafe_marisol_logo.webp', scale: 1.1 },
+  { name: 'Old Skool Cafe', file: 'old_skool_cafe_logo.webp', scale: 1.25 },
   { name: 'Turf Cafe', file: 'turf_cafe_logo.svg', scale: 1.0 },
   { name: 'La Forno Cafe', file: 'la_forno_cafe_logo.svg', scale: 1.0 },
   { name: 'Kynorah Cafe', file: 'kynorah_cafe_logo.svg', scale: 1.0 },
@@ -171,7 +171,7 @@ export const ClientMarquee: React.FC = () => {
           padding: 0 24px;
         }
         .client-marquee-title {
-          font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+          font-family: var(--font-comic);
           font-size: clamp(48px, 5.5vw, 76px);
           font-weight: 700;
           font-style: italic;
@@ -349,6 +349,15 @@ export const ClientMarquee: React.FC = () => {
           .marquee-logo-img {
             max-height: 36px;
             max-width: 105px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-left .marquee-content,
+          .marquee-right .marquee-content {
+            animation: none;
+          }
+          .marquee-track {
+            overflow-x: auto;
           }
         }
       `}</style>

@@ -48,6 +48,8 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onLearnMore }) => {
               src="/images/image__restaurant_setting__c005091f.webp" 
               alt="Care4 Hospitality Table Setting" 
               className="about-snippet-img"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

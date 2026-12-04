@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { X, CheckCircle, Send } from 'lucide-react';
 import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
+import { InquiryErrors, validateInquiryForm } from '../utils/inquiryValidation';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -11,6 +13,7 @@ interface QuoteModalProps {
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initialProduct }) => {
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<InquiryErrors>({});
   const [formData, setFormData] = useState({
     name: '',
     business: '',
@@ -20,29 +23,13 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initial
     message: ''
   });
 
-  // Close on Escape key press & prevent background scroll
-  React.useEffect(() => {
-    if (!isOpen) return;
+  const dialogRef = useAccessibleModal(isOpen, onClose);
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
-
-  // Reset submitted state whenever modal opens
+  // Reset submitted and validation state whenever modal opens
   React.useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
+      setErrors({});
     }
   }, [isOpen]);
 
@@ -93,6 +80,12 @@ ${formData.message || 'General catalog quotation'}`
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const validationErrors = validateInquiryForm(formData);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
     try {
       window.location.href = generateMailtoUrl();
@@ -103,20 +96,29 @@ ${formData.message || 'General catalog quotation'}`
 
   const handleReset = () => {
     setSubmitted(false);
+    setErrors({});
     onClose();
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="modal-container" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
+    <div className="modal-backdrop" onClick={onClose}>
+      <div
+        ref={dialogRef}
+        className="modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={submitted ? 'quote-success-title' : 'quote-modal-title'}
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close modal">
           <X size={20} />
         </button>
 
         {submitted ? (
           <div className="modal-success-state">
-            <CheckCircle size={56} color="#16a34a" />
-            <h3 className="success-title">Inquiry Prepared!</h3>
+            <CheckCircle size={56} color="#16a34a" aria-hidden="true" />
+            <h3 id="quote-success-title" className="success-title">Inquiry Prepared!</h3>
             <p className="success-desc">
               Your quotation details have been generated for <strong>{CONTACT_INFO.emails[0]}</strong>. You can send it directly or chat instantly with our sales team via WhatsApp.
             </p>
@@ -142,10 +144,10 @@ ${formData.message || 'General catalog quotation'}`
             </div>
           </div>
         ) : (
-          <form className="modal-form" onSubmit={handleSubmit}>
+          <form className="modal-form" onSubmit={handleSubmit} noValidate>
             <div className="modal-header">
               <span className="modal-badge">Direct Inquiry</span>
-              <h3 className="modal-title">Request a Hospitality Quote</h3>
+              <h3 id="quote-modal-title" className="modal-title">Request a Hospitality Quote</h3>
               <p className="modal-sub">
                 Tell us your requirements and we will build a custom product quote for your establishment.
               </p>
@@ -153,53 +155,82 @@ ${formData.message || 'General catalog quotation'}`
 
             <div className="form-grid">
               <div className="form-group">
-                <label>Contact Name *</label>
-                <input 
-                  type="text" 
-                  required 
+                <label htmlFor="quote-name">Contact Name *</label>
+                <input
+                  id="quote-name"
+                  type="text"
+                  required
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'quote-name-error' : undefined}
                   placeholder="e.g. Rahul Sharma"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, name: e.target.value });
+                    if (errors.name) setErrors({ ...errors, name: undefined });
+                  }}
                 />
+                {errors.name && <span id="quote-name-error" className="form-error-msg" role="alert">{errors.name}</span>}
               </div>
 
               <div className="form-group">
-                <label>Business / Property Name *</label>
-                <input 
-                  type="text" 
-                  required 
+                <label htmlFor="quote-business">Business / Property Name *</label>
+                <input
+                  id="quote-business"
+                  type="text"
+                  required
+                  aria-invalid={Boolean(errors.business)}
+                  aria-describedby={errors.business ? 'quote-business-error' : undefined}
                   placeholder="e.g. Grand Palace Hotel"
                   value={formData.business}
-                  onChange={(e) => setFormData({ ...formData, business: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, business: e.target.value });
+                    if (errors.business) setErrors({ ...errors, business: undefined });
+                  }}
                 />
+                {errors.business && <span id="quote-business-error" className="form-error-msg" role="alert">{errors.business}</span>}
               </div>
 
               <div className="form-group">
-                <label>Work Email *</label>
-                <input 
-                  type="email" 
-                  required 
+                <label htmlFor="quote-email">Work Email *</label>
+                <input
+                  id="quote-email"
+                  type="email"
+                  required
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'quote-email-error' : undefined}
                   placeholder="rahul@hotel.com"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, email: e.target.value });
+                    if (errors.email) setErrors({ ...errors, email: undefined });
+                  }}
                 />
+                {errors.email && <span id="quote-email-error" className="form-error-msg" role="alert">{errors.email}</span>}
               </div>
 
               <div className="form-group">
-                <label>Phone Number *</label>
-                <input 
-                  type="tel" 
-                  required 
+                <label htmlFor="quote-phone">Phone Number *</label>
+                <input
+                  id="quote-phone"
+                  type="tel"
+                  required
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'quote-phone-error' : undefined}
                   placeholder="+91 98765 43210"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, phone: e.target.value });
+                    if (errors.phone) setErrors({ ...errors, phone: undefined });
+                  }}
                 />
+                {errors.phone && <span id="quote-phone-error" className="form-error-msg" role="alert">{errors.phone}</span>}
               </div>
             </div>
 
             <div className="form-group full-width">
-              <label>Industry Segment</label>
+              <label htmlFor="quote-industry">Industry Segment</label>
               <FormSelect
+                id="quote-industry"
                 value={formData.industry}
                 onChange={(industry) => setFormData({ ...formData, industry })}
                 options={INDUSTRY_OPTIONS}
@@ -208,9 +239,10 @@ ${formData.message || 'General catalog quotation'}`
             </div>
 
             <div className="form-group full-width">
-              <label>Product Requirements / Message</label>
-              <textarea 
-                rows={3} 
+              <label htmlFor="quote-message">Product Requirements / Message</label>
+              <textarea
+                id="quote-message"
+                rows={3}
                 placeholder="Mention categories, items, quantities or specific brands needed..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -330,13 +362,24 @@ ${formData.message || 'General catalog quotation'}`
           padding: 10px 14px;
           border: 1px solid var(--color-border);
           border-radius: var(--radius-xs);
-          outline: none;
-          transition: border-color var(--transition-fast);
+          transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
         }
         .form-group input:focus, 
         .form-group select:focus, 
         .form-group textarea:focus {
+          outline: none;
+          border-color: var(--color-primary);
+          box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.14);
+        }
+        .form-group input[aria-invalid="true"],
+        .form-group textarea[aria-invalid="true"] {
           border-color: var(--color-accent-red);
+        }
+        .form-error-msg {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--color-accent-red);
+          margin-top: 2px;
         }
         .btn-modal-submit {
           width: 100%;

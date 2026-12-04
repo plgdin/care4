@@ -75,6 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="navbar-container">
         {/* Logo */}
         <button 
+          type="button"
           className="navbar-brand" 
           onClick={() => handleLinkClick('home')}
           aria-label="Care4 Associates Home"
@@ -91,6 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="/"
             className={`nav-link nav-home ${activeSection === 'home' ? 'active' : ''}`}
+            aria-current={activeSection === 'home' ? 'page' : undefined}
             onClick={(event) => { event.preventDefault(); handleLinkClick('home'); }}
           >
             Home
@@ -98,6 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="/about/"
             className={`nav-link nav-about ${activeSection === 'about' ? 'active' : ''}`}
+            aria-current={activeSection === 'about' ? 'page' : undefined}
             onClick={(event) => { event.preventDefault(); handleLinkClick('about'); }}
           >
             About Us
@@ -119,11 +122,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="/products/"
             className={`nav-link nav-products ${activeSection === 'products' ? 'active' : ''}`}
+            aria-current={activeSection === 'products' ? 'page' : undefined}
             onClick={(event) => { event.preventDefault(); handleLinkClick('products'); }}
           >
             Product Catalogue
           </a>
           <button 
+            type="button"
             className="btn-quote nav-contact"
             onClick={handleContactClick}
           >
@@ -133,9 +138,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile menu trigger */}
         <button 
+          type="button"
           className="mobile-menu-btn" 
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-drawer"
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -143,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="mobile-drawer">
+        <div id="mobile-nav-drawer" className="mobile-drawer">
           <a
             href="/"
             className={`mobile-nav-link ${activeSection === 'home' ? 'active' : ''}`}

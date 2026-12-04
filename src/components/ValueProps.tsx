@@ -14,6 +14,8 @@ export const ValueProps: React.FC<ValuePropsSectionProps> = ({ onGetQuote }) => 
           src="/images/centerimage_f8709305.webp" 
           alt="Hospitality Room Comfort" 
           className="valueprops-bg-img" 
+          loading="lazy"
+          decoding="async"
         />
         <div className="valueprops-gradient-overlay" />
       </div>

@@ -17,9 +17,11 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="hero-panel hero-panel-1">
           <div className="panel-inner panel-inner-1">
             <img 
-              src="/images/FineDining.png" 
+              src="/images/FineDining.webp" 
               alt="Dining Essentials" 
               className="panel-img panel-img-dining"
+              decoding="async"
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
             />
             <div className="panel-vignette-bottom" />
           </div>
@@ -32,9 +34,11 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="hero-panel hero-panel-2">
           <div className="panel-inner panel-inner-2">
             <img 
-              src="/images/KitchenEquipment.png" 
+              src="/images/KitchenEquipment.webp" 
               alt="Professional Kitchen Equipment" 
               className="panel-img panel-img-kitchen"
+              decoding="async"
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
             />
             <div className="panel-vignette-bottom" />
           </div>
@@ -44,9 +48,11 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="hero-panel hero-panel-3">
           <div className="panel-inner panel-inner-3">
             <img 
-              src="/images/HotelAmenities.png" 
+              src="/images/HotelAmenities.webp" 
               alt="Hotel and Guest Amenities" 
               className="panel-img panel-img-amenities"
+              decoding="async"
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
             />
             <div className="panel-vignette-bottom" />
           </div>
@@ -99,9 +105,9 @@ export const Hero: React.FC<HeroProps> = ({
           </h1>
 
           {/* Subheading */}
-          <h2 className="hero-subhead">
+          <p className="hero-subhead">
             Every detail. Every department. One partner.
-          </h2>
+          </p>
 
           {/* Paragraph Body */}
           <p className="hero-body">
@@ -417,12 +423,12 @@ export const Hero: React.FC<HeroProps> = ({
           font-weight: 800;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: #7b889b;
+          color: #526075;
           margin-bottom: 22px;
         }
 
         .hero-headline {
-          font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+          font-family: var(--font-comic);
           font-size: clamp(74px, 6.6vw, 108px);
           line-height: 1.02;
           letter-spacing: -0.02em;

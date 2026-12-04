@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
+import { InquiryErrors, validateInquiryForm } from '../utils/inquiryValidation';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -20,6 +22,7 @@ interface ContactModalProps {
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<InquiryErrors>({});
   const [formData, setFormData] = useState({
     name: '',
     business: '',
@@ -29,29 +32,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     message: ''
   });
 
-  // Close on Escape key press & prevent background scroll
-  useEffect(() => {
-    if (!isOpen) return;
+  const dialogRef = useAccessibleModal(isOpen, onClose);
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
-
-  // Reset submitted state whenever modal opens
+  // Reset submitted and validation state whenever modal opens
   useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
+      setErrors({});
     }
   }, [isOpen]);
 
@@ -93,6 +80,12 @@ ${formData.message || 'General hospitality inquiry'}`
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const validationErrors = validateInquiryForm(formData);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
     try {
       window.location.href = generateMailtoUrl();
@@ -103,6 +96,7 @@ ${formData.message || 'General hospitality inquiry'}`
 
   const handleReset = () => {
     setSubmitted(false);
+    setErrors({});
     setFormData({
       name: '',
       business: '',
@@ -114,10 +108,19 @@ ${formData.message || 'General hospitality inquiry'}`
   };
 
   return (
-    <div className="contact-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="contact-modal-dialog" onClick={(e) => e.stopPropagation()}>
+    <div className="contact-modal-backdrop" onClick={onClose}>
+      <div
+        ref={dialogRef}
+        className="contact-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
+        tabIndex={-1}
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Close Button */}
         <button 
+          type="button"
           className="contact-modal-close-btn" 
           onClick={onClose} 
           aria-label="Close contact popup"
@@ -132,7 +135,7 @@ ${formData.message || 'General hospitality inquiry'}`
           <div className="contact-modal-form-section">
             <div className="contact-modal-header">
               <span className="contact-badge-pill">Quick Inquiry</span>
-              <h2 className="contact-modal-title">Send Us a Message</h2>
+              <h2 id="contact-modal-title" className="contact-modal-title">Send Us a Message</h2>
               <p className="contact-modal-subtitle">
                 Fill out the form below and our hospitality consultants will get back to you shortly.
               </p>
@@ -170,7 +173,7 @@ ${formData.message || 'General hospitality inquiry'}`
                 </div>
               </div>
             ) : (
-              <form className="contact-modal-form" onSubmit={handleSubmit}>
+              <form className="contact-modal-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-two-col-grid">
                   <div className="form-field-group">
                     <label htmlFor="modal-name">Contact Name *</label>
@@ -178,10 +181,16 @@ ${formData.message || 'General hospitality inquiry'}`
                       id="modal-name"
                       type="text" 
                       required 
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'modal-name-error' : undefined}
                       placeholder="e.g. Rahul Sharma"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (errors.name) setErrors({ ...errors, name: undefined });
+                      }}
                     />
+                    {errors.name && <span id="modal-name-error" className="form-error-msg" role="alert">{errors.name}</span>}
                   </div>
 
                   <div className="form-field-group">
@@ -190,10 +199,16 @@ ${formData.message || 'General hospitality inquiry'}`
                       id="modal-business"
                       type="text" 
                       required 
+                      aria-invalid={Boolean(errors.business)}
+                      aria-describedby={errors.business ? 'modal-business-error' : undefined}
                       placeholder="e.g. Grand Palace Hotel"
                       value={formData.business}
-                      onChange={(e) => setFormData({ ...formData, business: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, business: e.target.value });
+                        if (errors.business) setErrors({ ...errors, business: undefined });
+                      }}
                     />
+                    {errors.business && <span id="modal-business-error" className="form-error-msg" role="alert">{errors.business}</span>}
                   </div>
 
                   <div className="form-field-group">
@@ -202,10 +217,16 @@ ${formData.message || 'General hospitality inquiry'}`
                       id="modal-email"
                       type="email" 
                       required 
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'modal-email-error' : undefined}
                       placeholder="rahul@hotel.com"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, email: e.target.value });
+                        if (errors.email) setErrors({ ...errors, email: undefined });
+                      }}
                     />
+                    {errors.email && <span id="modal-email-error" className="form-error-msg" role="alert">{errors.email}</span>}
                   </div>
 
                   <div className="form-field-group">
@@ -214,10 +235,16 @@ ${formData.message || 'General hospitality inquiry'}`
                       id="modal-phone"
                       type="tel" 
                       required 
+                      aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'modal-phone-error' : undefined}
                       placeholder="+91 98765 43210"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, phone: e.target.value });
+                        if (errors.phone) setErrors({ ...errors, phone: undefined });
+                      }}
                     />
+                    {errors.phone && <span id="modal-phone-error" className="form-error-msg" role="alert">{errors.phone}</span>}
                   </div>
                 </div>
 
@@ -424,10 +451,8 @@ ${formData.message || 'General hospitality inquiry'}`
                   <div className="detail-text-box">
                     <span className="detail-label">Connect With Us</span>
                     <div className="modal-social-links">
-                      <a
-                        href="https://www.linkedin.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <button
+                        type="button"
                         aria-label="LinkedIn"
                         className="modal-social-btn modal-social-linkedin"
                         title="LinkedIn"
@@ -436,11 +461,9 @@ ${formData.message || 'General hospitality inquiry'}`
                           <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
                         </svg>
                         <span>LinkedIn</span>
-                      </a>
-                      <a
-                        href="https://www.facebook.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      </button>
+                      <button
+                        type="button"
                         aria-label="Facebook"
                         className="modal-social-btn modal-social-facebook"
                         title="Facebook"
@@ -449,11 +472,9 @@ ${formData.message || 'General hospitality inquiry'}`
                           <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
                         </svg>
                         <span>Facebook</span>
-                      </a>
-                      <a
-                        href="https://www.instagram.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      </button>
+                      <button
+                        type="button"
                         aria-label="Instagram"
                         className="modal-social-btn modal-social-instagram"
                         title="Instagram"
@@ -462,7 +483,7 @@ ${formData.message || 'General hospitality inquiry'}`
                           <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
                         </svg>
                         <span>Instagram</span>
-                      </a>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -617,6 +638,16 @@ ${formData.message || 'General hospitality inquiry'}`
           background: #ffffff;
           border-color: var(--color-primary);
           box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.12);
+        }
+        .form-field-group input[aria-invalid="true"],
+        .form-field-group textarea[aria-invalid="true"] {
+          border-color: var(--color-accent-red);
+        }
+        .form-error-msg {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--color-accent-red);
+          margin-top: 2px;
         }
         .form-field-group textarea {
           resize: vertical;

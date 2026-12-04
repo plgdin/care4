@@ -39,10 +39,19 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
             <div 
               key={cat.id} 
               className="category-card"
+              role="button"
+              tabIndex={0}
+              aria-label={`Explore ${cat.title}`}
               onClick={() => onSelectCategory(cat.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectCategory(cat.id);
+                }
+              }}
             >
               <div className="card-image-box">
-                <img src={cat.image} alt={cat.title} className="card-img" />
+                <img src={cat.image} alt={cat.title} className="card-img" loading="lazy" decoding="async" />
               </div>
               <div className="card-meta">
                 <h3 className="card-title">{cat.title}</h3>

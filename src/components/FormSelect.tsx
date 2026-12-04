@@ -35,13 +35,18 @@ const FormSelect: React.FC<FormSelectProps> = ({ value, onChange, options, id, a
       }
     };
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(false);
+        btnRef.current?.focus();
+      }
     };
     document.addEventListener('mousedown', handlePointer);
-    document.addEventListener('keydown', handleKey);
+    document.addEventListener('keydown', handleKey, true);
     return () => {
       document.removeEventListener('mousedown', handlePointer);
-      document.removeEventListener('keydown', handleKey);
+      document.removeEventListener('keydown', handleKey, true);
     };
   }, [open]);
 
@@ -126,7 +131,7 @@ const FormSelect: React.FC<FormSelectProps> = ({ value, onChange, options, id, a
         .form-select-btn:focus-visible {
           border-color: #02348d;
           background: #ffffff;
-          box-shadow: 0 4px 12px rgba(15, 28, 45, 0.08);
+          box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.2), 0 4px 12px rgba(15, 28, 45, 0.08);
           outline: none;
         }
         .form-select-value {

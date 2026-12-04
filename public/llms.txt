@@ -1,18 +1,44 @@
 # Care4 Associates
 
-> Care4 Associates is a hospitality and commercial supplies company based in Thiruvananthapuram, Kerala, India.
+> Care4 Associates is a wholesale hospitality, commercial kitchen, and housekeeping supply partner based in Thiruvananthapuram, Kerala, India.
 
-Care4 Associates supplies hotels, resorts, restaurants, cafes, hospitals, catering companies, and institutional facilities across Kerala and neighbouring states. The catalogue includes commercial kitchen equipment, crockery, cutlery, linen, guest amenities, housekeeping supplies, and professional cleaning products.
+Care4 Associates supplies hotels, resorts, retreat centres, restaurants, cafes, cloud kitchens, hospitals, catering companies, industrial canteens, and homestays across Kerala and neighbouring states. For a complete catalogue breakdown, see [llms-full.txt](https://care4associates.com/llms-full.txt).
 
-## Website
+## Website Pages
 
-- [Home](https://care4associates.com/): Company overview, industries served, client organizations, and brands.
-- [Product catalogue](https://care4associates.com/products/): Hospitality products and supply categories.
-- [About Care4 Associates](https://care4associates.com/about/): Company and service information.
-- [Privacy policy](https://care4associates.com/privacy-policy/): Website privacy and analytics information.
-- [Terms of use](https://care4associates.com/terms/): Website terms.
+- [Home](https://care4associates.com/): Company overview, industries served, client organizations, and partner brands.
+- [Product Catalogue](https://care4associates.com/products/): Complete hospitality supply catalogue across 8 classifications; supports `?category=` and `?q=` queries.
+- [About Care4 Associates](https://care4associates.com/about/): Company background, service capabilities, and turnkey kitchen consultation.
+- [Privacy Policy](https://care4associates.com/privacy-policy/): Website privacy and analytics policy.
+- [Terms of Use](https://care4associates.com/terms/): Website terms and quotation policy.
+
+## Product Classifications
+
+- Crockery
+- Cutlery
+- Linen
+- Guest Amenities
+- Kitchen Utensils
+- House Keeping
+- Cleaning Chemicals
+- Kitchen Equipments
+
+## Partner Brands
+
+Dinewell, Borosil, Ariane, Bharath Potteries, MILTON, Prestige, H&H, Diversey, Ocean, Cambro Nilkamal, FRESH N FINE, SAC Chemicals, CONTA, Kimberly-Clark, 3M, Finware, Supreme, Venus, Poly Guard, Rudra, Sujatha, Zanuff Corvus, KMW, Kenford, Claycraft Fine Tableware, FNS, Shapes, Union.
+
+## Brand Catalogues (PDF)
+
+- [Claycraft Fine Tableware Catalogue](https://care4associates.com/brochures/claycraft-catalogue.pdf)
+- [Dinewell Catalogue](https://care4associates.com/brochures/dinewell-catalogue.pdf)
+- [Ocean Glassware Catalogue](https://care4associates.com/brochures/ocean-catalogue.pdf)
+- [Union Glassware Catalogue](https://care4associates.com/brochures/union-glass-catalogue.pdf)
 
 ## Contact
 
-- Email: info@care4associates.com
-- Location: Thiruvananthapuram, Kerala, India
+- Address: Care4 Associates, Shanum, TC-26/1960, GPO Lane, Statue, Thiruvananthapuram – 695 001, Kerala, India
+- Phone: +91 471 245 0977 | +91 471 247 5111
+- Mobile: +91 99954 65830 | +91 98470 11830
+- WhatsApp: +91 99955 34830 (https://wa.me/919995534830)
+- Email: care4associate@gmail.com | info@care4associates.com
+- Hours: Monday – Saturday, 9:00 AM – 6:30 PM IST (Sunday Closed)

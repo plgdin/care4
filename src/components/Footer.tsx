@@ -50,6 +50,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
                 src="/images/care4_logo.webp"
                 alt="Care4 Associates"
                 className="footer-brand-logo-img" 
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="footer-contact-info-block">
@@ -123,57 +125,51 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
               </div>
             </div>
             <div className="footer-socials">
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 aria-label="LinkedIn"
                 className="social-icon-btn"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
                 </svg>
-              </a>
-              <a
-                href="https://www.facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
+              </button>
+              <button
+                type="button"
                 aria-label="Facebook"
                 className="social-icon-btn"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
                 </svg>
-              </a>
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
+              </button>
+              <button
+                type="button"
                 aria-label="Instagram"
                 className="social-icon-btn"
               >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
                 </svg>
-              </a>
+              </button>
             </div>
           </div>
 
           {/* Col 2: Quick Links */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Quick Links</h4>
+            <h3 className="footer-col-title">Quick Links</h3>
             <ul className="footer-links-list">
-              <li><a href="/">Home</a></li>
-              <li><a href="/products/">Product Catalogue</a></li>
-              <li><a href="/#categories-section">Industries</a></li>
-              <li><a href="/about/">About Us</a></li>
-              <li><button onClick={onOpenContact ? onOpenContact : () => onNavigate('contact')}>Contact Us</button></li>
+              <li><a href="/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}>Home</a></li>
+              <li><a href="/products/" onClick={(e) => { e.preventDefault(); onNavigate('products'); }}>Product Catalogue</a></li>
+              <li><a href="/#categories-section" onClick={(e) => { e.preventDefault(); onNavigate('home', 'categories-section'); }}>Industries</a></li>
+              <li><a href="/about/" onClick={(e) => { e.preventDefault(); onNavigate('about'); }}>About Us</a></li>
+              <li><button type="button" onClick={onOpenContact ? onOpenContact : () => onNavigate('contact')}>Contact Us</button></li>
             </ul>
           </div>
 
           {/* Col 3: Industries */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Industries</h4>
+            <h3 className="footer-col-title">Industries</h3>
             <ul className="footer-links-list">
               <li><button onClick={() => onNavigate('products', undefined, 'Hotels')}>Hotels</button></li>
               <li><button onClick={() => onNavigate('products', undefined, 'Restaurants')}>Restaurants</button></li>
@@ -184,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
 
           {/* Col 4: Products */}
           <div className="footer-col">
-            <h4 className="footer-col-title">Products</h4>
+            <h3 className="footer-col-title">Products</h3>
             <ul className="footer-links-list">
               {CATEGORY_FILTERS.map(category => (
                 <li key={category}>
@@ -203,6 +199,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
                 src="/images/hospitality_refined_clean.webp" 
                 alt="Hospitality refined. A cleaner. Safer. Better tomorrow." 
                 className="hospitality-refined-img"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
@@ -211,13 +209,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
         {/* Bottom Bar */}
         <div className="footer-bottom-bar">
           <p className="copyright-text">
-            © 2025 Care4 Associates. All rights reserved.
+            © 2026 Care4 Associates. All rights reserved.
           </p>
           <div className="legal-links">
-            <a href="/privacy-policy/">Privacy Policy</a>
-            <span className="legal-sep">|</span>
-            <a href="/terms/">Terms</a>
-            <span className="legal-sep">|</span>
+            <a href="/privacy-policy/" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }}>Privacy Policy</a>
+            <span className="legal-sep" aria-hidden="true">|</span>
+            <a href="/terms/" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }}>Terms</a>
+            <span className="legal-sep" aria-hidden="true">|</span>
             <a href="/sitemap.xml">Sitemap</a>
           </div>
         </div>
@@ -487,7 +485,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
           padding-bottom: 6px;
           font-family: var(--font-body);
           font-size: 14px;
-          color: #94a3b8;
+          color: #64748b;
         }
         .legal-links {
           display: flex;

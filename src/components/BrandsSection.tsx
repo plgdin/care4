@@ -36,6 +36,8 @@ export const BrandsSection: React.FC<BrandsSectionProps> = ({ onViewAllBrands })
                         src={brand.logo}
                         alt={brand.name}
                         className="brand-logo-img"
+                        loading="lazy"
+                        decoding="async"
                         style={brand.scale ? { transform: `scale(${brand.scale})`, transformOrigin: 'center center' } : undefined}
                       />
                     </div>

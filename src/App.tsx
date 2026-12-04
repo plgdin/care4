@@ -37,9 +37,15 @@ const PAGE_METADATA = {
   }
 } as const;
 
-const routeForPath = (pathname: string): keyof typeof PAGE_METADATA | null => {
+export type PageTab = 'home' | 'products' | 'about' | 'privacy' | 'terms';
+
+interface AppProps {
+  initialTab?: PageTab;
+}
+
+const routeForPath = (pathname: string): PageTab | null => {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const routeMap: Record<string, keyof typeof PAGE_METADATA> = {
+  const routeMap: Record<string, PageTab> = {
     '/': 'home',
     '/products': 'products',
     '/about': 'about',
@@ -49,8 +55,21 @@ const routeForPath = (pathname: string): keyof typeof PAGE_METADATA | null => {
   return routeMap[normalizedPath] ?? null;
 };
 
-export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'home' | 'products' | 'about' | 'privacy' | 'terms'>('home');
+const resolveInitialTab = (initialTab?: PageTab): PageTab => {
+  if (initialTab) return initialTab;
+  if (typeof window === 'undefined') return 'home';
+  const pathRoute = routeForPath(window.location.pathname);
+  if (pathRoute && pathRoute !== 'home') return pathRoute;
+  const hash = window.location.hash.replace('#', '');
+  if (hash === 'products' || hash === 'about' || hash === 'privacy' || hash === 'terms') {
+    return hash;
+  }
+  if (hash === 'what-we-offer' || hash === 'offer') return 'about';
+  return 'home';
+};
+
+export const App: React.FC<AppProps> = ({ initialTab }) => {
+  const [activeTab, setActiveTab] = useState<PageTab>(() => resolveInitialTab(initialTab));
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [selectedQuoteProduct, setSelectedQuoteProduct] = useState<string | undefined>(undefined);
