@@ -59,7 +59,7 @@ export const CATEGORIES_DATA: CategoryItem[] = [
     id: 'crockery',
     title: 'Crockery',
     subtitle: 'Dining essentials, bone china & melamine collections.',
-    image: '/images/cardimage_b6bc00f1.webp'
+    image: '/images/crockery_category_tableware.webp'
   },
   {
     id: 'cutlery',
@@ -89,7 +89,7 @@ export const CATEGORIES_DATA: CategoryItem[] = [
     id: 'housekeeping',
     title: 'Housekeeping',
     subtitle: 'Janitorial hardware, carts, bins, tissue & room care.',
-    image: '/images/image__cleaning_equipment___janitorial__b009223f.webp'
+    image: '/images/category_housekeeping.webp'
   },
   {
     id: 'cleaning-chemicals',
@@ -115,7 +115,7 @@ export const BRANDS_ROWS: BrandItem[][] = [
     { name: 'Prestige', logo: '/images/prestige_logo_clean.svg', scale: 0.95 }
   ],
   [
-    { name: 'H&H', logo: '/images/h_h_logo_clean.webp', scale: 0.88 },
+    { name: 'Varmora', logo: '/images/varmora_logo_clean.svg', scale: 1.0 },
     { name: 'Diversey', logo: '/images/diversey_logo_clean.svg', scale: 1.0 },
     { name: 'Ocean', logo: '/images/ocean_logo_clean.svg', scale: 0.95 },
     { name: 'Cambro Nilkamal', logo: '/images/cambro_logo_clean.svg', scale: 0.92 },
@@ -133,7 +133,7 @@ export const BRANDS_ROWS: BrandItem[][] = [
   [
     { name: 'Poly Guard', logo: '/images/poly_guard_logo_clean.svg', scale: 1.0 },
     { name: 'Rudra', logo: '/images/rudra_logo_clean.svg', scale: 1.0 },
-    { name: 'Sujatha', logo: '/images/sujatha_logo_clean.svg', scale: 1.0 },
+    { name: 'Sujata', logo: '/images/sujata_logo_clean.svg', scale: 1.0 },
     { name: 'Zanuff Corvus', logo: '/images/zanuff_corvus_logo_clean.svg', scale: 1.0 },
     { name: 'KMW', logo: '/images/kmw_logo_clean.svg', scale: 1.0 },
     { name: 'Kenford', logo: '/images/kenford_logo_clean.svg', scale: 1.0 }
@@ -144,9 +144,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-ariane',
     title: 'Fine Porcelain Tableware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. fine porcelain tableware suits everyday dining and food presentation.',
-    image: '/images/cardimage_b6bc00f1.webp',
+    subtitle: 'Designed for Hospitality',
+    details: '100% vegetarian, bone-ash-free fine porcelain engineered for chip-resistant commercial strength from casual dining to luxury banquets.',
+    image: '/images/crockery_ariane.webp',
     category: 'Crockery',
     brands: ['Ariane'],
     industries: [],
@@ -155,9 +155,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-arcoroc',
     title: 'Tableware & Drinkware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. tableware and drinkware suits everyday dining and food presentation.',
-    image: '/images/image__tableware___crockery__c6601dfa.webp',
+    subtitle: 'Commercial-Grade Glassware, Made Everyday Proof',
+    details: 'Fully tempered commercial-grade glassware, tumblers, jugs, and durable tableware engineered for daily high-turnover HORECA service.',
+    image: '/images/crockery_arcoroc_tableware.webp',
     category: 'Crockery',
     brands: ['Arcoroc'],
     industries: [],
@@ -166,9 +166,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-stemware-arcoroc',
     title: 'Commercial Bar & Restaurant Stemware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. commercial bar and restaurant stemware suits everyday dining and food presentation.',
-    image: '/images/image__fine_dining__2ac60065.webp',
+    subtitle: 'Commercial-Grade Glassware, Made Everyday Proof',
+    details: 'Commercial-grade tempered barware, wine and champagne stemware, beer glasses, decanters, and everyday-proof hospitality drinkware.',
+    image: '/images/crockery_arcoroc_stemware.webp',
     category: 'Crockery',
     brands: ['Arcoroc'],
     industries: [],
@@ -177,9 +177,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-stemware-borosil',
     title: 'Commercial Bar & Restaurant Stemware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. commercial bar and restaurant stemware suits everyday dining and food presentation.',
-    image: '/images/image__restaurants__6ff4e1ae.webp',
+    subtitle: 'Solutions for Everyday Living',
+    details: '100% pure borosilicate glassware resisting extreme thermal shock from freezer to microwave or direct flame — non-porous, stain-resistant, and BPA-free.',
+    image: '/images/crockery_borosil_stemware.webp',
     category: 'Crockery',
     brands: ['Borosil'],
     industries: [],
@@ -188,9 +188,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-bharat',
     title: 'Commercial Crockery',
-    subtitle: 'Fine Ceramic Tableware',
-    details: 'Tableware for serving meals and drinks in hospitality settings. Bharath Potteries commercial crockery suits everyday dining and food presentation.',
-    image: '/images/ceramic_latte_cups.webp',
+    subtitle: 'Refined Bone China Tableware, Trusted by Top Hotels & Caterers',
+    details: 'Lightweight, translucent fine bone china by Bharat Potteries Ltd., engineered for commercial hospitality from classic whites to banquet-ready designs.',
+    image: '/images/crockery_bharath.webp',
     category: 'Crockery',
     brands: ['Bharath Potteries'],
     industries: [],
@@ -199,9 +199,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-borosil',
     title: 'Glassware & Opalware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. glassware and opalware suits everyday dining and food presentation.',
-    image: '/images/image__tableware___crockery__a8a959b7.webp',
+    subtitle: 'Solutions for Everyday Living',
+    details: '100% pure borosilicate glassware, bottles, tumblers, carafes, and storage jars — thermal shock resistant, non-porous, stain-resistant, and BPA-free.',
+    image: '/images/crockery_borosil.webp',
     category: 'Crockery',
     brands: ['Borosil'],
     industries: [],
@@ -210,9 +210,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-cello',
     title: 'Hospitality Tableware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. hospitality tableware suits everyday dining and food presentation.',
-    image: '/images/image__hospitality_tableware__eab14684.webp',
+    subtitle: 'Chip-Resistant Food-Grade Melamine',
+    details: 'Lightweight, shatterproof, stackable melamine dinnerware in White, Black, Onyx, Terracotta, Muddy & Walnut for high-traffic HoReCa dining.',
+    image: '/images/crockery_cello.webp',
     category: 'Crockery',
     brands: ['Cello'],
     industries: [],
@@ -221,9 +221,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-claycraft',
     title: 'Fine Tableware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. clay craft fine tableware suits everyday dining and food presentation.',
-    image: '/images/ceramic_claycraft_tableware.webp',
+    subtitle: 'Artistry in Every Serve — A Synonym for Quality Tableware',
+    details: 'Lead- and cadmium-free commercial ceramic tableware with reinforced edges, stackable silhouettes, and scratch-resistant glaze for hotels and banquets.',
+    image: '/images/crockery_claycraft.webp',
     category: 'Crockery',
     brands: ['Claycraft Fine Tableware'],
     industries: [],
@@ -232,8 +232,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-dinewell',
     title: 'Dinnerware Collection',
-    subtitle: 'Melamine Dinnerware',
-    details: 'Tableware for serving meals and drinks in hospitality settings. dinnerware collection suits everyday dining and food presentation.',
+    subtitle: 'Elegance On Every Table',
+    details: 'Premium melamine and ceramic crockery trusted by HORECA for elegant design, durable quality, and refined presentation across every table and event.',
     image: '/images/dinewell_melamine_platters.webp',
     category: 'Crockery',
     brands: ['Dinewell'],
@@ -243,9 +243,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-finware',
     title: '100% Melamine Collection',
-    subtitle: 'Fine Forever',
-    details: 'Fine Forever 100% pure food-grade melamine collection for hotels, restaurants, banquets and catering. Durable, break-resistant and elegant food presentation.',
-    image: '/images/finware_melamine_collection.webp',
+    subtitle: 'Modern Style. Unbreakable Strength — Tough, Light, Refined',
+    details: '100% food-grade, BPA-free melamine tableware combining upscale designer styling with shatterproof, stain-resistant, stackable, dishwasher-safe durability.',
+    image: '/images/crockery_finware.webp',
     category: 'Crockery',
     brands: ['Finware'],
     industries: [],
@@ -254,9 +254,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-jcpl',
     title: 'Commercial Dinnerware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. commercial dinnerware suits everyday dining and food presentation.',
-    image: '/images/FineDining.webp',
+    subtitle: 'Crafted Perfection — Fine Porcelain Tableware',
+    details: 'Commercial-grade fine porcelain by Jaipur Ceramics — from crisp classic whiteware to handcrafted reactive glazes, microwave-, oven-, and dishwasher-safe.',
+    image: '/images/crockery_jcpl.webp',
     category: 'Crockery',
     brands: ['JCPL'],
     industries: [],
@@ -265,9 +265,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-ocean',
     title: 'Commercial Glassware & Stemware',
-    subtitle: 'Lead-Free Crystal Glass',
-    details: 'Ocean lead-free crystal glassware & stemware collection: beer mugs, champagne flutes, coffee mugs, decanters, sundae cups, juice glasses, mixing bowls, pop jars, salad bowls, shot glasses, water & wine glasses.',
-    image: '/images/image__restaurant_setting__c005091f.webp',
+    subtitle: 'Cheers to Beyond Ordinary Everyday',
+    details: 'Thailand-based commercial glassware delivering brilliant clarity, timeless poise, and heavy-duty durability for luxury dining and premier hospitality.',
+    image: '/images/crockery_ocean.webp',
     category: 'Crockery',
     brands: ['Ocean'],
     industries: [],
@@ -276,9 +276,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-servewell',
     title: 'Melamine Tableware',
-    subtitle: '100% Melamine Collection',
-    details: 'Tableware for serving meals and drinks in hospitality settings. 100% melamine collection suits everyday dining, buffet and food presentation.',
-    image: '/images/image__tableware___crockery__a8a959b7.webp',
+    subtitle: 'Come, Serve Happiness',
+    details: '100% food-grade melamine dinnerware & displayware — chip- and stain-resistant, dishwasher-safe, built for hot and cold service across hotels and caterers.',
+    image: '/images/crockery_servewell.webp',
     category: 'Crockery',
     brands: ['Servewell'],
     industries: [],
@@ -287,9 +287,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-superware',
     title: 'Heavy-Duty Buffetware',
-    subtitle: '100% Melamine Collection',
-    details: 'Tableware for serving meals and drinks in hospitality settings. 100% melamine collection suits everyday dining, buffet and food presentation.',
-    image: '/images/dinewell_melamine_platters.webp',
+    subtitle: 'Quality the World Trusts — 100% Pure Melamine',
+    details: 'Global 100% food-grade melamine tableware engineered to resist breaking, cracking, and chipping — dishwasher-safe and heat-resistant up to 140°C.',
+    image: '/images/crockery_superware.webp',
     category: 'Crockery',
     brands: ['Superware'],
     industries: [],
@@ -298,8 +298,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-union',
     title: 'Hospitality Glassware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. hospitality glassware suits everyday dining and food presentation.',
+    subtitle: 'Made for Everyday Dining and Shared Moments',
+    details: 'High-quality food-safe glassware with crystal-clear finish, lightweight balance, and daily-wear strength for busy hotels, banquets, cafes, and restaurants.',
     image: '/images/commercial_union_glassware.webp',
     category: 'Crockery',
     brands: ['Union'],
@@ -309,22 +309,22 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'crockery-v4',
     title: 'Banquet & Catering Tableware',
-    subtitle: '100% Melamine Collection',
-    details: 'Tableware for serving meals and drinks in hospitality settings. 100% melamine collection suits everyday dining, banquet and catering presentations.',
-    image: '/images/FineDining.webp',
+    subtitle: 'Experience Innovation — Strong. Safe. Smart',
+    details: 'Unbreakable 100% food-grade recyclable polycarbonate (PC) & polypropylene (PP) tableware by Jivan Plastics India LLP across Jonas, Aqua, Barco & Squeeze It.',
+    image: '/images/crockery_v4.webp',
     category: 'Crockery',
-    brands: ['V 4'],
+    brands: ['V4'],
     industries: [],
     factors: []
   },
   {
-    id: 'crockery-yeraa',
+    id: 'crockery-yera',
     title: 'Commercial Foodservice Glassware',
-    subtitle: '',
-    details: 'Tableware for serving meals and drinks in hospitality settings. yera commercial foodservice glassware suits everyday dining and food presentation.',
-    image: '/images/image__hospitality_tableware__eab14684.webp',
+    subtitle: 'Rooted in Science, Crafted for Life — Celebrate Every Day with Yera',
+    details: 'Food-safe Indian glassware crafted with brilliant clarity and lasting shine — from drinkware and tumblers to airtight storage jars and dispenser sets.',
+    image: '/images/crockery_yera.webp',
     category: 'Crockery',
-    brands: ['Yeraa'],
+    brands: ['Yera'],
     industries: [],
     factors: []
   },
@@ -652,7 +652,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Ingredient Storage Bins',
     subtitle: '',
     details: 'ingredient storage bins supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/commercial_kitchen_prep_tools.webp',
+    image: '/images/alltime_ingredient_bins.webp',
     category: 'Kitchen Utensils',
     brands: ['All Time'],
     industries: [],
@@ -663,20 +663,20 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Food Storage Containers',
     subtitle: '',
     details: 'food storage containers supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/cambro_food_pans.webp',
+    image: '/images/alltime_food_storage.webp',
     category: 'Kitchen Utensils',
     brands: ['All Time'],
     industries: [],
     factors: []
   },
   {
-    id: 'utensils-anchor',
-    title: 'Anchor Commercial Kitchen Utensils',
-    subtitle: '',
-    details: 'anchor commercial kitchen utensils supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/anchor_commercial_utensils.webp',
+    id: 'utensils-varmora',
+    title: 'Food Storage Containers & Insulated Kitchenware',
+    subtitle: 'Varmora Plastech',
+    details: 'Food-grade, BPA-free modular airtight storage containers, insulated casseroles, and kitchen utility ware by Varmora Plastech for commercial kitchens.',
+    image: '/images/varmora_kitchenware.webp',
     category: 'Kitchen Utensils',
-    brands: ['Anchor Utensils'],
+    brands: ['Varmora'],
     industries: [],
     factors: []
   },
@@ -698,7 +698,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     details: 'gn food pans supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/cambro_food_pans.webp',
     category: 'Kitchen Utensils',
-    brands: ['Cambro Nilkamal'],
+    brands: ['Nilkamal'],
     industries: [],
     factors: []
   },
@@ -707,9 +707,9 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Ingredient Bins',
     subtitle: '',
     details: 'ingredient bins supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/cardimage_ac51211f.webp',
+    image: '/images/cambro_ingredient_bins.webp',
     category: 'Kitchen Utensils',
-    brands: ['Cambro Nilkamal'],
+    brands: ['Nilkamal'],
     industries: [],
     factors: []
   },
@@ -751,7 +751,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'HACCP Color-Coded Commercial Cutting Boards',
     subtitle: '',
     details: 'haccp color-coded commercial cutting boards supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/commercial_cutting_boards.webp',
+    image: '/images/alltime_cutting_board.webp',
     category: 'Kitchen Utensils',
     brands: ['All Time'],
     industries: [],
@@ -764,18 +764,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     details: 'haccp color-coded commercial cutting boards supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_cutting_boards.webp',
     category: 'Kitchen Utensils',
-    brands: ['Cambro Nilkamal'],
-    industries: [],
-    factors: []
-  },
-  {
-    id: 'utensils-hem',
-    title: 'Commercial Ladles & Tools',
-    subtitle: '',
-    details: 'commercial ladles and tools supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/commercial_ladles_and_tools.webp',
-    category: 'Kitchen Utensils',
-    brands: ['Hem'],
+    brands: ['Nilkamal'],
     industries: [],
     factors: []
   },
@@ -828,7 +817,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Commercial Kitchen Vessels',
     subtitle: '',
     details: 'commercial kitchen vessels supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/commercial_kitchen_prep_tools.webp',
+    image: '/images/commercial_stockpots.webp',
     category: 'Kitchen Utensils',
     brands: ['Mosaic'],
     industries: [],
@@ -850,7 +839,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Ingredient Bins',
     subtitle: '',
     details: 'ingredient bins supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/image__stainless_steel_brassware__69672dfd.webp',
+    image: '/images/polyguard_food_bins.webp',
     category: 'Kitchen Utensils',
     brands: ['Polyguard'],
     industries: [],
@@ -894,20 +883,20 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Commercial Kitchenware',
     subtitle: '',
     details: 'commercial kitchenware supports food preparation, cooking, storage, or buffet service in professional kitchens.',
-    image: '/images/image__stainless_steel_brassware__69672dfd.webp',
+    image: '/images/commercial_ladles_and_tools.webp',
     category: 'Kitchen Utensils',
     brands: ['Rudra'],
     industries: [],
     factors: []
   },
   {
-    id: 'utensils-sujatha',
+    id: 'utensils-sujata',
     title: 'Commercial Mixers & Blenders',
     subtitle: '',
     details: 'commercial mixers and blenders supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_mixers_blenders.webp',
     category: 'Kitchen Utensils',
-    brands: ['Sujatha'],
+    brands: ['Sujata'],
     industries: [],
     factors: []
   },
@@ -938,7 +927,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Utility Bins & Segregation',
     subtitle: '',
     details: 'utility bins and segregation helps staff clean, maintain, and restock guest and shared areas.',
-    image: '/images/image_3_c35c9821.webp',
+    image: '/images/housekeeping_conta_bins.webp',
     category: 'House Keeping',
     brands: ['Conta'],
     industries: [],
@@ -960,7 +949,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Hospitality Bins & Carts',
     subtitle: '',
     details: 'hospitality bins and carts helps staff clean, maintain, and restock guest and shared areas.',
-    image: '/images/housekeeping_service_cart.webp',
+    image: '/images/housekeeping_familyplastic_cart.webp',
     category: 'House Keeping',
     brands: ['Family Plastic'],
     industries: [],
@@ -971,7 +960,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Professional Cleaning Tools',
     subtitle: '',
     details: 'professional cleaning tools helps staff clean, maintain, and restock guest and shared areas.',
-    image: '/images/image__cleaning_equipment___janitorial__b009223f.webp',
+    image: '/images/housekeeping_gala_tools.webp',
     category: 'House Keeping',
     brands: ['Gala'],
     industries: [],
@@ -1376,6 +1365,7 @@ export interface LinenProductDetail {
   tagline: string;
   writeup: string[];
   lineup?: CutleryLineup;
+  portfolio?: string[];
 }
 
 export const LINEN_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
@@ -1946,9 +1936,260 @@ export const CUTLERY_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
   }
 };
 
-/** Copy for the brand-free ranges, Cleaning Chemicals, and Cutlery. */
+const ARCOROC_DETAIL: LinenProductDetail = {
+  tagline: 'Commercial-Grade Glassware, Made Everyday Proof',
+  writeup: [
+    'Crafted with European glassmaking heritage and commercial-grade strength, Arcoroc delivers fully tempered, everyday-proof glassware and tableware built for busy HORECA service.',
+    'Engineered for superior shock resistance, crystal clarity, and high-turnover commercial dishwashing across hotels, bars, restaurants, and banquets.'
+  ],
+  portfolio: [
+    'Barware', 'Beer Glasses', 'Bowls',
+    'Carafe', 'Champagne Glass', 'Cocktail Glasses',
+    'Decanters', 'Ice Cream Cups', 'Jars',
+    'Plates', 'Shot Glass', 'Stemware',
+    'Tea & Coffee Mugs', 'Tumblers', 'Water Jug',
+    'Wine Glasses'
+  ]
+};
+
+const BOROSIL_DETAIL: LinenProductDetail = {
+  tagline: 'Solutions for Everyday Living',
+  writeup: [
+    'Crafted from 100% pure borosilicate glass, Borosil glassware resists extreme thermal shock, moving seamlessly from the freezer to the microwave oven or direct flame.',
+    'Non-porous, stain-resistant, and completely BPA-free, keeping every meal pure, fresh, and spotless.'
+  ],
+  portfolio: [
+    'Barware & Accessories', 'Beer Mugs', 'Carafes',
+    'Glass Bottle with SS Lids', 'Glass Bottles', 'Glass Tumblers',
+    'Jigger', 'Jugs', 'Katoris',
+    'Mugs', 'Plates', 'Shot Glasses',
+    'Storage Jars', 'Tea & Coffee Cups', 'Wooden Tray'
+  ]
+};
+
+/* ── Crockery: client tagline, write-up & product portfolio per brand ─────── */
+export const CROCKERY_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
+  'crockery-arcoroc': ARCOROC_DETAIL,
+  'crockery-stemware-arcoroc': ARCOROC_DETAIL,
+  'crockery-ariane': {
+    tagline: 'Designed for Hospitality',
+    writeup: [
+      'Where culinary creativity meets commercial strength, Ariane Fine Porcelain crafts 100% vegetarian, bone-ash-free tableware built to endure.',
+      'Backed by chip-resistant durability, its versatile collections frame every dish from casual dining to luxury banquets.'
+    ],
+    portfolio: [
+      'Bowls', 'Bud Vases', 'Butter Dish',
+      'Coffee Mugs', 'Hollowware', 'Milk/Cream Pitchers',
+      'Plates', 'Platters', 'Salt & Pepper Shaker',
+      'Saucers', 'Tea Cup', 'Tea Pots',
+      'Toothpick Holder'
+    ]
+  },
+  'crockery-bharat': {
+    tagline: 'Refined Bone China Tableware, Trusted by Top Hotels & Caterers.',
+    writeup: [
+      'India’s trusted name in fine bone china, Bharat Potteries Ltd. crafts lightweight, translucent crockery engineered for commercial hospitality.',
+      'From classic whites to banquet-ready designs, every piece pairs timeless elegance with everyday durability.'
+    ],
+    portfolio: [
+      'Bowls', 'Casserole with Lids', 'Chutney/Pickle Dishes',
+      'Coffee Pot', 'Hollowware', 'Katoris',
+      'Milk Creamer', 'Plates', 'Platters',
+      'Salt & Pepper Shaker', 'Soup Bowl', 'Sugar Pots',
+      'Tea Pot', 'Tea/Coffee Cups', 'Thali/Snack Plates'
+    ]
+  },
+  'crockery-borosil': BOROSIL_DETAIL,
+  'crockery-stemware-borosil': BOROSIL_DETAIL,
+  'crockery-cello': {
+    tagline: 'Chip-Resistant Food-Grade Melamine Dinnerware',
+    writeup: [
+      'Built to withstand both busy family meals and high-traffic HoReCa dining, Cello Melamine offers chip-resistant, food-grade dinnerware in White, Black, Onyx, Terracotta, Muddy & Walnut.',
+      'Delivers the elegance of fine ceramic in lightweight, shatterproof, and space-saving stackable designs.'
+    ],
+    portfolio: [
+      'Bowls', 'Bread Basket', 'Bucket with Handle',
+      'Buffet Bowls', 'Chaat Bowls', 'Cups',
+      'Fork', 'Handi', 'Kadai',
+      'Kullad', 'Mugs', 'Napkin Holder',
+      'Pickle Bowl', 'Pickle Trays', 'Plates',
+      'Platters', 'Risers', 'Salt & Pepper Set',
+      'Scoop', 'Serving Bowls', 'Serving Pan',
+      'Soup Bowl', 'Soup Liner', 'Soup Spoon',
+      'Spice Jar', 'Spoon', 'Sugar Sachet',
+      'Trays'
+    ]
+  },
+  'crockery-claycraft': {
+    tagline: 'Artistry in Every Serve — A Synonym for Quality Tableware',
+    writeup: [
+      'Designed for hotels, restaurants, and large-scale banquets, Clay Craft’s commercial ceramic collection delivers restaurant-grade strength without compromising on elegance.',
+      'Featuring reinforced edges, stackable silhouettes, and a scratch-resistant glaze, every lead- and cadmium-free piece is built to endure daily high-turnover service.'
+    ],
+    portfolio: [
+      'Ash Tray', 'Bowls', 'Budvase',
+      'Butter Dish', 'Chip & Dip', 'Coaster',
+      'Condiment Dish', 'Creamer', 'Cruet Set',
+      'Egg Cup', 'Gravy Boat', 'Gravy Sauce Boat',
+      'Grill Plate', 'Handi', 'Ice Cream Cup',
+      'Kadai', 'Katori', 'Kettle',
+      'Monkey Dish', 'Mug', 'Napkin Holder',
+      'Pickle Tray Set', 'Pizza Pan', 'Plates',
+      'Platters', 'Salt & Pepper Set', 'Saucer',
+      'Soap Dish', 'Soup Bowls', 'Spoons',
+      'Straw Holder', 'Sugar Sachet Holder', 'Tea Cup',
+      'Tea Pot', 'Thali Platter', 'Toothpick Holder',
+      'Yin Yan Dish'
+    ]
+  },
+  'crockery-dinewell': {
+    tagline: 'Elegance On Every Table.',
+    writeup: [
+      'Dinewell Melamine & Ceramic Crockery is trusted by HORECA for premium melamine and ceramic dinnerware, combining elegant design, durable quality, and a refined finish for every table and event.'
+    ],
+    portfolio: [
+      'Bowl', 'Chip & Dip', 'Cruet Set',
+      'Cups', 'Fondue Pot', 'Handi',
+      'Kadhai', 'Milk Creamer', 'Mugs',
+      'Pickle Set', 'Plates', 'Platters',
+      'Saucer', 'Serving Spoon', 'Soup Spoon',
+      'Sugar Sachet'
+    ]
+  },
+  'crockery-finware': {
+    tagline: 'Modern Style. Unbreakable Strength — Tough, Light, Refined.',
+    writeup: [
+      'Finware’s 100% food-grade melamine tableware combines the upscale look of designer crockery with shatterproof durability.',
+      'Stain-resistant, stackable, and dishwasher-safe, these BPA-free pieces keep food presentation sharp while eliminating breakage costs.'
+    ],
+    portfolio: [
+      'Bowls', 'Casseroles', 'Cups',
+      'Glass Tumblers', 'Handis', 'Katoris',
+      'Ladles', 'Mugs', 'Plates',
+      'Platters', 'Serving Trays', 'Spoons'
+    ]
+  },
+  'crockery-jcpl': {
+    tagline: 'Crafted Perfection — Fine Porcelain Tableware.',
+    writeup: [
+      'From classic crisp whiteware to handcrafted reactive glazes, JCPL (Jaipur Ceramics) equips modern chefs and hospitality teams with commercial-grade fine porcelain designed to elevate every serve.',
+      'Its crisp white collection suits any table setting with simplicity and functionality — chip-resistant, stackable, and safe for microwaves, ovens, and commercial dishwashers, with lead- and cadmium-free glazes.'
+    ],
+    portfolio: [
+      'Bowls', 'Coffee Mugs', 'Coffee Pot',
+      'Creamer', 'Donga with Lid', 'Handi',
+      'Monkey Dish', 'Pickle Trays', 'Plates',
+      'Platters', 'Soup Spoon', 'Tea Cups',
+      'Tea Pot'
+    ]
+  },
+  'crockery-ocean': {
+    tagline: 'Cheers to Beyond Ordinary Everyday',
+    writeup: [
+      'Ocean Glassware is a Thailand-based glass tableware brand bringing refined elegance and commercial-grade durability to luxury dining and premier hospitality venues.',
+      'Crafted with brilliant clarity and timeless poise, its wide range of glasses elevates fine table service and memorable guest experiences.'
+    ],
+    portfolio: [
+      'Ash Trays', 'Beer Glasses', 'Carafes',
+      'Champagne Glasses', 'Coasters', 'Cocktail Glasses',
+      'Coffee Cup', 'Dessert Bowl', 'Double Walled Glasses',
+      'Drinking Glasses', 'Ice Cream Bowl', 'Pitchers',
+      'Tea Cup', 'Tumblers', 'Water Jugs',
+      'Wine Glass'
+    ]
+  },
+  'crockery-servewell': {
+    tagline: 'Come, Serve Happiness',
+    writeup: [
+      'Servewell brings a wide and exciting premium range of 100% food-grade melamine dinnerware and displayware that is chip- and stain-resistant, dishwasher-safe, and built for hot and cold food service.',
+      'Widely trusted by hotels, restaurants, food service operators, supermarkets, and caterers, Servewell adds operational flexibility across every cuisine.'
+    ],
+    portfolio: [
+      'Ash Trays', 'Biryani Bowls', 'Bowls',
+      'Casserole', 'Chip & Dip', 'Coasters',
+      'Condiment Sets', 'Cups', 'Gastronomy Pans',
+      'Handi', 'Kadai', 'Katoris',
+      'Miniatures', 'Mugs', 'Partition Plates',
+      'Pickle', 'Plates', 'Platters',
+      'Riser', 'Salt & Pepper Sets', 'Scoop',
+      'Skillet', 'Soup Bowl', 'Soup Liners',
+      'Soup Spoon', 'Spoons', 'Tissue Holder',
+      'Trays', 'Tumblers'
+    ]
+  },
+  'crockery-superware': {
+    tagline: 'Quality the World Trusts — 100% Pure Melamine',
+    writeup: [
+      'Superware is a global melamine tableware brand widely recognized for producing 100% food-grade melamine dishes, serving ware, and kitchenware.',
+      'With unique, exclusive designs built to resist breaking, cracking, and chipping for everyday or commercial dining, Superware is dishwasher-safe and heat-resistant up to 140°C.'
+    ],
+    portfolio: [
+      'Bowls', 'Chip & Dip', 'Coasters',
+      'Coffee Mugs', 'Condiment Set', 'Egg Holder',
+      'Handi Bowl', 'Handy Pans', 'Ice Cream Bowl',
+      'Kadai', 'Katori', 'Kullad',
+      'Ladle', 'Napkin Holder', 'Nappy Bowl',
+      'Partition Plates', 'Pickle Bowl', 'Pitchers',
+      'Plates', 'Platters', 'Salt & Pepper Set',
+      'Sandwich Plate', 'Sauce Dish', 'Slant Bowls',
+      'Slant Platter', 'Soup Bowl', 'Soup Spoon',
+      'Tea Cup', 'Tray', 'Tumblers'
+    ]
+  },
+  'crockery-union': {
+    tagline: 'Made for Everyday Dining and Shared Moments',
+    writeup: [
+      'Union Glassware is where clarity meets craftsmanship — made from high-quality, food-safe glass with a brilliant crystal-clear finish that keeps every table looking bright and clean.',
+      'Lightweight, balanced, and engineered for daily wear, it is tough and durable for busy hotels, banquets, cafes, restaurants, and home dining alike.'
+    ],
+    portfolio: [
+      'Ashtrays', 'Barware', 'Beer Mugs',
+      'Coasters', 'Coffee Cups', 'Glass Bowls',
+      'Juice Tumblers', 'Saucers', 'Tea Cup',
+      'Water Glass'
+    ]
+  },
+  'crockery-v4': {
+    tagline: 'Experience Innovation — Strong. Safe. Smart',
+    writeup: [
+      'V4 is an Indian commercial kitchenware and unbreakable tableware brand manufactured by Jivan Plastics India LLP.',
+      'Operating a portfolio of 250 to 300 in-house products across sub-brands including Jonas, Aqua, Barco, and Squeeze It, V4 serves domestic and HoReCa venues with 100% food-grade, recyclable polycarbonate (PC) and polypropylene (PP) items.'
+    ],
+    portfolio: [
+      'Bar Strip', 'Bar Candy', 'Bar Mat',
+      'Beer Mugs', 'Bowls', 'Dome Cover',
+      'Chilli Shaker', 'Chopping Board', 'Color Glass',
+      'Condiment Rack', 'Cups', 'Cutlery Rack',
+      'Display Trays', 'Glass Rack', 'Ice Cream Cups',
+      'Jigger', 'Katori', 'Muddler',
+      'PC Glass Tumblers', 'Pepper Shaker', 'Plate Rack',
+      'Platter', 'Pyramid Series Squeeze Bottle', 'Rock Glass',
+      'Salt Shaker', 'Shot Glass', 'Squeeze Bottle',
+      'Storage Containers', 'Storer & Pourer', 'Tissue Dispenser',
+      'Trays', 'Wine Glass'
+    ]
+  },
+  'crockery-yera': {
+    tagline: 'Rooted in Science, Crafted for Life — Celebrate Every Day with Yera.',
+    writeup: [
+      'Yera Glassware is crafted from premium food-safe glass with brilliant clarity, comfort, and durability — lightweight yet strong, easy to clean, and built to retain its shine through daily hotel, cafe, and banquet service.',
+      'Pioneering durable Indian glassware, Yera blends decades of craftsmanship with modern designs from sleek airtight storage jars to stylish drinkware and carafe sets.'
+    ],
+    portfolio: [
+      'Carafe Sets', 'Coffee Mugs', 'Dip/Sauce Bowls',
+      'Dispenser Jars', 'Glass Bottles', 'Ice Cream Bowls',
+      'Juice Glass', 'Mason Jars', 'Mixing Bowls',
+      'Pudding Sets', 'Saucers', 'Serving Bowls',
+      'Stackable Jars', 'Storage Jars', 'Tea Cups',
+      'Tumblers', 'Water Glass', 'Whiskey Glass'
+    ]
+  }
+};
+
+/** Copy for Crockery, brand-free ranges, Cleaning Chemicals, and Cutlery. */
 export function productCopyFor(productId: string): LinenProductDetail | null {
   return (
+    CROCKERY_PRODUCT_DETAILS[productId] ??
     LINEN_PRODUCT_DETAILS[productId] ??
     GUEST_PRODUCT_DETAILS[productId] ??
     KITCHEN_PRODUCT_DETAILS[productId] ??
@@ -1980,17 +2221,17 @@ export const WHO_WE_SERVE: WhoWeServeItem[] = [
   {
     title: 'Hotels',
     description: 'Premium guest amenities, luxury linens and housekeeping hardware for boutique & chain hotels.',
-    image: '/images/image__hotels__8af4967c.webp'
+    image: '/images/who_we_serve_hotels.webp'
   },
   {
     title: 'Restaurants & Cafes',
     description: 'Commercial tableware, cutlery, heavy cookware and hygiene solutions for dining operations.',
-    image: '/images/image__restaurants__6ff4e1ae.webp'
+    image: '/images/who_we_serve_restaurants.webp'
   },
   {
     title: 'Catering',
     description: 'Reliable banquetware, chaffing systems, catering vessels and bulk logistics for large events.',
-    image: '/images/image__buffet___beverage_equipment__f2c7e5ac.webp'
+    image: '/images/who_we_serve_catering.webp'
   }
 ];
 
@@ -2564,11 +2805,92 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
     let isMelamine = false;
     if (product.category === 'Crockery') {
       isMelamine =
-        product.brands.some(b => ['Finware', 'Servewell', 'Superware', 'V 4', 'Dinewell'].includes(b)) ||
+        product.brands.some(b => ['Cello', 'Dinewell', 'Finware', 'Servewell', 'Superware'].includes(b)) ||
         /melamine/i.test(product.title) ||
         /melamine/i.test(product.subtitle);
 
-      if (isMelamine) {
+      const crockerySpecs: Record<string, ProductHighlight[]> = {
+        Arcoroc: [
+          { label: 'Material', value: 'Commercial-grade tempered glass & opalware' },
+          { label: 'Durability', value: 'Shock-resistant & built for high-turnover HORECA dishwashing' },
+          { label: 'Range', value: 'Barware, stemware, tumblers, carafes, plates & bowls' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        Ariane: [
+          { label: 'Material', value: 'Fine porcelain (100% vegetarian, bone-ash-free)' },
+          { label: 'Durability', value: 'Chip-resistant commercial vitrified strength' },
+          { label: 'Use', value: 'Casual dining to luxury hotel banquets' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        'Bharath Potteries': [
+          { label: 'Material', value: 'Fine bone china — lightweight & translucent' },
+          { label: 'Finish', value: 'Classic whites & banquet-ready hospitality designs' },
+          { label: 'Durability', value: 'Engineered for everyday commercial hospitality service' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        Borosil: [
+          { label: 'Material', value: '100% pure borosilicate glass (BPA-free & non-porous)' },
+          { label: 'Thermal Resistance', value: 'Extreme thermal shock resistant — freezer to microwave or direct flame' },
+          { label: 'Safety & Care', value: 'Stain-resistant, dishwasher-safe, zero odour retention' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        'Claycraft Fine Tableware': [
+          { label: 'Material', value: 'Commercial-grade ceramic (lead- and cadmium-free)' },
+          { label: 'Durability', value: 'Reinforced edges, stackable silhouettes & scratch-resistant glaze' },
+          { label: 'Use', value: 'Hotels, restaurants & large-scale banquets' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        JCPL: [
+          { label: 'Material', value: 'Commercial-grade fine porcelain (lead- and cadmium-free)' },
+          { label: 'Finishes', value: 'Classic crisp whiteware & handcrafted reactive glazes' },
+          { label: 'Appliance Safety', value: 'Chip-resistant, stackable; safe for microwaves, ovens & commercial dishwashers' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        Ocean: [
+          { label: 'Material', value: 'Lead-free crystal glass (Thailand)' },
+          { label: 'Temperature', value: 'Heat resistant up to 140°C, suitable for hot & cold food service; avoid direct flame' },
+          { label: 'Durability & Safety', value: 'Dishwasher safe, colour safe for food contact' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        Union: [
+          { label: 'Material', value: 'High-quality food-safe glass with crystal-clear finish' },
+          { label: 'Ergonomics', value: 'Lightweight, balanced & comfortable to hold' },
+          { label: 'Durability', value: 'Resistant to daily wear for hotels, banquets, cafes & restaurants' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ],
+        V4: [
+          { label: 'Material', value: '100% food-grade recyclable polycarbonate (PC) & polypropylene (PP)' },
+          { label: 'Manufacturer', value: 'Jivan Plastics India LLP (250–300 in-house products)' },
+          { label: 'Sub-Brands', value: 'Jonas, Aqua, Barco & Squeeze It' },
+          { label: 'Durability', value: 'Unbreakable commercial kitchenware & barware for HoReCa' }
+        ],
+        Yera: [
+          { label: 'Material', value: 'Premium quality food-safe glass with brilliant clarity' },
+          { label: 'Durability', value: 'Lightweight yet strong; retains shine through daily commercial use' },
+          { label: 'Range', value: 'Drinkware, tumblers, carafe sets, mason jars & airtight storage jars' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
+        ]
+      };
+
+      const brand = product.brands[0];
+      if (brand === 'Cello') {
+        specs = [
+          { label: 'Material', value: '100% Food Grade Melamine' },
+          { label: 'Colour Finishes', value: 'White, Black, Onyx, Terracotta, Muddy & Walnut' },
+          { label: 'Durability', value: 'Chip-resistant, lightweight, shatterproof & stackable' },
+          { label: 'Safe for Dishwasher', value: 'Safe for Dish Washer Use' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 / 48 per master carton' }
+        ];
+      } else if (brand === 'Dinewell') {
+        specs = [
+          { label: 'Material', value: 'Premium Food-Grade Melamine & Ceramic Crockery' },
+          { label: 'Safe for Dishwasher', value: 'Safe for Dish Washer Use' },
+          { label: 'Heat Resistance', value: 'Heat Resistance up to Temperature of 140°C (melamine range)' },
+          { label: 'Durability', value: 'Resistance to Breaking, Cracking, & Chipping' },
+          { label: 'Finish', value: 'Glazed Finish' },
+          { label: 'Packing', value: '6 pieces per inner box; 24 / 48 per master carton' }
+        ];
+      } else if (isMelamine) {
         specs = [
           { label: 'Material', value: '100% Food Grade Melamine' },
           { label: 'Safe for Dishwasher', value: 'Safe for Dish Washer Use' },
@@ -2580,16 +2902,8 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
           { label: 'Freezer Safe', value: 'Freezer safe' },
           { label: 'Packing', value: '6 pieces per inner box; 24 / 48 per master carton' }
         ];
-      } else if (product.brands.includes('Ocean')) {
-        specs = [
-          { label: 'Material', value: 'Lead-free crystal glass' },
-          { label: 'Items Available', value: 'Beer Mugs, Champagne Flutes, Coffee Mugs, Decanters, Ice cream Sundae cups, Juice Glass, Mixing Bowls, Pop Jar, Salad bowls, Shot Glass, Tea Cup, Water Glass, Wine Glass, Coffee & Tea Mug' },
-          { label: 'Temperature', value: 'Heat resistant up to 140°C, suitable for hot & cold food service; avoid direct flame' },
-          { label: 'Durability & Safety', value: 'Dishwasher safe, colour safe for food contact' },
-          { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
-        ];
-      } else if (/glass|stemware|drinkware/.test(title)) {
-        specs = [{ label: 'Material', value: 'Clear soda-lime glass' }, { label: 'Capacity', value: '300 ml wine glass; 350 ml tumbler' }, { label: 'Dimensions', value: 'Approx. 7.5 cm rim × 21 cm height (wine glass)' }, { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }];
+      } else if (brand && crockerySpecs[brand]) {
+        specs = crockerySpecs[brand];
       } else {
         specs = [{ label: 'Material', value: 'Vitrified ceramic, glazed finish' }, { label: 'Typical pieces', value: '27 cm dinner plate, 20 cm side plate, 15 cm bowl' }, { label: 'Temperature', value: 'Suitable for hot food service; avoid direct flame' }, { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }];
       }
@@ -2650,7 +2964,8 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
       else if (/hygiene bags/.test(title)) specs = [{ label: 'Laundry bag', value: '50 × 70 cm, non-woven fabric' }, { label: 'Hygiene bag', value: 'Approx. 12 × 20 cm, disposable' }, { label: 'Pack format', value: 'Individually folded guest-room supply' }, { label: 'Packing', value: '100 pieces per inner pack' }];
       else specs = [{ label: 'Item size', value: 'Drinking straw: 20 cm; coaster: 9 cm diameter' }, { label: 'Material', value: 'Paper or food-contact plastic, by item' }, { label: 'Pack quantity', value: '100 pieces per retail pack' }, { label: 'Carton quantity', value: '20 retail packs per carton' }];
     } else if (product.category === 'Kitchen Utensils') {
-      if (/ingredient.*bin/.test(title)) specs = [{ label: 'Material', value: 'Food-grade polyethylene' }, { label: 'Capacity', value: '81 L' }, { label: 'Dimensions', value: 'Approx. 33 × 74 × 71 cm' }, { label: 'Packing', value: '1 bin per carton' }];
+      if (product.id === 'utensils-varmora') specs = [{ label: 'Manufacturer', value: 'Varmora Plastech Pvt. Ltd.' }, { label: 'Material', value: '100% food-grade BPA-free virgin polymer & insulated SS interiors' }, { label: 'Range', value: 'Airtight modular storage containers, insulated casseroles & prep utility ware' }, { label: 'Care', value: 'Stain-resistant, shatter-resistant & dishwasher-safe' }];
+      else if (/ingredient.*bin/.test(title)) specs = [{ label: 'Material', value: 'Food-grade polyethylene' }, { label: 'Capacity', value: '81 L' }, { label: 'Dimensions', value: 'Approx. 33 × 74 × 71 cm' }, { label: 'Packing', value: '1 bin per carton' }];
       else if (/storage containers|food containers/.test(title)) specs = [{ label: 'Material', value: 'Polypropylene, translucent' }, { label: 'Capacities', value: '1.5 L, 3.8 L and 7.6 L' }, { label: 'Temperature range', value: '-20°C to 100°C' }, { label: 'Packing', value: '12 containers per case' }];
       else if (/gn food pans|gastronorm pans/.test(title)) specs = [{ label: 'Material', value: 'Stainless steel, 0.7 mm nominal thickness' }, { label: 'Size', value: 'GN 1/1, 530 × 325 mm' }, { label: 'Depth / capacity', value: '65 mm / approx. 8.5 L' }, { label: 'Packing', value: '6 pans per carton' }];
       else if (/cutting boards/.test(title)) specs = [{ label: 'Material', value: 'High-density polyethylene (HDPE)' }, { label: 'Size', value: '450 × 300 × 12 mm' }, { label: 'Colour options', value: 'Red, blue, green, yellow, white and brown' }, { label: 'Packing', value: '1 board per sleeve' }];
@@ -2725,9 +3040,11 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
       specs = engineeringSpecs[product.id] || [{ label: 'Capacity', value: 'Approx. 20 L working capacity' }, { label: 'Construction', value: '304 stainless-steel food-contact surfaces' }, { label: 'Dimensions', value: 'Approx. 600 × 600 × 850 mm' }, { label: 'Supply', value: '230 V AC, 50 Hz' }];
     }
     const finalSpecs = SPEC_OVERRIDES[product.id] ?? specs;
-    const galleryImages = isMelamine
-      ? [product.image, '/images/melamine_features_guide.webp']
-      : [product.image];
+    const galleryImages = product.brands.includes('Arcoroc')
+      ? Array.from(new Set([product.image, '/images/crockery_arcoroc_stemware.webp', '/images/crockery_arcoroc_tableware.webp']))
+      : isMelamine
+        ? [product.image, '/images/melamine_features_guide.webp']
+        : [product.image];
 
     return [product.id, {
       tagline: product.subtitle || product.title,

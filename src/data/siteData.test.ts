@@ -15,6 +15,7 @@ import {
   linenDetailFor,
   KITCHEN_PRODUCT_DETAILS,
   GUEST_PRODUCT_DETAILS,
+  CROCKERY_PRODUCT_DETAILS,
   SECTION_INTROS,
   BRANDS_ROWS,
   CUTLERY_PRODUCT_DETAILS,
@@ -305,10 +306,10 @@ describe('siteData catalog integrity', () => {
 
   it('removes discontinued brands and adds the requested preferred brands', () => {
     const allLogos = BRANDS_ROWS.flat().map(b => b.name);
-    for (const removed of ['Rubbermaid', 'Tork', 'Betco']) {
+    for (const removed of ['Rubbermaid', 'Tork', 'Betco', 'H&H']) {
       expect(allLogos).not.toContain(removed);
     }
-    for (const added of ['Finware', 'Supreme', 'Venus', 'Poly Guard', 'Rudra', 'Sujatha', 'Zanuff Corvus', 'KMW', 'Kenford']) {
+    for (const added of ['Finware', 'Supreme', 'Venus', 'Poly Guard', 'Rudra', 'Sujata', 'Zanuff Corvus', 'KMW', 'Kenford', 'Varmora']) {
       expect(allLogos).toContain(added);
     }
     for (const row of BRANDS_ROWS) {
@@ -344,6 +345,53 @@ describe('siteData catalog integrity', () => {
       expect(copy?.lineup?.knives.length).toBeGreaterThan(0);
       expect(CUTLERY_PRODUCT_DETAILS[product.id]).toBeDefined();
     }
+  });
+
+  it('supplies revamped images, copy, and product portfolios for all Crockery brands', () => {
+    const crockery = CATALOG_PRODUCTS.filter(p => p.category === 'Crockery');
+    const crockeryBrands = new Set(crockery.flatMap(p => p.brands));
+    expect(Array.from(crockeryBrands).sort()).toEqual([
+      'Arcoroc',
+      'Ariane',
+      'Bharath Potteries',
+      'Borosil',
+      'Cello',
+      'Claycraft Fine Tableware',
+      'Dinewell',
+      'Finware',
+      'JCPL',
+      'Ocean',
+      'Servewell',
+      'Superware',
+      'Union',
+      'V4',
+      'Yera'
+    ]);
+
+    for (const product of crockery) {
+      expect(
+        existsSync(resolve(process.cwd(), 'public', product.image.replace(/^\//, ''))),
+        `${product.image} must exist on disk`
+      ).toBe(true);
+
+      const copy = productCopyFor(product.id);
+      expect(copy, `${product.id} needs tagline, write-up & portfolio`).not.toBeNull();
+      expect(copy?.tagline.trim()).toBeTruthy();
+      expect(copy?.writeup.length).toBeGreaterThan(0);
+      expect(copy?.portfolio?.length).toBeGreaterThan(0);
+      expect(CROCKERY_PRODUCT_DETAILS[product.id]).toBeDefined();
+    }
+  });
+
+  it('updates Kitchen Utensils brands (Varmora, Nilkamal, Sujata; removes Anchor & Hem)', () => {
+    const utensils = CATALOG_PRODUCTS.filter(p => p.category === 'Kitchen Utensils');
+    const utensilBrands = new Set(utensils.flatMap(p => p.brands));
+    expect(utensilBrands.has('Anchor Utensils')).toBe(false);
+    expect(utensilBrands.has('Hem')).toBe(false);
+    expect(utensilBrands.has('Cambro Nilkamal')).toBe(false);
+    expect(utensilBrands.has('Varmora')).toBe(true);
+    expect(utensilBrands.has('Nilkamal')).toBe(true);
+    expect(utensilBrands.has('Sujata')).toBe(true);
   });
 
 });

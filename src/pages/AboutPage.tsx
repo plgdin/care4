@@ -1,17 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  ArrowRight, 
-  Truck, 
+import {
+  ArrowRight,
+  Truck,
   Users,
   Award,
   PackageCheck,
   Ruler,
   Headphones
 } from 'lucide-react';
-import { 
-  ABOUT_STATS, 
-  WHO_WE_SERVE, 
-  WHAT_WE_OFFER 
+import {
+  ABOUT_STATS,
+  WHO_WE_SERVE,
+  WHAT_WE_OFFER
 } from '../data/siteData';
 
 interface AboutPageProps {
@@ -126,9 +126,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           {/* Right Column Image & Floating Stats */}
           <div className="our-story-right">
             <div className="story-image-card">
-              <img 
-                src="/images/image__restaurant_setting__c005091f.webp" 
-                alt="Hospitality Dining Experience" 
+              <img
+                src="/images/about_restaurant_setting.webp"
+                alt="Hospitality Dining Experience"
                 className="story-img"
                 loading="lazy"
                 decoding="async"

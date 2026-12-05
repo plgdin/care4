@@ -3,7 +3,8 @@ import {
   X,
   FileText,
   ArrowRight,
-  Utensils
+  Utensils,
+  Package
 } from 'lucide-react';
 import {
   ProductCatalogCard,
@@ -242,6 +243,23 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     </div>
                   );
                 })()}
+
+                {/* Brand Product Portfolio (3-column grid) */}
+                {copyDetail?.portfolio && copyDetail.portfolio.length > 0 && (
+                  <div className="pdm-portfolio-section">
+                    <div className="pdm-hl-head">
+                      <Package size={18} className="pdm-hl-ico" />
+                      <span>{product.brands[0] ? `${product.brands[0]} Product Portfolio` : 'Product Portfolio'}</span>
+                    </div>
+                    <div className="pdm-portfolio-grid">
+                      {copyDetail.portfolio.map((item) => (
+                        <div key={item} className="pdm-portfolio-item">
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Brand Catalogue */}
                 <div className="pdm-catalogue-box">
@@ -654,6 +672,44 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
         .pdm-lineup-table tbody tr:nth-child(even) {
           background: #fafbfc;
+        }
+
+        /* Brand Product Portfolio Grid */
+        .pdm-portfolio-section {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-top: 18px;
+        }
+
+        .pdm-portfolio-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          overflow: hidden;
+          background: #ffffff;
+        }
+
+        .pdm-portfolio-item {
+          padding: 9px 12px;
+          font-size: 14.5px;
+          font-weight: 500;
+          color: #334155;
+          line-height: 1.35;
+          border-bottom: 1px solid #f1f5f9;
+          border-right: 1px solid #f1f5f9;
+          background: #ffffff;
+        }
+
+        .pdm-portfolio-item:nth-child(odd) {
+          background: #fafbfc;
+        }
+
+        @media (max-width: 640px) {
+          .pdm-portfolio-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
         }
 
         /* Modal Footer */
