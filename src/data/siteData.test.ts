@@ -305,10 +305,10 @@ describe('siteData catalog integrity', () => {
 
   it('removes discontinued brands and adds the requested preferred brands', () => {
     const allLogos = BRANDS_ROWS.flat().map(b => b.name);
-    for (const removed of ['Rubbermaid', 'Tork', 'Betco']) {
+    for (const removed of ['Rubbermaid', 'Tork', 'Betco', 'H&H', 'Sujatha']) {
       expect(allLogos).not.toContain(removed);
     }
-    for (const added of ['Finware', 'Supreme', 'Venus', 'Poly Guard', 'Rudra', 'Sujatha', 'Zanuff Corvus', 'KMW', 'Kenford']) {
+    for (const added of ['Finware', 'Supreme', 'Venus', 'Poly Guard', 'Rudra', 'Sujata', 'Varmora', 'Zanuff Corvus', 'KMW', 'Kenford']) {
       expect(allLogos).toContain(added);
     }
     for (const row of BRANDS_ROWS) {
@@ -316,6 +316,38 @@ describe('siteData catalog integrity', () => {
       for (const brand of row) {
         expect(existsSync(resolve(process.cwd(), 'public', brand.logo.replace(/^\//, '')))).toBe(true);
       }
+    }
+  });
+
+  it('applies Kitchen Utensils brand updates (Varmora, Nilkamal, no Anchor or Hem)', () => {
+    const utensils = CATALOG_PRODUCTS.filter(p => p.category === 'Kitchen Utensils');
+    const utensilBrands = new Set(utensils.flatMap(p => p.brands));
+
+    expect(utensilBrands.has('Anchor Utensils')).toBe(false);
+    expect(utensilBrands.has('Hem')).toBe(false);
+    expect(utensilBrands.has('Cambro Nilkamal')).toBe(false);
+    expect(utensilBrands.has('Sujatha')).toBe(false);
+
+    expect(utensilBrands.has('Varmora')).toBe(true);
+    expect(utensilBrands.has('Nilkamal')).toBe(true);
+    expect(utensilBrands.has('Sujata')).toBe(true);
+  });
+
+  it('gives Crockery brands revamped distinct photos, copy, specifications, and portfolios', () => {
+    const crockery = CATALOG_PRODUCTS.filter(p => p.category === 'Crockery');
+    expect(crockery.length).toBe(17);
+    expect(new Set(crockery.map(p => p.image)).size).toBe(crockery.length);
+
+    for (const product of crockery) {
+      expect(
+        existsSync(resolve(process.cwd(), 'public', product.image.replace(/^\//, ''))),
+        `${product.image} must exist on disk`
+      ).toBe(true);
+      const copy = productCopyFor(product.id);
+      expect(copy, `${product.id} needs tagline, write-up, and portfolio`).not.toBeNull();
+      expect(copy?.tagline.trim()).toBeTruthy();
+      expect(copy?.writeup.length).toBeGreaterThan(0);
+      expect(copy?.portfolio?.length).toBeGreaterThan(0);
     }
   });
 

@@ -243,6 +243,35 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   );
                 })()}
 
+                {/* Brand Product Portfolio (3-column grid for Crockery items) */}
+                {copyDetail?.portfolio && copyDetail.portfolio.length > 0 && (() => {
+                  const items = copyDetail.portfolio;
+                  const colCount = 3;
+                  const rowCount = Math.ceil(items.length / colCount);
+                  return (
+                    <div className="pdm-lineup-section">
+                      <div className="pdm-hl-head">
+                        <Utensils size={18} className="pdm-hl-ico" />
+                        <span>Product Portfolio</span>
+                      </div>
+                      <div className="pdm-lineup-scroll">
+                        <table className="pdm-lineup-table pdm-portfolio-table">
+                          <tbody>
+                            {Array.from({ length: rowCount }, (_, rowIdx) => (
+                              <tr key={rowIdx}>
+                                {Array.from({ length: colCount }, (_, colIdx) => {
+                                  const item = items[rowIdx * colCount + colIdx];
+                                  return <td key={colIdx}>{item ?? ''}</td>;
+                                })}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 {/* Brand Catalogue */}
                 <div className="pdm-catalogue-box">
                   <div className="pdm-catalogue-head">
@@ -654,6 +683,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
         .pdm-lineup-table tbody tr:nth-child(even) {
           background: #fafbfc;
+        }
+
+        .pdm-portfolio-table td {
+          width: 33.333%;
         }
 
         /* Modal Footer */
