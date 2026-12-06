@@ -993,7 +993,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Commercial Tissues & Dispensers',
     subtitle: '',
     details: 'commercial tissues and dispensers helps staff clean, maintain, and restock guest and shared areas.',
-    image: '/images/centerimage_f8709305.webp',
+    image: '/images/commercial_tissues_dispensers.webp',
     category: 'House Keeping',
     brands: ['Premier'],
     industries: [],
