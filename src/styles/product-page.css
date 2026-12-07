@@ -898,6 +898,7 @@
   color: #64748b;
   line-height: 1.4;
   margin-bottom: 16px;
+  text-align: justify;
   cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -907,7 +908,10 @@
 }
 
 .lb-card-product-sub {
-  color: #94a3b8;
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-style: italic;
 }
 
 .lb-card-desc {

@@ -225,7 +225,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     details: 'Lead- and cadmium-free commercial ceramic tableware with reinforced edges, stackable silhouettes, and scratch-resistant glaze for hotels and banquets.',
     image: '/images/crockery_claycraft.webp',
     category: 'Crockery',
-    brands: ['Claycraft Fine Tableware'],
+    brands: ['Claycraft'],
     industries: [],
     factors: []
   },
@@ -310,7 +310,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     id: 'crockery-v4',
     title: 'Banquet & Catering Tableware',
     subtitle: 'Experience Innovation — Strong. Safe. Smart',
-    details: 'Unbreakable 100% food-grade recyclable polycarbonate (PC) & polypropylene (PP) tableware by Jivan Plastics India LLP across Jonas, Aqua, Barco & Squeeze It.',
+    details: 'Unbreakable 100% food-grade recyclable polycarbonate (PC) & polypropylene (PP) commercial kitchenware and tableware for HoReCa venues.',
     image: '/images/crockery_v4.webp',
     category: 'Crockery',
     brands: ['V4'],
@@ -333,7 +333,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     title: 'Luxury Cutlery Collection',
     subtitle: 'Where Elegance Meets Everyday Dining',
     details: 'Heavy-gauge 2.5mm–5mm stainless steel flatware with a lifetime rust-proof guarantee, in mirror, matte, PVD, and 24K gold finishes.',
-    image: '/images/cutlery_fns_luxury.webp',
+    image: '/images/cutlery_fns_distinct.jpg',
     category: 'Cutlery',
     brands: ['FNS'],
     industries: [],
@@ -650,7 +650,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-alltime-ingredient-bins',
     title: 'Ingredient Storage Bins',
-    subtitle: '',
+    subtitle: 'Smart Storage. Smart Living.',
     details: 'ingredient storage bins supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/alltime_ingredient_bins.webp',
     category: 'Kitchen Utensils',
@@ -661,7 +661,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-alltime-storage',
     title: 'Food Storage Containers',
-    subtitle: '',
+    subtitle: 'Smart Storage. Smart Living.',
     details: 'food storage containers supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/alltime_food_storage.webp',
     category: 'Kitchen Utensils',
@@ -672,7 +672,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-varmora',
     title: 'Food Storage Containers & Insulated Kitchenware',
-    subtitle: 'Varmora Plastech',
+    subtitle: '100% Virgin, Food-Grade, BPA-Free Kitchenware',
     details: 'Food-grade, BPA-free modular airtight storage containers, insulated casseroles, and kitchen utility ware by Varmora Plastech for commercial kitchens.',
     image: '/images/varmora_kitchenware.webp',
     category: 'Kitchen Utensils',
@@ -683,7 +683,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-bakers',
     title: 'Culinary Prep & Pastry Tools',
-    subtitle: 'Commercial Baking & Pastry Collection',
+    subtitle: 'World-Class Equipment for Modern Hospitality',
     details: 'Professional culinary prep and pastry tools: stainless steel whisks, dough scrapers, silicone spatulas, baking sheets, pastry nozzles and cake rings.',
     image: '/images/commercial_bakery_pastry_tools.webp',
     category: 'Kitchen Utensils',
@@ -694,7 +694,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-cambro-gn-pans',
     title: 'GN Food Pans',
-    subtitle: '',
+    subtitle: 'Move Smart. Stack Strong. Store Safe.',
     details: 'gn food pans supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/cambro_food_pans.webp',
     category: 'Kitchen Utensils',
@@ -705,7 +705,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-cambro-ingredient-bins',
     title: 'Ingredient Bins',
-    subtitle: '',
+    subtitle: 'Move Smart. Stack Strong. Store Safe.',
     details: 'ingredient bins supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/cambro_ingredient_bins.webp',
     category: 'Kitchen Utensils',
@@ -716,7 +716,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-chafing-mosaic',
     title: 'Commercial Roll-Top Chafing Dishes & Buffet Stations',
-    subtitle: '',
+    subtitle: 'Curated Stainless Steel Kitchen, Dining & Bar Essentials',
     details: 'commercial roll-top chafing dishes and buffet stations supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/mosaic.webp',
     category: 'Kitchen Utensils',
@@ -727,7 +727,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-chafing-pradeep',
     title: 'Commercial Roll-Top Chafing Dishes & Buffet Stations',
-    subtitle: '',
+    subtitle: 'Built for Durability — Engineered in Detail.',
     details: 'commercial roll-top chafing dishes and buffet stations supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/pradeep_chafing_dishes.webp',
     category: 'Kitchen Utensils',
@@ -738,7 +738,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-godrej-cartini',
     title: 'Professional Knives',
-    subtitle: '',
+    subtitle: 'Every Cut Is A Creation — Sharp. Strong. Stylish.',
     details: 'professional knives supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/professional_knives_godrej.webp',
     category: 'Kitchen Utensils',
@@ -749,7 +749,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-haccp-boards-alltime',
     title: 'HACCP Color-Coded Commercial Cutting Boards',
-    subtitle: '',
+    subtitle: 'Smart Storage. Smart Living.',
     details: 'haccp color-coded commercial cutting boards supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/alltime_cutting_board.webp',
     category: 'Kitchen Utensils',
@@ -760,7 +760,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-haccp-boards-cambro',
     title: 'HACCP Color-Coded Commercial Cutting Boards',
-    subtitle: '',
+    subtitle: 'Move Smart. Stack Strong. Store Safe.',
     details: 'haccp color-coded commercial cutting boards supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_cutting_boards.webp',
     category: 'Kitchen Utensils',
@@ -771,7 +771,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-indigo',
     title: 'Commercial Kitchenware',
-    subtitle: '',
+    subtitle: 'Excellence in Hotelware, Houseware and Beyond',
     details: 'commercial kitchenware supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_kitchenware_indigo.webp',
     category: 'Kitchen Utensils',
@@ -782,7 +782,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-kenford',
     title: 'Kitchen Prep Accessories',
-    subtitle: '',
+    subtitle: 'Where Elegance Meets Durability',
     details: 'kitchen prep accessories supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/kitchen_prep_accessories.webp',
     category: 'Kitchen Utensils',
@@ -793,7 +793,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-kmw',
     title: 'Kitchen Prep Appliances',
-    subtitle: '',
+    subtitle: 'Trusted by the World’s Finest Kitchens — Built Strong. Built To Last.',
     details: 'kitchen prep appliances supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/kitchen_prep_appliances.webp',
     category: 'Kitchen Utensils',
@@ -804,7 +804,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-milton',
     title: 'Commercial Kitchenware',
-    subtitle: '',
+    subtitle: 'Thermosteel Innovation for Kitchen, Dining & Service',
     details: 'commercial kitchenware supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_kitchenware_milton.webp',
     category: 'Kitchen Utensils',
@@ -815,7 +815,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-mosaic',
     title: 'Commercial Kitchen Vessels',
-    subtitle: '',
+    subtitle: 'Curated Stainless Steel Kitchen, Dining & Bar Essentials',
     details: 'commercial kitchen vessels supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_stockpots.webp',
     category: 'Kitchen Utensils',
@@ -826,7 +826,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-polyguard-containers',
     title: 'Food Containers',
-    subtitle: '',
+    subtitle: 'Unbreakable Trust',
     details: 'food containers supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_food_storage_containers.webp',
     category: 'Kitchen Utensils',
@@ -837,7 +837,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-polyguard-bins',
     title: 'Ingredient Bins',
-    subtitle: '',
+    subtitle: 'Unbreakable Trust',
     details: 'ingredient bins supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/polyguard_food_bins.webp',
     category: 'Kitchen Utensils',
@@ -848,7 +848,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-pradeep',
     title: 'Catering Degchis & Vessels',
-    subtitle: '',
+    subtitle: 'Built for Durability — Engineered in Detail.',
     details: 'catering degchis and vessels supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/pradeep_catering_degchis.webp',
     category: 'Kitchen Utensils',
@@ -859,7 +859,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-prestige',
     title: 'Commercial Cookware',
-    subtitle: '',
+    subtitle: 'The Heart of Every Indian Kitchen',
     details: 'commercial cookware supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/prestige_commercial_cookware.webp',
     category: 'Kitchen Utensils',
@@ -870,7 +870,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-rena',
     title: 'Gastronorm Pans & Holloware',
-    subtitle: '',
+    subtitle: 'A Cut Above The Rest — Make Every Chop Effortless',
     details: 'gastronorm pans and holloware supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/gastronorm_pans_holloware.webp',
     category: 'Kitchen Utensils',
@@ -881,7 +881,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-rudra',
     title: 'Commercial Kitchenware',
-    subtitle: '',
+    subtitle: 'Cook. Serve. Store. In Style',
     details: 'commercial kitchenware supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_ladles_and_tools.webp',
     category: 'Kitchen Utensils',
@@ -892,7 +892,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-sujata',
     title: 'Commercial Mixers & Blenders',
-    subtitle: '',
+    subtitle: 'Power. Performance. Perfection',
     details: 'commercial mixers and blenders supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_mixers_blenders.webp',
     category: 'Kitchen Utensils',
@@ -903,7 +903,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'utensils-zanuff',
     title: 'Commercial Equipment',
-    subtitle: '',
+    subtitle: 'Back-of-House & Front-of-House HoReCa Cookware Partner',
     details: 'commercial equipment supports food preparation, cooking, storage, or buffet service in professional kitchens.',
     image: '/images/commercial_equipment_zanuff_corvus.webp',
     category: 'Kitchen Utensils',
@@ -914,8 +914,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-cambro',
     title: 'Housekeeping Trolleys',
-    subtitle: '',
-    details: 'housekeeping trolleys helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Store Safe. Serve Smart. Stay Ready.',
+    details: 'Commercial hospitality carts and trolleys built for food preparation, serving, bussing, and housekeeping transport.',
     image: '/images/housekeeping_service_cart.webp',
     category: 'House Keeping',
     brands: ['Cambro Nilkamal'],
@@ -925,8 +925,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-conta',
     title: 'Utility Bins & Segregation',
-    subtitle: '',
-    details: 'utility bins and segregation helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Your Cleaning & Hygiene Partner',
+    details: 'Quality cleaning and hygiene products catering to housekeeping teams, facility managers, hotels, hospitals, and offices.',
     image: '/images/housekeeping_conta_bins.webp',
     category: 'House Keeping',
     brands: ['Conta'],
@@ -936,8 +936,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-dabur',
     title: 'Facility Hygiene & Air Fresheners',
-    subtitle: '',
-    details: 'facility hygiene and air fresheners helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Complete Hygiene & Freshness with Dabur Home Care',
+    details: 'Effective germ protection and long-lasting fragrances to keep homes, offices, and institutional facilities clean, safe, and welcoming.',
     image: '/images/dabur.webp',
     category: 'House Keeping',
     brands: ['Dabur'],
@@ -947,8 +947,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-familyplastic',
     title: 'Hospitality Bins & Carts',
-    subtitle: '',
-    details: 'hospitality bins and carts helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Strength in Every Shape',
+    details: 'Durable, virgin-grade household plasticware and utility essentials with practical, ergonomic designs built for daily commercial use.',
     image: '/images/housekeeping_familyplastic_cart.webp',
     category: 'House Keeping',
     brands: ['Family Plastic'],
@@ -958,8 +958,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-gala',
     title: 'Professional Cleaning Tools',
-    subtitle: '',
-    details: 'professional cleaning tools helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Built To Clean, Made To Last.',
+    details: 'Innovative brooms, mops, brushes, wipers, and cleaning tools designed to save time and effort across daily housekeeping.',
     image: '/images/housekeeping_gala_tools.webp',
     category: 'House Keeping',
     brands: ['Gala'],
@@ -969,8 +969,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-hit',
     title: 'Commercial Pest & Insect Solutions',
-    subtitle: '',
-    details: 'commercial pest and insect solutions helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Kill Pests, Kill Diseases — Protection That Never Misses.',
+    details: 'Instant, dependable pest control across mosquito, cockroach, crawling insect, and rodent solutions for cleaner, safer spaces.',
     image: '/images/pest_control_and_pesticides.webp',
     category: 'House Keeping',
     brands: ['Hit'],
@@ -980,8 +980,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-kimberly',
     title: 'Professional Paper Products & Dispensers',
-    subtitle: '',
-    details: 'clark professional paper and dispensers helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Better Care For A Better World.',
+    details: 'Touch-free dispenser systems paired with high-absorbency paper and wiping technologies to elevate washroom and facility hygiene.',
     image: '/images/paper_products_dispensers.webp',
     category: 'House Keeping',
     brands: ['Kimberly'],
@@ -991,8 +991,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-premier',
     title: 'Commercial Tissues & Dispensers',
-    subtitle: '',
-    details: 'commercial tissues and dispensers helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Real Comfort. Real Hygiene',
+    details: 'Premium facial tissues, toilet rolls, kitchen towels, hand towels, and value-added tissue products for hospitality and institutions.',
     image: '/images/commercial_tissues_dispensers.webp',
     category: 'House Keeping',
     brands: ['Premier'],
@@ -1002,8 +1002,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-fresh-n-fine',
     title: 'Tissues & Dispensers',
-    subtitle: '',
-    details: 'fresh n fine supplies facial tissues, toilet tissue, napkins and tissue dispensers for guest rooms, washrooms and shared spaces.',
+    subtitle: 'Strength you can feel, softness you’ll love',
+    details: 'High-performance tissue paper, food packaging, and washroom hygiene products made from 100% virgin fibre for high-traffic venues.',
     image: '/images/fresh_n_fine_tissues_and_dispensers.webp',
     category: 'House Keeping',
     brands: ['Fresh N Fine'],
@@ -1013,8 +1013,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-reckitt-sanitation',
     title: 'Professional Infection Control & Disinfection',
-    subtitle: '',
-    details: 'professional infection control and disinfection helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'Protect, Heal And Nurture.',
+    details: 'Trusted germ-protection, disinfection, and surface hygiene brands supporting cleaner, healthier hospitality and institutional spaces.',
     image: '/images/reckitt.webp',
     category: 'House Keeping',
     brands: ['Reckitt'],
@@ -1024,8 +1024,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   {
     id: 'housekeeping-roots',
     title: 'Commercial Floor Machines & Tools',
-    subtitle: '',
-    details: 'commercial floor machines and tools helps staff clean, maintain, and restock guest and shared areas.',
+    subtitle: 'The Complete Cleaning Solutions',
+    details: 'World-class janitorial equipment and floor care machines engineered for maximum productivity, durability, and return on investment.',
     image: '/images/roots_floor_machines.webp',
     category: 'House Keeping',
     brands: ['Roots'],
@@ -1034,10 +1034,10 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
   },
   {
     id: 'housekeeping-skylark-floorcare',
-    title: 'Professional Mops, Squeegees & Floor Care',
-    subtitle: '',
-    details: 'professional mops, squeegees and floor care helps staff clean, maintain, and restock guest and shared areas.',
-    image: '/images/professional_mops_squeegees_floor_care.webp',
+    title: 'Executive Filing & Presentation Accessories',
+    subtitle: 'Smart Filing. Sharp Impressions.',
+    details: 'Skylark Industries supplies executive filing solutions, hospitality presentation accessories, and display products built for modern offices, institutions, hotels, and restaurants.',
+    image: '/images/housekeeping_skylark_filing.jpg',
     category: 'House Keeping',
     brands: ['Skylark'],
     industries: [],
@@ -1769,6 +1769,457 @@ export const SECTION_INTROS: Record<string, { tagline: string; writeup: string }
   }
 };
 
+/* ── Kitchen Utensils: client tagline, write-up & portfolio per brand ─────── */
+const ALLTIME_DETAIL: LinenProductDetail = {
+  tagline: 'Smart Storage. Smart Living.',
+  writeup: [
+    'Alltime Plastics is a leading Indian brand in plastic houseware and kitchenware, offering strong, durable, and food-safe products for kitchen, home, and daily use.',
+    'Made from high-quality, BPA-free, food-grade plastic designed to be safe, easy to use, and built to last.'
+  ],
+  portfolio: [
+    'Butter Dishes', 'Chopping Boards', 'Colanders',
+    'Containers', 'Dinnerware Sets', 'Graters',
+    'Ice Cube Trays', 'Lunch Boxes', 'Measuring Cups',
+    'Mixing Bowls', 'Refrigerator Bottles', 'Salt & Pepper Shakers',
+    'Scoops', 'Serving Trays', 'Spoons',
+    'Strainers', 'Tumblers'
+  ]
+};
+
+const NILKAMAL_DETAIL: LinenProductDetail = {
+  tagline: 'Move Smart. Stack Strong. Store Safe.',
+  writeup: [
+    'Nilkamal is India’s largest and most trusted furniture and plastic moulded products brand.',
+    'Made with world-class technology and durable materials, every Nilkamal product is designed to be comfortable, long-lasting, and value-for-money.'
+  ],
+  portfolio: [
+    'Banquet Seating', 'Cafeteria Tables', 'Crates',
+    'Housekeeping Trolleys', 'Ice Boxes', 'Modular Storage Bins',
+    'Outdoor Lounge Furniture', 'Pallets', 'Pedal Dustbins',
+    'Plastic Chairs', 'Utility Carts', 'Wheeled / Non-Wheeled Waste Bins'
+  ]
+};
+
+const MOSAIC_DETAIL: LinenProductDetail = {
+  tagline: 'Curated Stainless Steel Kitchen, Dining & Bar Essentials',
+  writeup: [
+    'Mosaic Houseware offers a curated range of high-grade stainless steel kitchen, dining, and bar essentials designed for the modern Indian home and HORECA kitchens.',
+    'From space-saving cutlery holders and precision spice grinders to insulated flasks and elegant serving platters, every piece is engineered for durability, safety, and everyday convenience.'
+  ],
+  portfolio: [
+    'Bakeware', 'Barware', 'Baskets',
+    'Colanders', 'Cookware', 'Cutlery',
+    'Cutlery Holder', 'Dinnerware', 'Dust Bins',
+    'Kitchenware', 'Pizza Ware', 'Salt & Pepper',
+    'Serving', 'Signages', 'Table Mats',
+    'Table Tops', 'Tea & Coffee'
+  ]
+};
+
+const POLYGUARD_DETAIL: LinenProductDetail = {
+  tagline: 'Unbreakable Trust',
+  writeup: [
+    'Polyguard has stood for uncompromising quality in home and kitchen essentials made from 100% food-grade, BPA-free virgin plastic materials.',
+    'Strong, unbreakable, lightweight, and easy to clean — built to handle daily rough use in kitchens, homes, shops, and offices.'
+  ],
+  portfolio: [
+    'Air-Tight Containers', 'Boxes & Baskets', 'Brooms & Dust Pans',
+    'Brushes', 'Chopping Board', 'Cloth Hanger',
+    'Dustbins', 'Fruit Plucker', 'Jars',
+    'Jugs', 'Kadai', 'Kitchen Knives',
+    'Mops', 'Mugs', 'Non-Stick Cookware',
+    'Pressure Cooker', 'Puttu Maker', 'Sauce Pan',
+    'Scissors', 'Sharpeners', 'Soap Dishes',
+    'Stools', 'Tawa', 'Toilet Brushes',
+    'Wiper'
+  ]
+};
+
+const PRADEEP_DETAIL: LinenProductDetail = {
+  tagline: 'Built for Durability — Engineered in Detail.',
+  writeup: [
+    'Pradeep Stainless India Pvt. Ltd. delivers end-to-end equipment solutions for hotels, restaurants, cafés, and institutional kitchens.',
+    'Designed for speed, hygiene, and effortless maintenance, Pradeep Stainless empowers hospitality professionals to serve with confidence.'
+  ],
+  portfolio: [
+    'Brewer (Automated)', 'Casseroles', 'Chafing Dishes',
+    'Colanders', 'Conical Pans', 'Conveyor Toasters',
+    'Cookpots', 'Electric Deep Fryers (Single/Double)', 'Electric Soup Kettles / Urns',
+    'Electrical Steamers', 'Frying Pans', 'Liquid Warmers',
+    'PUF-Insulated Milk Boilers', 'Saucepans', 'Single & Double Food Warmers',
+    'Steamers', 'Stockpots', 'Strainers',
+    'Tea / Coffee Urns', 'Tri-Ply Cookware', 'Water Boilers'
+  ]
+};
+
+export const UTENSILS_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
+  'utensils-alltime-ingredient-bins': ALLTIME_DETAIL,
+  'utensils-alltime-storage': ALLTIME_DETAIL,
+  'utensils-haccp-boards-alltime': ALLTIME_DETAIL,
+  'utensils-bakers': {
+    tagline: 'World-Class Equipment for Modern Hospitality',
+    writeup: [
+      'Bakers empowers hospitality and foodservice businesses with world-class, reliable, and cost-effective equipment — helping commercial kitchens operate faster, safer, and more efficiently.'
+    ],
+    portfolio: [
+      'Anti-Skid Serving Trays', 'Bar Caddies', 'Blenders',
+      'Bottle Pourers', 'Chafing Dishes (Round & Rectangular)', 'Cotton Candy Makers',
+      'Cutlery Racks', 'Deep Fryers', 'Electric Bain-Maries',
+      'Electric Bone Saw Machines', 'Electric Coffee Stoves', 'Electric Coffee Warmers',
+      'Gas Fryers', 'GN Pans', 'Ice Cream Cone Makers',
+      'Induction Cookers', 'Juice Dispensers', 'Meat Mincers',
+      'Multi-Tray Food Dehydrators', 'Planetary Mixers', 'Popcorn Machines',
+      'Salt & Sugar Rimmers', 'Service Organizers', 'Single & Double Sandwich Grillers',
+      'Soup Kettles', 'Spiral Dough Mixers', 'Waffle Makers'
+    ]
+  },
+  'utensils-cambro-gn-pans': NILKAMAL_DETAIL,
+  'utensils-cambro-ingredient-bins': NILKAMAL_DETAIL,
+  'utensils-haccp-boards-cambro': NILKAMAL_DETAIL,
+  'utensils-godrej-cartini': {
+    tagline: 'Every Cut Is A Creation — Sharp. Strong. Stylish.',
+    writeup: [
+      'Godrej Cartini brings world-class kitchen expertise with a premium range of knives designed for precision, comfort, and everyday cooking.',
+      'Crafted from high-quality stainless steel with sharp, long-lasting blades and ergonomic handles for effortless cutting, chopping, slicing, and dicing.'
+    ],
+    portfolio: [
+      'All-Purpose Scissors', 'Bamboo Chopping Boards', 'Bread Knife',
+      'Carving Knife', 'Catering Scissors', 'Chef Knife',
+      'Chopping Knife', 'Cleaver Knife', 'Cutting Knife',
+      'Dicing Knife', 'Heavy-Duty Tailoring Scissors', 'Kitchen Scissors',
+      'Leaf Cutting Scissors', 'Multifunctional Kitchen Scissors', 'Paring Knife',
+      'Peeler', 'Pizza Slicer', 'Slicing Knife',
+      'Vegetable Knife'
+    ]
+  },
+  'utensils-indigo': {
+    tagline: 'Excellence in Hotelware, Houseware and Beyond',
+    writeup: [
+      'Indigo Metalware is a premier Indian manufacturer committed to excellence in metal fabrication and design.',
+      'Blending innovative engineering with uncompromising quality control, Indigo delivers reliable, precision-crafted solutions built for enduring performance across homes, hotels, and restaurants.'
+    ],
+    portfolio: [
+      'Bakeware', 'Barware', 'Bowls & Colanders',
+      'Buffetware', 'Kitchenware', 'Pizzaware',
+      'Platters', 'Sizzlers & Cast Iron', 'Tableware',
+      'Tea Urn & Hot Case', 'Tongs', 'Wire & Serving'
+    ]
+  },
+  'utensils-kmw': {
+    tagline: 'Trusted by the World’s Finest Kitchens — Built Strong. Built To Last.',
+    writeup: [
+      'KMW Metal is a trusted name in strong, durable, and precision-made metal products crafted from high-quality steel & metal with rust-proof coating.',
+      'Designed for heavy-duty use and made to last, combining strength, smart design, and value-for-money pricing.'
+    ],
+    portfolio: [
+      'Bakeware', 'Barware', 'Bowls',
+      'Colanders', 'Cookware', 'Cutlery',
+      'Kitchen Tools', 'Kitchenware', 'Pizzaware',
+      'Tableware', 'Tongs'
+    ]
+  },
+  'utensils-kenford': {
+    tagline: 'Where Elegance Meets Durability',
+    writeup: [
+      'Kenford manufactures commercial food-grade polymer (polycarbonate, melamine, PP, and ABS) hospitality and foodservice supplies.',
+      'Made from high-quality, food-safe plastic that is durable, easy to clean, and built for daily use with modern colours and smart designs.'
+    ],
+    portfolio: [
+      'Acrylic Cruets', 'Bar & Snacks', 'Bar Accessories',
+      'Bowls', 'Bowls & Pans', 'Compart Trays',
+      'Dinnerware', 'Dough Storage Boxes', 'Food Covers',
+      'Food Ingredient Bins', 'Food Service Trolley', 'Food Storage Boxes',
+      'G.N. Pans', 'Glass Racks', 'Insulated Product Series',
+      'Organizers & Cup Holders', 'Platters & Boards', 'Salad Platters',
+      'Salad Spinner', 'Snacks / Chaat Crockery', 'Storage Containers',
+      'Tableware', 'Tongs & Ladles', 'Trays',
+      'Tumblers'
+    ]
+  },
+  'utensils-milton': {
+    tagline: 'Thermosteel Innovation for Kitchen, Dining & Service',
+    writeup: [
+      'With Thermosteel Technology, Food-Grade SS 304 Stainless Steel, Leak-Proof Design & BPA-Free Material, Milton products are built for everyday reliability.',
+      'The flagship Thermosteel range is engineered with double-walled vacuum insulation and inner copper coatings to lock in temperatures for up to 24 hours.'
+    ],
+    portfolio: [
+      'Air-Tight Storage Containers', 'Bakeware', 'Biryani Pots',
+      'Bowls', 'Brooms', 'Buckets',
+      'Dustbins', 'Electric Kettles', 'Flasks',
+      'Glass Bottles', 'Glass Jars', 'Hand Blender',
+      'Hot Pots', 'Induction Cooktop', 'Insulated Casseroles',
+      'Insulated Tiffins', 'Jugs', 'Kadhai',
+      'Mops', 'PET Jars', 'Pressure Cookers',
+      'Sandwich Griller', 'Sippers', 'Sports Bottles',
+      'Stainless Steel Bottles', 'Steel Casseroles', 'Steel Jars',
+      'Steel Tiffins', 'Tawa & Pans', 'Thermosteel Bottles',
+      'Tumblers', 'Water Bottles'
+    ]
+  },
+  'utensils-chafing-mosaic': MOSAIC_DETAIL,
+  'utensils-mosaic': MOSAIC_DETAIL,
+  'utensils-polyguard-containers': POLYGUARD_DETAIL,
+  'utensils-polyguard-bins': POLYGUARD_DETAIL,
+  'utensils-chafing-pradeep': PRADEEP_DETAIL,
+  'utensils-pradeep': PRADEEP_DETAIL,
+  'utensils-prestige': {
+    tagline: 'The Heart of Every Indian Kitchen',
+    writeup: [
+      'Prestige has been India’s most trusted kitchen companion — from pressure cookers to today’s smart kitchen appliances.',
+      'Prestige Cookware and Home Appliances are built for lasting performance, energy efficiency, and everyday ease.'
+    ],
+    portfolio: [
+      'Air Fryers', 'Air Purifier', 'Barbeque',
+      'Chimneys', 'Cleaning Appliances', 'Coffee Maker',
+      'Cook Center', 'Electric Grills', 'Electric Kettles',
+      'Electric Rice Cookers', 'Gas Stoves', 'Induction Cooktops',
+      'Irons', 'Juicers', 'Multi Cookers',
+      'Oven Toaster Grillers', 'Pop Up Toaster', 'Roti Maker',
+      'Sandwich Toasters', 'Vacuum Cleaner', 'Waffle Maker'
+    ]
+  },
+  'utensils-rena': {
+    tagline: 'A Cut Above The Rest — Make Every Chop Effortless',
+    writeup: [
+      'Made from high-grade, rust-resistant stainless steel using precision grinding technology, every blade is hardened and tempered for long-lasting sharpness.',
+      'Paired with ergonomic, anti-slip handles, Rena brings professional-grade control and durability to daily meal preparation.'
+    ],
+    portfolio: [
+      'Bread Slicing Knives', 'Chef Knives', 'Choppers',
+      'Curlers', 'Decorating Knives', 'Garnishing Knives',
+      'Kitchen Knives', 'Magnetic Knife Racks', 'Mincing Knives',
+      'Paring Knives', 'Peelers', 'Pizza Cutters',
+      'Sharpening Rods', 'Shawarma Knives', 'Steak Knives',
+      'Utility Knives', 'V-Knife Sharpeners'
+    ]
+  },
+  'utensils-rudra': {
+    tagline: 'Cook. Serve. Store. In Style',
+    writeup: [
+      'Rudra Kitchen World offers commercial-grade stainless steel kitchenware and hospitality essentials.',
+      'Engineered for the relentless pace of hotels, restaurants, banquet halls, and large-scale catering operations without compromising on finish or hygiene.'
+    ],
+    portfolio: [
+      'Air-Tight Storage Drums', 'Canisters', 'Casseroles',
+      'Coffee Pots', 'Dining Thalis', 'Dry Fruit Sets',
+      'Insulated Food Carriers', 'Milk Boilers', 'Multi Kadais',
+      'Oil Dispensers', 'Puttu Makers', 'See-Through Containers',
+      'Steam Tops', 'Tea Kettles', 'Tea Urns',
+      'Triply Cookware'
+    ]
+  },
+  'utensils-sujata': {
+    tagline: 'Power. Performance. Perfection',
+    writeup: [
+      'Sujata Appliances is an Indian home and commercial appliance brand renowned for heavy-duty engineering, reliability, and performance.',
+      'Trusted across kitchens for powerful, long-lasting juicers, mixer grinders, and food prep appliances.'
+    ],
+    portfolio: [
+      'Air Fryers', 'Ceiling Fans', 'Dry Iron',
+      'Electric Kettle', 'Hand Blender', 'Juicer',
+      'Juicer Mixer Grinder', 'Mixer Blender', 'Mixer Grinder',
+      'Multi Purpose Grill', 'Pop-Up Toaster', 'Sandwich Maker'
+    ]
+  },
+  'utensils-varmora': {
+    tagline: '100% Virgin, Food-Grade, BPA-Free Kitchenware',
+    writeup: [
+      'Varmora Plastech is a leading Indian manufacturer of modern, food-grade household and kitchenware products.',
+      'Made from 100% Virgin, Food-Grade, BPA-Free Plastic — FDA Approved, Non-Toxic, Airtight, Leak-Proof, Microwave Safe, Deep Freezer Safe, Dishwasher Safe, Strong & Durable.'
+    ],
+    portfolio: [
+      'Bowls', 'Buckets', 'Canisters',
+      'Chopping Boards', 'Dinner Sets', 'Flasks',
+      'Flip-Top Sports Bottles', 'Insulated Bottles', 'Insulated Tiffins',
+      'Jugs', 'Manual Choppers', 'Masala Box',
+      'Microwave Oven', 'Mugs', 'Oil Dispensers (Oil Can)',
+      'Partition Plates', 'Plastic Bottles', 'Soap Cases',
+      'Soup Bowls', 'Stainless Steel', 'Stainless Steel Tumblers',
+      'Thermal Water Jugs', 'Tumblers', 'Utility Bins'
+    ]
+  },
+  'utensils-zanuff': {
+    tagline: 'Back-of-House & Front-of-House HoReCa Cookware Partner',
+    writeup: [
+      'Zanuff-Corvus is a premier Indian manufacturer specializing in commercial foodservice equipment and heavy-duty cookware for the HoReCa industry.',
+      'Uniting buffet and kitchen-prep innovations with high-performance professional cookware for luxury hotels, cloud kitchens, institutional canteens, and banquet caterers.'
+    ],
+    portfolio: [
+      'Buffet Solutions', 'Chafing Dishes', 'Coffee Knock Box',
+      'Combi-Fry Baskets', 'Commercial Non-Stick Frying Pans', 'Cook Pot',
+      'Dhokla Trays', 'GN Pans', 'Gelato Pans',
+      'Grill Trays', 'High Sauce Pan', 'Ice Cream Pans',
+      'Idli Trays', 'Kebab Skewers', 'Low Sauce Pan',
+      'Masala Trays', 'Perforated Baking Trays', 'SS Frying Pan',
+      'SS Grill Pan', 'Soup Kettle', 'Spike Trays',
+      'Steaming Racks'
+    ]
+  }
+};
+
+/* ── Housekeeping: client tagline, write-up & portfolio per brand ─────────── */
+export const HOUSEKEEPING_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
+  'housekeeping-cambro': {
+    tagline: 'Store Safe. Serve Smart. Stay Ready.',
+    writeup: [
+      'Cambro-Nilkamal brings over seven decades of global foodservice innovation directly to Indian commercial kitchens.',
+      'Manufactured locally in India across key product lines, they deliver international durability, food-grade safety, and faster nationwide availability.',
+      'Cambro-Nilkamal trolleys are commercial hospitality carts built for food preparation, serving, bussing, and kitchen transport in hotels, restaurants, and catering units.'
+    ],
+    portfolio: [
+      'Cafeteria & Fast-Food Trays', 'Camracks', 'Compartment Trays',
+      'Food Containers in PC', 'Glass Racks', 'GN Pans in PC & SS',
+      'Housekeeping Bins', 'Ingredient Bins', 'Insulated Food Carriers',
+      'Pedal Waste Bins', 'Premium Shelving Series', 'Service Trolleys',
+      'Utility Bins', 'Utility Trolleys', 'Washcrates'
+    ]
+  },
+  'housekeeping-conta': {
+    tagline: 'Your Cleaning & Hygiene Partner',
+    writeup: [
+      'Continental Hygiene Concepts (CONTA) is a trusted manufacturer and supplier of quality cleaning and hygiene products.',
+      'Its extensive product range caters to the diverse requirements of housekeeping teams, facility managers, hotels, hospitals, offices, industries, and other establishments.'
+    ],
+    portfolio: [
+      'Cleaning Appliances', 'Cotton Mops', 'Floor Cleaning Brushes',
+      'Guest Amenities & Toiletries', 'Hand Dryers', 'Housekeeping & Cleaning Accessories',
+      'Information Signage', 'Mop Buckets', 'Mop Wringer Trolleys',
+      'Mopping Systems', 'Safety Signage'
+    ]
+  },
+  'housekeeping-dabur': {
+    tagline: 'Complete Hygiene & Freshness with Dabur Home Care',
+    writeup: [
+      'Dabur is one of India’s most reliable names in household and commercial hygiene.',
+      'Backed by decades of consumer trust, Dabur’s Home Care range combines effective germ protection with long-lasting fragrances to keep homes, offices, and institutional facilities clean, safe, and welcoming.'
+    ],
+    portfolio: [
+      'Air Fresheners (Odonil)', 'Dishwashing & Kitchen Care (Odopic)',
+      'Floor & Surface Cleaners (Dazzl)', 'Hand Wash (Fem)',
+      'Toilet & Washroom Cleaners (Sanifresh)'
+    ]
+  },
+  'housekeeping-familyplastic': {
+    tagline: 'Strength in Every Shape',
+    writeup: [
+      'Family Plastic is one of South India’s most trusted names in quality household plasticware and utility essentials.',
+      'Backed by decades of manufacturing excellence, Family Plastic combines durable, virgin-grade materials with practical, ergonomic designs built for daily Indian living.'
+    ],
+    portfolio: [
+      'Buckets', 'Basins', 'Baskets',
+      'Bins', 'Bowls', 'Cloth Hangers',
+      'Comb', 'Containers', 'Crates',
+      'Cutlery Stand', 'Jugs', 'Lunch Boxes',
+      'Mugs', 'Pencil Box', 'Serving Plates',
+      'Soap Boxes', 'Table Mats / Dust Pans', 'Trays',
+      'Tumbler', 'Water Bottle'
+    ]
+  },
+  'housekeeping-fresh-n-fine': {
+    tagline: 'Strength you can feel, softness you’ll love',
+    writeup: [
+      'Fresh N Fine delivers a comprehensive range of high-performance tissue paper, food packaging, and washroom hygiene products tailored for hotels, restaurants, healthcare facilities, corporate offices, and institutional buyers.',
+      'Manufactured at an ISO-certified facility using 100% virgin fibre and elemental chlorine-free processes, every product is built to handle high-traffic commercial demands without compromising on softness or safety.'
+    ],
+    portfolio: [
+      'Dining & Table Napkins', 'Dispenser Systems', 'Facial Tissue Boxes',
+      'Folded Hand Towels', 'Jumbo Rolls', 'Kitchen Towels',
+      'Paper Napkins', 'Pocket Tissues', 'Toilet Rolls',
+      'Wet Wipes', 'Wraps & Foils'
+    ]
+  },
+  'housekeeping-gala': {
+    tagline: 'Built To Clean, Made To Last.',
+    writeup: [
+      'Gala is India’s most loved home cleaning brand, trusted in millions of homes for making everyday cleaning simple, smart, and effective.',
+      'From brooms and mops to brushes, wipers, and kitchen tools, Gala brings innovative designs that save time and effort for a spotless, sparkling space every single day.'
+    ],
+    portfolio: [
+      'Brooms', 'Cloth Brushes', 'Dust Pan',
+      'Floor Scrubbing Brushes', 'Floor Wiper', 'Garbage Bags',
+      'Mops', 'Scrub Pads', 'Sponge Wipe',
+      'Toilet Brushes', 'Window Washer'
+    ]
+  },
+  'housekeeping-hit': {
+    tagline: 'Kill Pests, Kill Diseases — Protection That Never Misses.',
+    writeup: [
+      'HIT safeguards homes and workplaces against disease-carrying pests.',
+      'From Kala HIT mosquito sprays and anti-mosquito racquets to Lal HIT cockroach sprays, odourless anti-roach gels, chalks, and rat traps, HIT delivers instant, dependable pest control for cleaner, healthier, and safer spaces every day.'
+    ],
+    portfolio: [
+      'Cockroach Control (Lal HIT & Anti-Roach Gel)',
+      'Crawling Insect Control (HIT Chalk)',
+      'Mosquito & Fly Control (Kala HIT)',
+      'Rodent Control (HIT Rat Glue Pads & HIT Rat Cubes)'
+    ]
+  },
+  'housekeeping-kimberly': {
+    tagline: 'Better Care For A Better World.',
+    writeup: [
+      'Elevate hygiene standards across offices, hotels, hospitals, and industrial facilities with Kimberly-Clark, a global pioneer in washroom, wiping, and personal care solutions.',
+      'Pairs innovative, touch-free dispenser systems with high-absorbency paper and wiping technologies to reduce cross-contamination and keep modern spaces cleaner, safer, and more productive.'
+    ],
+    portfolio: [
+      'Air Care', 'Facial Tissue Solutions', 'Personal Wiping Solutions',
+      'Roll Towel Solutions', 'Single Sheet Paper Towel Solutions', 'Skin Care Solutions',
+      'Toilet Tissue Solutions'
+    ]
+  },
+  'housekeeping-premier': {
+    tagline: 'Real Comfort. Real Hygiene',
+    writeup: [
+      'Premier Tissues India Ltd. offers a complete range of premium tissue products including facial tissues, toilet rolls, kitchen towels, hand towels, and value-added items under the trusted PREMIER brand.',
+      'Committed to quality, innovation, operational excellence, and sustainable manufacturing across India and international markets.'
+    ],
+    portfolio: [
+      'Aluminium Foil', 'Cling Film', 'Compostable Garbage Bags',
+      'Face Tissue', 'Kitchen Towel', 'Tissue Napkins',
+      'Toilet Rolls', 'Wet Wipes'
+    ]
+  },
+  'housekeeping-reckitt-sanitation': {
+    tagline: 'Protect, Heal And Nurture.',
+    writeup: [
+      'Reckitt Benckiser (India) is dedicated to protecting, healing, and nurturing households and institutions for over seven decades.',
+      'From keeping spaces germ-free to supporting personal wellness and hygiene, Reckitt brands bring global expertise, quality, and sustainability to everyday care.'
+    ],
+    portfolio: [
+      'Air Wick', 'Cherry Blossom', 'Colin',
+      'Dettol', 'Finish', 'Harpic',
+      'Lizol', 'Mortein', 'Robin',
+      'Vanish'
+    ]
+  },
+  'housekeeping-roots': {
+    tagline: 'The Complete Cleaning Solutions',
+    writeup: [
+      'Roots Multiclean Ltd. is one of India’s premier manufacturers of commercial and industrial cleaning solutions.',
+      'Delivers a world-class range of janitorial equipment engineered for maximum productivity, durability, and return on investment across corporate campuses, healthcare facilities, hospitality chains, retail spaces, and plants.'
+    ],
+    portfolio: [
+      'Caddy Baskets', 'Caution Sign Boards', 'Cleaning Detergents',
+      'Dust Control Mops', 'High-Pressure Washers', 'Industrial Vacuum Cleaners',
+      'Janitorial Brushes', 'Janitorial Wash Trolleys', 'Microfiber Flat Mops',
+      'Multifunctional Housekeeping Carts', 'Scrubber-Driers', 'Single & Double Bucket Wringer Trolleys',
+      'Single-Disc Floor Scrubbers', 'Telescopic Poles', 'Waste Bins',
+      'Wet Mops', 'Window Squeegees', 'Wipers'
+    ]
+  },
+  'housekeeping-skylark-floorcare': {
+    tagline: 'Smart Filing. Sharp Impressions.',
+    writeup: [
+      'Skylark Industries is a premier supplier of executive filing solutions, hospitality presentation accessories, and display products built for modern offices, institutions, hotels, and restaurants.'
+    ],
+    portfolio: [
+      'Bill Folders', 'Box & Document Files', 'Certificate & Presentation Holders',
+      'Cheque Book Holders', 'Conference Folders', 'Menu Folders',
+      'Name Plates & Holders', 'QR Code Stands', 'Tissue Paper Holders',
+      'Transparent Acrylic Display Boards & Stands'
+    ]
+  }
+};
+
 /* ── Cleaning Chemicals: client tagline + write-up per brand ────────────── */
 export const CHEMICAL_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
   'chemicals-diversey': {
@@ -1779,6 +2230,11 @@ export const CHEMICAL_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
       'Enhanced Staff Safety: Colour-coded, numbered labels and closed-loop dispensers prevent dilution errors and minimize chemical exposure.',
       'Full Audit Compliance: Backed by complete MSDS / TDS documentation to meet FSSAI, HACCP, and healthcare hygiene standards.',
       'Surface & Asset Protection: pH-balanced, material-safe formulations prevent corrosion on stainless steel, stone floors, and plumbing.'
+    ],
+    portfolio: [
+      'Cleaning Tools', 'Equipments', 'Fabric Care',
+      'Floor Care', 'House Keeping Solutions', 'Infection Prevention',
+      'Kitchen Care', 'Personal Care', 'Pest Management Services'
     ]
   },
   'chemicals-sac': {
@@ -1786,6 +2242,15 @@ export const CHEMICAL_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
     writeup: [
       'SAC Chemicals (Surfactants And Allied Chemicals Pvt. Ltd.) is a leading manufacturer of commercial housekeeping, healthcare infection-control, and industrial cleaning solutions.',
       'Offers a comprehensive, budget-friendly domestic alternative to multinational brands across housekeeping, kitchen, laundry, stone care, and disinfection.'
+    ],
+    portfolio: [
+      'Bleaching Agents', 'Carpet & Upholstery Care', 'Carwash Shampoo',
+      'Detergents', 'EPND & Silver Care', 'Floor Cleaning & Disinfection',
+      'Food Source Disinfection', 'Glass Cleaners', 'Hand Wash',
+      'Heavy Metal & Stain Removers', 'Hoods Cleaning', 'Insect Control',
+      'Machine Dishwashing', 'Natural Stone Care', 'Neutralising Agents',
+      'Rest Room & Shop Floor Cleaning', 'Room Fresheners', 'Softeners',
+      'Surface & Utensil Cleaners', 'Whitening Agents'
     ]
   },
   'chemicals-biotic': {
@@ -1794,6 +2259,13 @@ export const CHEMICAL_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
       'Biotic offers a 100% enzyme-based, eco-safe range of housekeeping products that deliver high performance without toxic residues — ideal for homes, offices, and hospitality sectors.',
       'Effectively removes dirt, stains, grease, and odours using natural enzymes; biodegradable and non-toxic with zero water or soil contamination.',
       'Improves indoor air quality with natural fragrance, reduces allergic reactions and chemical sensitivities, and supports green building certifications.'
+    ],
+    portfolio: [
+      'Bath Room Cleaner & Sanitizer', 'Degreasing Solution', 'Descaling Solutions',
+      'Dish Washer', 'Floor Cleaner & Sanitizer', 'Furniture Polish',
+      'Glass Cleaner', 'Laundry Liquid Detergents', 'Liquid Hand Wash',
+      'Multipurpose Cleaner', 'Organic Air Freshener', 'Stain Remover',
+      'Stainless Steel Polish', 'Toilet Bowl Cleaner'
     ]
   }
 };
@@ -2152,8 +2624,8 @@ export const CROCKERY_PRODUCT_DETAILS: Record<string, LinenProductDetail> = {
   'crockery-v4': {
     tagline: 'Experience Innovation — Strong. Safe. Smart',
     writeup: [
-      'V4 is an Indian commercial kitchenware and unbreakable tableware brand manufactured by Jivan Plastics India LLP.',
-      'Operating a portfolio of 250 to 300 in-house products across sub-brands including Jonas, Aqua, Barco, and Squeeze It, V4 serves domestic and HoReCa venues with 100% food-grade, recyclable polycarbonate (PC) and polypropylene (PP) items.'
+      'V4 is an Indian commercial kitchenware and unbreakable tableware brand.',
+      'Operating a portfolio of 250 to 300 in-house products, V4 serves domestic and HoReCa venues with 100% food-grade, recyclable polycarbonate (PC) and polypropylene (PP) items.'
     ],
     portfolio: [
       'Bar Strip', 'Bar Candy', 'Bar Mat',
@@ -2193,6 +2665,8 @@ export function productCopyFor(productId: string): LinenProductDetail | null {
     LINEN_PRODUCT_DETAILS[productId] ??
     GUEST_PRODUCT_DETAILS[productId] ??
     KITCHEN_PRODUCT_DETAILS[productId] ??
+    UTENSILS_PRODUCT_DETAILS[productId] ??
+    HOUSEKEEPING_PRODUCT_DETAILS[productId] ??
     CHEMICAL_PRODUCT_DETAILS[productId] ??
     CUTLERY_PRODUCT_DETAILS[productId] ??
     null
@@ -2834,7 +3308,7 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
           { label: 'Safety & Care', value: 'Stain-resistant, dishwasher-safe, zero odour retention' },
           { label: 'Packing', value: '6 pieces per inner box; 24 per outer carton' }
         ],
-        'Claycraft Fine Tableware': [
+        Claycraft: [
           { label: 'Material', value: 'Commercial-grade ceramic (lead- and cadmium-free)' },
           { label: 'Durability', value: 'Reinforced edges, stackable silhouettes & scratch-resistant glaze' },
           { label: 'Use', value: 'Hotels, restaurants & large-scale banquets' },
@@ -2860,8 +3334,7 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
         ],
         V4: [
           { label: 'Material', value: '100% food-grade recyclable polycarbonate (PC) & polypropylene (PP)' },
-          { label: 'Manufacturer', value: 'Jivan Plastics India LLP (250–300 in-house products)' },
-          { label: 'Sub-Brands', value: 'Jonas, Aqua, Barco & Squeeze It' },
+          { label: 'Range', value: '250–300 in-house kitchenware & tableware products' },
           { label: 'Durability', value: 'Unbreakable commercial kitchenware & barware for HoReCa' }
         ],
         Yera: [
@@ -2984,11 +3457,11 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
       else if (/air fresheners/.test(title)) specs = [{ label: 'Format', value: 'Aerosol spray' }, { label: 'Net volume', value: '300 ml' }, { label: 'Fragrance', value: 'Citrus or floral variant' }, { label: 'Packing', value: '12 cans per case' }];
       else if (/pest|insect/.test(title)) specs = [{ label: 'Format', value: 'Aerosol insect-control spray' }, { label: 'Net volume', value: '300 ml' }, { label: 'Application', value: 'Indoor spot use; follow label precautions' }, { label: 'Packing', value: '12 cans per case' }];
       else if (/floor machines/.test(title)) specs = [{ label: 'Motor', value: '1.5 HP single-disc motor' }, { label: 'Brush diameter', value: '17 in (430 mm)' }, { label: 'Speed', value: '175 rpm' }, { label: 'Supply', value: '230 V AC, 50 Hz' }];
+      else if (/filing|presentation/.test(title)) specs = [{ label: 'Material', value: 'Executive leatherette, archival board & transparent acrylic' }, { label: 'Range', value: 'Bill folders, menu covers, conference folders, QR stands & display holders' }, { label: 'Application', value: 'Hotels, restaurants, corporate offices & institutions' }, { label: 'Customisation', value: 'Multiple sizes & executive finishes available' }];
       else specs = [{ label: 'Material', value: 'ABS plastic housing' }, { label: 'Power', value: '1,200 W' }, { label: 'Supply', value: '230 V AC, 50 Hz' }, { label: 'Packing', value: '1 unit per carton' }];
     } else if (product.category === 'Cleaning Chemicals') {
       if (product.id === 'chemicals-diversey') {
         specs = [
-          { label: 'Product Portfolio', value: 'Cleaning Tools, Equipments, Fabric Care, Floor Care, House Keeping Solutions, Infection Prevention, Kitchen Care, Personal Care, Pest Management Services' },
           { label: 'Formulation', value: 'Biological, enzyme-based & plant-derived ultra-concentrates' },
           { label: 'Dosing & Safety', value: 'Colour-coded numbered labels & closed-loop dispensers' },
           { label: 'Compliance', value: 'Full MSDS / TDS documentation (FSSAI, HACCP & healthcare standards)' },
@@ -2996,14 +3469,12 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
         ];
       } else if (product.id === 'chemicals-sac') {
         specs = [
-          { label: 'Product Portfolio', value: 'Bleaching Agents, Carpet & Upholstery Care, Carwash Shampoo, Detergents, EPND & Silver Care, Floor Cleaning & Disinfection, Food Source Disinfection, Room Fresheners, Glass Cleaners, Hand Wash, Heavy Metal & Stain Removers, Hoods Cleaning, Insect Control, Machine Dishwashing, Natural Stone Care, Neutralising Agents, Rest Room & Shop Floor Cleaning, Softeners, Surface & Utensil Cleaners, Whitening Agents' },
           { label: 'Range', value: '24+ specialized commercial housekeeping, healthcare & industrial solutions' },
           { label: 'Value', value: 'Budget-friendly domestic alternative to multinational brands' },
           { label: 'Safety', value: 'Use PPE and follow the manufacturer label' }
         ];
       } else {
         specs = [
-          { label: 'Product Portfolio', value: 'Bath Room Cleaner & Sanitizer, Degreasing Solution, Descaling Solutions, Dish Washer, Floor Cleaner & Sanitizer, Furniture Polish, Glass Cleaner, Laundry Liquid Detergents, Liquid Hand Wash, Multipurpose Cleaner, Organic Air Freshener, Stain Remover, Stainless Steel Polish, Toilet Bowl Cleaner' },
           { label: 'Formulation', value: '100% enzyme-based, biodegradable & non-toxic — zero toxic residues' },
           { label: 'Key Benefits', value: 'Removes grease & odours naturally; zero water/soil contamination; improves indoor air quality' },
           { label: 'Certifications', value: 'Certified by global safety & hygiene standards; supports green building certifications' }
@@ -3042,9 +3513,7 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
     const finalSpecs = SPEC_OVERRIDES[product.id] ?? specs;
     const galleryImages = product.brands.includes('Arcoroc')
       ? Array.from(new Set([product.image, '/images/crockery_arcoroc_stemware.webp', '/images/crockery_arcoroc_tableware.webp']))
-      : isMelamine
-        ? [product.image, '/images/melamine_features_guide.webp']
-        : [product.image];
+      : [product.image];
 
     return [product.id, {
       tagline: product.subtitle || product.title,
@@ -3076,10 +3545,7 @@ export function buildCardDetail(product: ProductCatalogCard): ProductDetailInfo 
 
 /* ── Brand brochures (Product Catalogue PDFs, served from /brochures) ───── */
 export const BRAND_BROCHURES: Record<string, string> = {
-  'Claycraft Fine Tableware': '/brochures/claycraft-catalogue.pdf',
-  Dinewell: '/brochures/dinewell-catalogue.pdf',
-  Ocean: '/brochures/ocean-catalogue.pdf',
-  Union: '/brochures/union-glass-catalogue.pdf'
+  Dinewell: '/brochures/dinewell-catalogue.pdf'
 };
 
 export function findBrochure(brands: string[]): string | null {

@@ -176,7 +176,10 @@ describe('siteData catalog integrity', () => {
     }
 
     // Mapped brands really resolve through the helper
-    expect(findBrochure(['Claycraft Fine Tableware'])).toBe('/brochures/claycraft-catalogue.pdf');
+    expect(findBrochure(['Dinewell'])).toBe('/brochures/dinewell-catalogue.pdf');
+    expect(findBrochure(['Claycraft'])).toBeNull();
+    expect(findBrochure(['Ocean'])).toBeNull();
+    expect(findBrochure(['Union'])).toBeNull();
     expect(findBrochure(['Nobody Real'])).toBeNull();
   });
 
@@ -356,7 +359,7 @@ describe('siteData catalog integrity', () => {
       'Bharath Potteries',
       'Borosil',
       'Cello',
-      'Claycraft Fine Tableware',
+      'Claycraft',
       'Dinewell',
       'Finware',
       'JCPL',

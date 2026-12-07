@@ -11,12 +11,12 @@ import {
   PRODUCT_SPECS_MAP,
   ProductDetailInfo,
   buildCardDetail,
-  brandColor,
   findBrochure,
   productCopyFor,
   CONTACT_INFO
 } from '../data/siteData';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
+import { OriginButton } from './ui/origin-button';
 
 interface ProductDetailModalProps {
   product: ProductCatalogCard | null;
@@ -30,7 +30,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onInquire
 }) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [portfolioCols, setPortfolioCols] = useState<2 | 3>(3);
   const dialogRef = useAccessibleModal(Boolean(product), onClose);
+
+  // Match portfolio table column count to viewport width so last-row merges stay balanced
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 640px)');
+    const sync = () => setPortfolioCols(mq.matches ? 2 : 3);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Reset gallery thumbnail index when switching products
   useEffect(() => {
@@ -127,13 +138,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <p className="pdm-tagline">{copyDetail?.tagline || specSheet.tagline}</p>
             )}
 
-            {/* Brand Pills — bold, alternating blue / red (never on brand-free ranges) */}
+            {/* Brand Pills — red across all branded categories */}
             {!isGenericRange && product.brands.length > 0 && (
               <div className="pdm-brand-pills">
                 {product.brands.map(brand => (
                   <span
                     key={brand}
-                    className={`pdm-brand-pill ${brandColor(brand) === 'blue' ? 'brand-pill-blue' : 'brand-pill-red'}`}
+                    className="pdm-brand-pill brand-pill-red"
                   >
                     {brand}
                   </span>
@@ -180,20 +191,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </>
             ) : (
               <>
-                {copyDetail && (
-                  <div className="pdm-writeup-section">
-                    <div className="pdm-hl-head">
-                      <FileText size={18} className="pdm-hl-ico" />
-                      <span>Overview &amp; Benefits</span>
-                    </div>
-                    <ul className="pdm-writeup-list">
-                      {copyDetail.writeup.map((line, idx) => (
-                        <li key={idx}>{line}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
                 {/* Product Highlights */}
                 <div className="pdm-highlights-section">
                   <div className="pdm-hl-head">
@@ -244,22 +241,46 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   );
                 })()}
 
-                {/* Brand Product Portfolio (3-column grid) */}
-                {copyDetail?.portfolio && copyDetail.portfolio.length > 0 && (
-                  <div className="pdm-portfolio-section">
-                    <div className="pdm-hl-head">
-                      <Package size={18} className="pdm-hl-ico" />
-                      <span>{product.brands[0] ? `${product.brands[0]} Product Portfolio` : 'Product Portfolio'}</span>
+                {/* Brand Product Portfolio (formatted table with merged incomplete last row) */}
+                {copyDetail?.portfolio && copyDetail.portfolio.length > 0 && (() => {
+                  const items = copyDetail.portfolio;
+                  const totalUnits = portfolioCols === 3 ? 6 : 2;
+                  const rows: string[][] = [];
+                  for (let i = 0; i < items.length; i += portfolioCols) {
+                    rows.push(items.slice(i, i + portfolioCols));
+                  }
+                  return (
+                    <div className="pdm-portfolio-section">
+                      <div className="pdm-hl-head">
+                        <Package size={18} className="pdm-hl-ico" />
+                        <span>{product.brands[0] ? `${product.brands[0]} Product Portfolio` : 'Product Portfolio'}</span>
+                      </div>
+                      <div className="pdm-portfolio-table-wrap">
+                        <table className="pdm-portfolio-table">
+                          <colgroup>
+                            {Array.from({ length: totalUnits }, (_, idx) => (
+                              <col key={idx} style={{ width: `${100 / totalUnits}%` }} />
+                            ))}
+                          </colgroup>
+                          <tbody>
+                            {rows.map((rowItems, rowIdx) => {
+                              const span = totalUnits / rowItems.length;
+                              return (
+                                <tr key={rowIdx}>
+                                  {rowItems.map((item) => (
+                                    <td key={item} colSpan={span}>
+                                      {item}
+                                    </td>
+                                  ))}
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                    <div className="pdm-portfolio-grid">
-                      {copyDetail.portfolio.map((item) => (
-                        <div key={item} className="pdm-portfolio-item">
-                          {item}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 {/* Brand Catalogue */}
                 <div className="pdm-catalogue-box">
@@ -300,13 +321,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </span>
           </div>
           <div className="pdm-footer-right">
-            <button
+            <OriginButton
               type="button"
               className="pdm-btn-catalog"
+              fillColor="var(--color-accent-red, #dc2626)"
               onClick={onClose}
             >
-              Back to Catalogue
-            </button>
+              {isGenericRange ? 'Back to Catalogue' : `Back to ${product.category}`}
+            </OriginButton>
             {!isGenericRange && (brochure ? (
               <a
                 className="pdm-btn-viewpdf"
@@ -674,7 +696,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           background: #fafbfc;
         }
 
-        /* Brand Product Portfolio Grid */
+        /* Brand Product Portfolio Table */
         .pdm-portfolio-section {
           display: flex;
           flex-direction: column;
@@ -682,34 +704,48 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           margin-top: 18px;
         }
 
-        .pdm-portfolio-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+        .pdm-portfolio-table-wrap {
           border: 1px solid #e2e8f0;
           border-radius: 10px;
           overflow: hidden;
           background: #ffffff;
         }
 
-        .pdm-portfolio-item {
-          padding: 9px 12px;
-          font-size: 14.5px;
+        .pdm-portfolio-table {
+          width: 100%;
+          table-layout: fixed;
+          border-collapse: collapse;
+          text-align: left;
+        }
+
+        .pdm-portfolio-table td {
+          padding: 11px 14px;
+          font-size: 14px;
           font-weight: 500;
-          color: #334155;
-          line-height: 1.35;
-          border-bottom: 1px solid #f1f5f9;
-          border-right: 1px solid #f1f5f9;
-          background: #ffffff;
+          color: #1e293b;
+          line-height: 1.4;
+          vertical-align: middle;
+          border-bottom: 1px solid #eef2f6;
+          border-right: 1px solid #eef2f6;
+          word-break: break-word;
+          transition: background-color 0.15s ease;
         }
 
-        .pdm-portfolio-item:nth-child(odd) {
-          background: #fafbfc;
+        .pdm-portfolio-table td:last-child {
+          border-right: none;
         }
 
-        @media (max-width: 640px) {
-          .pdm-portfolio-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
+        .pdm-portfolio-table tbody tr:last-child td {
+          border-bottom: none;
+        }
+
+        .pdm-portfolio-table tbody tr:nth-child(even) {
+          background: #f8fafc;
+        }
+
+        .pdm-portfolio-table td:hover {
+          background: #eff6ff;
+          color: #02348d;
         }
 
         /* Modal Footer */
@@ -780,18 +816,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         }
 
         .pdm-btn-catalog {
-          background: none;
-          border: none;
-          color: #64748b;
+          background: #ffffff;
+          border: 1.5px solid #cbd5e1;
+          border-radius: 8px;
+          color: #475569;
           font-size: 14.5px;
           font-weight: 600;
-          cursor: pointer;
-          padding: 9px 12px;
-          transition: color 0.15s ease;
+          padding: 9px 16px;
+          transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .pdm-btn-catalog:hover {
-          color: #0f172a;
+        .pdm-btn-catalog:hover,
+        .pdm-btn-catalog.is-filled {
+          color: #ffffff;
+          border-color: var(--color-accent-red, #dc2626);
         }
 
         .pdm-btn-quote {

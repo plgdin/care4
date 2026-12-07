@@ -764,9 +764,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                             onClick={() => setSelectedDetailProduct(product)}
                           >
                             {product.title}
-                            {product.subtitle && <span className="lb-card-product-sub"> · {product.subtitle}</span>}
+                            {product.subtitle && (
+                              <span className="lb-card-product-sub">{product.subtitle}</span>
+                            )}
                           </p>
-                          <p className="lb-card-desc">{product.details}</p>
+                          {!['Cleaning Chemicals', 'Crockery'].includes(product.category) && (
+                            <p className="lb-card-desc">{product.details}</p>
+                          )}
                         </>
                       )}
                     </>
