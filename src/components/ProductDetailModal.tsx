@@ -288,29 +288,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   );
                 })()}
 
-                {/* Brand Catalogue */}
-                <div className="pdm-catalogue-box">
-                  <div className="pdm-catalogue-head">
-                    <FileText size={18} className="pdm-hl-ico" />
-                    <span>Product Catalogue</span>
-                  </div>
-                  {brochure ? (
-                    <a
-                      className="pdm-catalogue-link"
-                      href={brochure}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open brand catalogue (PDF)
-                      <ArrowRight size={16} />
-                    </a>
-                  ) : (
-                    <p className="pdm-catalogue-note">
-                      Brand catalogue available on request. Send us an enquiry and our
-                      sales team will share it with you.
-                    </p>
-                  )}
-                </div>
               </>
             )}
           </div>
@@ -880,46 +857,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           font-size: 14px;
           line-height: 1.5;
           color: #64748b;
-        }
-
-        /* Brand Catalogue */
-        .pdm-catalogue-box {
-          margin-top: 16px;
-          padding: 18px;
-          border: 1px solid #e2e8f0;
-          border-radius: 12px;
-          background: #f8fafc;
-        }
-
-        .pdm-catalogue-head {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 15px;
-          font-weight: 700;
-          color: #0f172a;
-          margin-bottom: 10px;
-        }
-
-        .pdm-catalogue-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          color: #1d4ed8;
-          font-size: 15.5px;
-          font-weight: 700;
-          text-decoration: none;
-        }
-
-        .pdm-catalogue-link:hover {
-          text-decoration: underline;
-        }
-
-        .pdm-catalogue-note {
-          font-size: 14.5px;
-          color: #475569;
-          line-height: 1.55;
-          margin: 0;
         }
 
         .pdm-btn-quote:hover {

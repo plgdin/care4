@@ -27,8 +27,7 @@ import {
   CATEGORY_FILTERS,
   SECTION_INTROS,
   ProductCatalogCard,
-  brandColor,
-  productCopyFor
+  brandColor
 } from '../data/siteData';
 import { ProductDetailModal } from '../components/ProductDetailModal';
 import '../styles/product-page.css';
@@ -476,8 +475,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       });
   }, [activeCategory, selectedBrand, searchQuery]);
 
-  // One card per brand: merge repeated brand listings into a single card whose
-  // description lists everything the brand supplies.
+  // One card per brand.
   const displayProducts = useMemo(() => {
     const groups = new Map<string, ProductCatalogCard[]>();
     for (const product of filteredProducts) {
@@ -489,11 +487,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       else groups.set(key, [product]);
     }
 
-    return Array.from(groups.values()).map(group => {
-      if (group.length === 1) return { product: group[0], suppliedItems: [] as string[] };
-      const suppliedItems = Array.from(new Set(group.map(item => item.title)));
-      return { product: group[0], suppliedItems };
-    });
+    return Array.from(groups.values()).map(group => group[0]);
   }, [filteredProducts]);
 
   return (
@@ -718,7 +712,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           </div>
         ) : (
           <div className="lookbook-cards-grid">
-            {displayProducts.map(({ product, suppliedItems }) => {
+            {displayProducts.map((product) => {
               return (
               <article key={product.id} className="lb-product-card">
                 <div
@@ -755,24 +749,15 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                       >
                         {product.brands[0]}
                       </h3>
-                      {suppliedItems.length > 0 ? (
-                        <p className="lb-card-desc">{suppliedItems.join(' • ')}</p>
-                      ) : (
-                        <>
-                          <p
-                            className="lb-card-product-name"
-                            onClick={() => setSelectedDetailProduct(product)}
-                          >
-                            {product.title}
-                            {product.subtitle && (
-                              <span className="lb-card-product-sub">{product.subtitle}</span>
-                            )}
-                          </p>
-                          {!['Cleaning Chemicals', 'Crockery'].includes(product.category) && (
-                            <p className="lb-card-desc">{product.details}</p>
-                          )}
-                        </>
-                      )}
+                      <p
+                        className="lb-card-product-name"
+                        onClick={() => setSelectedDetailProduct(product)}
+                      >
+                        {product.title}
+                        {product.subtitle && (
+                          <span className="lb-card-product-sub">{product.subtitle}</span>
+                        )}
+                      </p>
                     </>
                   ) : (
                     <>
@@ -782,9 +767,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                       >
                         {product.title}
                       </h3>
-                      <p className="lb-card-desc">
-                        {product.subtitle || productCopyFor(product.id)?.tagline || product.details}
-                      </p>
+
                     </>
                   )}
 
