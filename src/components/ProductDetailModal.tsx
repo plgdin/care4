@@ -20,12 +20,14 @@ import { OriginButton } from './ui/origin-button';
 
 interface ProductDetailModalProps {
   product: ProductCatalogCard | null;
+  activeCategory?: string;
   onClose: () => void;
   onInquire: (productName: string) => void;
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   product,
+  activeCategory,
   onClose,
   onInquire
 }) => {
@@ -73,6 +75,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const currentMainImage = gallery[activeImageIndex % gallery.length] || product.image;
 
   const brochure = isGenericRange ? null : findBrochure(product.brands);
+  const backButtonLabel =
+    !activeCategory || activeCategory === 'All'
+      ? 'Back to Listings'
+      : `Back to ${activeCategory}`;
 
   return (
     <div className="pdm-backdrop" onClick={onClose}>
@@ -327,7 +333,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               fillColor="var(--color-accent-red, #dc2626)"
               onClick={onClose}
             >
-              {isGenericRange ? 'Back to Catalogue' : `Back to ${product.category}`}
+              {backButtonLabel}
             </OriginButton>
             {brochure && (
               <a

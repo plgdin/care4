@@ -818,6 +818,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       {/* ==================== 5. PRODUCT DETAIL MODAL ==================== */}
       <ProductDetailModal
         product={selectedDetailProduct}
+        activeCategory={activeCategory}
         onClose={() => setSelectedDetailProduct(null)}
         onInquire={(prodName) => {
           setSelectedDetailProduct(null);
