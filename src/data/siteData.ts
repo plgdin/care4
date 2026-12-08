@@ -118,7 +118,7 @@ export const BRANDS_ROWS: BrandItem[][] = [
     { name: 'Varmora', logo: '/images/varmora_logo_clean.svg', scale: 1.0 },
     { name: 'Diversey', logo: '/images/diversey_logo_clean.svg', scale: 1.0 },
     { name: 'Ocean', logo: '/images/ocean_logo_clean.svg', scale: 0.95 },
-    { name: 'Cambro Nilkamal', logo: '/images/cambro_logo_clean.svg', scale: 0.92 },
+    { name: 'Nilkamal', logo: '/images/cambro_logo_clean.svg', scale: 0.92 },
     { name: 'FRESH N FINE', logo: '/images/fresh_n_fine_clean.webp', scale: 0.92 },
     { name: 'SAC Chemicals', logo: '/images/sac_chemicals_logo_clean.webp', scale: 0.95 }
   ],
@@ -918,7 +918,7 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [
     details: 'Commercial hospitality carts and trolleys built for food preparation, serving, bussing, and housekeeping transport.',
     image: '/images/housekeeping_service_cart.webp',
     category: 'House Keeping',
-    brands: ['Cambro Nilkamal'],
+    brands: ['Nilkamal'],
     industries: [],
     factors: []
   },
@@ -2062,9 +2062,9 @@ export const HOUSEKEEPING_PRODUCT_DETAILS: Record<string, LinenProductDetail> = 
   'housekeeping-cambro': {
     tagline: 'Store Safe. Serve Smart. Stay Ready.',
     writeup: [
-      'Cambro-Nilkamal brings over seven decades of global foodservice innovation directly to Indian commercial kitchens.',
+      'Nilkamal brings over seven decades of global foodservice innovation directly to Indian commercial kitchens.',
       'Manufactured locally in India across key product lines, they deliver international durability, food-grade safety, and faster nationwide availability.',
-      'Cambro-Nilkamal trolleys are commercial hospitality carts built for food preparation, serving, bussing, and kitchen transport in hotels, restaurants, and catering units.'
+      'Nilkamal trolleys are commercial hospitality carts built for food preparation, serving, bussing, and kitchen transport in hotels, restaurants, and catering units.'
     ],
     portfolio: [
       'Cafeteria & Fast-Food Trays', 'Camracks', 'Compartment Trays',
@@ -3532,7 +3532,7 @@ export const PRODUCT_SPECS_MAP: Record<string, ProductDetailInfo> = Object.fromE
       ];
     } else if (product.category === 'House Keeping') {
       const housekeepingSpecs: Record<string, ProductHighlight[]> = {
-        'Cambro Nilkamal': [
+        'Nilkamal': [
           { label: 'Heritage', value: '7+ decades of global foodservice innovation, locally manufactured key lines' },
           { label: 'Range', value: 'Service & utility trolleys, Camracks, GN pans (PC & SS), insulated food carriers & waste bins' },
           { label: 'Standards', value: 'Food-grade safety & commercial durability for hotels, restaurants & catering' }
