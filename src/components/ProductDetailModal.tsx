@@ -329,7 +329,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             >
               {isGenericRange ? 'Back to Catalogue' : `Back to ${product.category}`}
             </OriginButton>
-            {!isGenericRange && (brochure ? (
+            {brochure && (
               <a
                 className="pdm-btn-viewpdf"
                 href={brochure}
@@ -340,17 +340,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <FileText size={16} />
                 <span>Product Catalogue</span>
               </a>
-            ) : (
-              <button
-                type="button"
-                className="pdm-btn-viewpdf pdm-btn-viewpdf--pending"
-                disabled
-                title="Product catalogue coming soon"
-              >
-                <FileText size={16} />
-                <span>Product Catalogue</span>
-              </button>
-            ))}
+            )}
             <button
               type="button"
               className="pdm-btn-quote"
@@ -798,14 +788,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           background: #eff6ff;
           border-color: #1e40af;
           color: #1e40af;
-        }
-
-        .pdm-btn-viewpdf--pending,
-        .pdm-btn-viewpdf--pending:hover {
-          background: #f8fafc;
-          border-color: #cbd5e1;
-          color: #94a3b8;
-          cursor: not-allowed;
         }
 
         .pdm-footer-right {

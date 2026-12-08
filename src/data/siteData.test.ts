@@ -395,6 +395,20 @@ describe('siteData catalog integrity', () => {
     expect(utensilBrands.has('Varmora')).toBe(true);
     expect(utensilBrands.has('Nilkamal')).toBe(true);
     expect(utensilBrands.has('Sujata')).toBe(true);
+
+    const utensilsAndHousekeeping = CATALOG_PRODUCTS.filter(
+      p => p.category === 'Kitchen Utensils' || p.category === 'House Keeping'
+    );
+    for (const product of utensilsAndHousekeeping) {
+      expect(product.details.toLowerCase(), `${product.id} placeholder details`).not.toContain('supports food preparation');
+      const copy = productCopyFor(product.id);
+      expect(copy, `${product.id} needs tagline, write-up & portfolio`).not.toBeNull();
+      expect(copy?.portfolio?.length, `${product.id} portfolio`).toBeGreaterThan(0);
+
+      const specs = PRODUCT_SPECS_MAP[product.id]?.features ?? [];
+      expect(specs.length, `${product.id} specs`).toBeGreaterThan(0);
+      expect(specs.some(row => /1,200 W|nominal thickness/i.test(row.value))).toBe(false);
+    }
   });
 
 });
