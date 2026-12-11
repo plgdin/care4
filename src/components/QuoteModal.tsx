@@ -4,6 +4,7 @@ import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 import { InquiryErrors, validateInquiryForm } from '../utils/inquiryValidation';
+import { submitInquiry } from '../utils/submitInquiry';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -13,6 +14,10 @@ interface QuoteModalProps {
 
 export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initialProduct }) => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [formData, setFormData] = useState({
     name: '',
@@ -29,6 +34,10 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initial
   React.useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
+      setSubmitting(false);
+      setDeliveryFailed(false);
+      setStartedAt(Date.now());
+      setWebsite('');
       setErrors({});
     }
   }, [isOpen]);
@@ -78,20 +87,43 @@ ${formData.message || 'General catalog quotation'}`
     return `${CONTACT_INFO.whatsappUrl}?text=${text}`;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validateInquiryForm(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
+
     setErrors({});
-    setSubmitted(true);
-    try {
-      window.location.href = generateMailtoUrl();
-    } catch {
-      // Fallback handled in success state
+    setSubmitting(true);
+    const result = await submitInquiry({
+      type: 'quote',
+      name: formData.name,
+      company: formData.business,
+      email: formData.email,
+      phone: formData.phone,
+      industry: formData.industry,
+      message: formData.message,
+      website,
+      startedAt
+    });
+    setSubmitting(false);
+
+    if (result.ok) {
+      setDeliveryFailed(false);
+      setSubmitted(true);
+      return;
     }
+
+    if (result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
+      setErrors(result.fieldErrors as InquiryErrors);
+      return;
+    }
+
+    // Keep the lead safe: show WhatsApp/email fallback instead of losing it.
+    setDeliveryFailed(true);
+    setSubmitted(true);
   };
 
   const handleReset = () => {
@@ -118,9 +150,22 @@ ${formData.message || 'General catalog quotation'}`
         {submitted ? (
           <div className="modal-success-state">
             <CheckCircle size={56} color="#16a34a" aria-hidden="true" />
-            <h3 id="quote-success-title" className="success-title">Inquiry Prepared!</h3>
+            <h3 id="quote-success-title" className="success-title">
+              {deliveryFailed ? 'Could Not Save Automatically' : 'Inquiry Received!'}
+            </h3>
             <p className="success-desc">
-              Your quotation details have been generated for <strong>{CONTACT_INFO.emails[0]}</strong>. You can send it directly or chat instantly with our sales team via WhatsApp.
+              {deliveryFailed ? (
+                <>
+                  We could not save your inquiry just now. Send it directly to{' '}
+                  <strong>{CONTACT_INFO.emails[0]}</strong> or message our sales team on WhatsApp
+                  so we do not miss it.
+                </>
+              ) : (
+                <>
+                  Thank you — our team has received your quote request and will contact you shortly.
+                  You can also reach us instantly on WhatsApp.
+                </>
+              )}
             </p>
 
             <div className="modal-success-actions">
@@ -249,8 +294,20 @@ ${formData.message || 'General catalog quotation'}`
               />
             </div>
 
-            <button type="submit" className="btn-modal-submit">
-              <span>Send Inquiry</span>
+            <div className="form-group full-width" style={{ display: 'none' }} aria-hidden="true">
+              <label htmlFor="quote-website">Website</label>
+              <input
+                id="quote-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+
+            <button type="submit" className="btn-modal-submit" disabled={submitting}>
+              <span>{submitting ? 'Sending…' : 'Send Inquiry'}</span>
               <Send size={16} />
             </button>
 

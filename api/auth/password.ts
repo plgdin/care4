@@ -1,0 +1,44 @@
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+import {
+  changePassword,
+  createSessionToken,
+  requireAuth,
+  setSessionCookie
+} from '../../server/lib/auth';
+import {
+  bodyObject,
+  fail,
+  methodNotAllowed,
+  requireSameOrigin,
+  sendJson
+} from '../../server/lib/http';
+
+export const config = { api: { bodyParser: { sizeLimit: '16kb' } } };
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
+  if (!requireSameOrigin(req, res)) return;
+  if (!requireAuth(req, res)) return;
+
+  const body = bodyObject(req);
+  const currentPassword = typeof body?.currentPassword === 'string' ? body.currentPassword : '';
+  const newPassword = typeof body?.newPassword === 'string' ? body.newPassword : '';
+
+  if (!currentPassword || !newPassword) {
+    return fail(res, 400, 'Current and new passwords are required');
+  }
+  if (newPassword.length < 10) {
+    return fail(res, 400, 'New password must be at least 10 characters');
+  }
+  if (newPassword === currentPassword) {
+    return fail(res, 400, 'New password must be different');
+  }
+
+  const result = await changePassword(currentPassword, newPassword);
+  if (!result.ok) return fail(res, 400, result.message);
+
+  const token = createSessionToken(result.version);
+  if (token) setSessionCookie(res, token);
+
+  return sendJson(res, 200, { ok: true });
+}

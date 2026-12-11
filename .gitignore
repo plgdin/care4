@@ -28,3 +28,16 @@ dist-ssr
 *.cjs
 pdf_texts.txt
 
+# Generated CMS content (built from the published Blob snapshot or the seed)
+src/data/content.generated.json
+
+# Generated media manifest for the admin library
+public/images/manifest.json
+
+# Local environment variables
+.env
+.env.local
+
+# Vercel CLI project link
+.vercel
+

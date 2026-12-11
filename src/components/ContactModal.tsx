@@ -14,6 +14,7 @@ import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 import { InquiryErrors, validateInquiryForm } from '../utils/inquiryValidation';
+import { submitInquiry } from '../utils/submitInquiry';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -22,6 +23,10 @@ interface ContactModalProps {
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [formData, setFormData] = useState({
     name: '',
@@ -38,6 +43,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
+      setSubmitting(false);
+      setDeliveryFailed(false);
+      setStartedAt(Date.now());
+      setWebsite('');
       setErrors({});
     }
   }, [isOpen]);
@@ -78,24 +87,50 @@ ${formData.message || 'General hospitality inquiry'}`
     return `${CONTACT_INFO.whatsappUrl}?text=${text}`;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validateInquiryForm(formData);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
+
     setErrors({});
-    setSubmitted(true);
-    try {
-      window.location.href = generateMailtoUrl();
-    } catch {
-      // Fallback
+    setSubmitting(true);
+    const result = await submitInquiry({
+      type: 'contact',
+      name: formData.name,
+      company: formData.business,
+      email: formData.email,
+      phone: formData.phone,
+      industry: formData.industry,
+      message: formData.message,
+      website,
+      startedAt
+    });
+    setSubmitting(false);
+
+    if (result.ok) {
+      setDeliveryFailed(false);
+      setSubmitted(true);
+      return;
     }
+
+    if (result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
+      setErrors(result.fieldErrors as InquiryErrors);
+      return;
+    }
+
+    setDeliveryFailed(true);
+    setSubmitted(true);
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmitting(false);
+    setDeliveryFailed(false);
+    setStartedAt(Date.now());
+    setWebsite('');
     setErrors({});
     setFormData({
       name: '',
@@ -144,9 +179,22 @@ ${formData.message || 'General hospitality inquiry'}`
             {submitted ? (
               <div className="contact-modal-success">
                 <CheckCircle size={56} className="success-icon" />
-                <h3 className="success-title">Inquiry Prepared!</h3>
+                <h3 className="success-title">
+                  {deliveryFailed ? 'Could Not Save Automatically' : 'Message Received!'}
+                </h3>
                 <p className="success-message">
-                  Your message has been drafted for <strong>{CONTACT_INFO.emails[0]}</strong>. You can send it directly or chat instantly with our sales team via WhatsApp.
+                  {deliveryFailed ? (
+                    <>
+                      We could not save your message just now. Send it directly to{' '}
+                      <strong>{CONTACT_INFO.emails[0]}</strong> or chat with our team on WhatsApp
+                      so we do not miss it.
+                    </>
+                  ) : (
+                    <>
+                      Thank you — our team has received your message and will contact you shortly.
+                      You can also chat with us instantly on WhatsApp.
+                    </>
+                  )}
                 </p>
                 <div className="contact-success-actions">
                   <a 
@@ -270,9 +318,21 @@ ${formData.message || 'General hospitality inquiry'}`
                   />
                 </div>
 
+                <div className="form-field-group full-width" style={{ display: 'none' }} aria-hidden="true">
+                  <label htmlFor="modal-website">Website</label>
+                  <input
+                    id="modal-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 <div className="form-submit-row">
-                  <button type="submit" className="btn-modal-submit">
-                    <span>Send Message</span>
+                  <button type="submit" className="btn-modal-submit" disabled={submitting}>
+                    <span>{submitting ? 'Sending…' : 'Send Message'}</span>
                     <Send size={16} />
                   </button>
                 </div>

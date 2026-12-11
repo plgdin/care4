@@ -4,21 +4,36 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "npm run cms:prepare && npm run cms:manifest",
     "dev": "vite",
-    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "prebuild": "npm run cms:prepare && npm run cms:manifest",
+    "build": "tsc && tsc -p tsconfig.api.json && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "test": "vitest run"
+    "pretest": "npm run cms:prepare:offline",
+    "test": "vitest run",
+    "pretypecheck": "npm run cms:prepare:offline",
+    "typecheck": "tsc && tsc -p tsconfig.api.json",
+    "cms:prepare": "node scripts/prepare-content.mjs",
+    "cms:prepare:draft": "node scripts/prepare-content.mjs --draft",
+    "cms:prepare:offline": "node scripts/prepare-content.mjs --offline",
+    "cms:manifest": "node scripts/generate-media-manifest.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "dotenv": "^18.0.10",
     "lucide-react": "^1.16.0",
     "motion": "^15.0.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
+    "@vercel/node": "^39.0.1",
     "@vitejs/plugin-react": "^4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.3",
     "vite": "^5.4.10",
     "vitest": "^2.1.9"
