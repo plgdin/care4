@@ -8,10 +8,8 @@ interface LoginScreenProps {
   onLogin: (email: string, password: string) => Promise<void>;
 }
 
-const DEFAULT_EMAIL = 'admin@care4.com';
-
 export function LoginScreen({ configured, storageConfigured, onLogin }: LoginScreenProps) {
-  const [email, setEmail] = useState(DEFAULT_EMAIL);
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -50,8 +48,7 @@ export function LoginScreen({ configured, storageConfigured, onLogin }: LoginScr
           </p>
           <ul className="adm-login-points">
             <li>Autosaved drafts, one-click publish</li>
-            <li>Image uploads served from Vercel Blob</li>
-            <li>Quote and contact inquiries in one inbox</li>
+            <li>Image and PDF catalogue uploads via Supabase Storage</li>
           </ul>
         </div>
         <p className="adm-login-foot">Thiruvananthapuram · Kerala</p>
@@ -69,8 +66,9 @@ export function LoginScreen({ configured, storageConfigured, onLogin }: LoginScr
             <div className="adm-inline-warning">
               <AlertTriangle size={16} />
               <span>
-                Admin is not configured yet. Set <code>ADMIN_PASSWORD</code> and{' '}
-                <code>SESSION_SECRET</code> in Vercel, then redeploy.
+                Admin is not configured yet. Set <code>SUPABASE_URL</code>,{' '}
+                <code>SUPABASE_ANON_KEY</code> and <code>SUPABASE_SERVICE_ROLE_KEY</code> in your
+                environment.
               </span>
             </div>
           )}
@@ -79,8 +77,8 @@ export function LoginScreen({ configured, storageConfigured, onLogin }: LoginScr
             <div className="adm-inline-warning">
               <AlertTriangle size={16} />
               <span>
-                Storage is not connected. Add the <code>CMS_BLOB_STORE_ID</code> and media store
-                environment variables.
+                Storage is not connected. Add your Supabase environment variables and run{' '}
+                <code>supabase/schema.sql</code> in the Supabase SQL Editor.
               </span>
             </div>
           )}
@@ -96,7 +94,7 @@ export function LoginScreen({ configured, storageConfigured, onLogin }: LoginScr
               autoComplete="username"
               value={email}
               onChange={event => setEmail(event.target.value)}
-              placeholder="admin@care4.com"
+              placeholder="Enter admin email"
               autoFocus
             />
 
@@ -131,8 +129,8 @@ export function LoginScreen({ configured, storageConfigured, onLogin }: LoginScr
           </form>
 
           <p className="adm-login-hint">
-            Forgot the password? Update <code>ADMIN_PASSWORD</code> in Vercel, then delete{' '}
-            <code>cms/auth.json</code> from the private Blob store to re-bootstrap.
+            Forgot the password? Reset it from your Supabase dashboard under{' '}
+            <strong>Authentication → Users</strong>.
           </p>
         </div>
       </section>

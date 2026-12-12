@@ -1,39 +1,31 @@
-import { beforeAll, describe, expect, it } from 'vitest';
-import {
-  createSessionToken,
-  hashPassword,
-  verifyHash,
-  verifySessionToken
-} from './auth';
+import { describe, expect, it } from 'vitest';
+import type { VercelRequest } from '@vercel/node';
+import { isAdminUser, parseCookies } from './auth';
 
-beforeAll(() => {
-  process.env.SESSION_SECRET = 'test-session-secret-with-enough-characters';
-});
-
-describe('admin auth primitives', () => {
-  it('hashes and verifies passwords', () => {
-    const { salt, hash } = hashPassword('correct horse battery staple');
-    expect(verifyHash('correct horse battery staple', { salt, hash })).toBe(true);
-    expect(verifyHash('wrong password', { salt, hash })).toBe(false);
+describe('admin auth helpers', () => {
+  it('recognises admin role in app_metadata without needing ADMIN_EMAIL', () => {
+    delete process.env.ADMIN_EMAIL;
+    expect(isAdminUser({ email: 'someone@example.com', app_metadata: { role: 'admin' } })).toBe(
+      true
+    );
+    expect(isAdminUser({ email: 'someone@example.com', app_metadata: {} })).toBe(false);
+    expect(isAdminUser(null)).toBe(false);
   });
 
-  it('uses a fresh salt for every hash', () => {
-    const first = hashPassword('same password');
-    const second = hashPassword('same password');
-    expect(first.salt).not.toBe(second.salt);
-    expect(first.hash).not.toBe(second.hash);
+  it('falls back to ADMIN_EMAIL when configured', () => {
+    process.env.ADMIN_EMAIL = 'boss@example.com';
+    expect(isAdminUser({ email: 'BOSS@example.com', app_metadata: {} })).toBe(true);
+    expect(isAdminUser({ email: 'other@example.com', app_metadata: {} })).toBe(false);
+    delete process.env.ADMIN_EMAIL;
   });
 
-  it('signs and verifies session tokens', () => {
-    const token = createSessionToken(7);
-    expect(token).toBeTruthy();
-
-    const payload = verifySessionToken(token ?? undefined);
-    expect(payload?.v).toBe(7);
-    expect(payload?.exp).toBeGreaterThan(Date.now());
-
-    const [encoded, signature] = (token as string).split('.');
-    expect(verifySessionToken(`${encoded}.tampered`)).toBeNull();
-    expect(verifySessionToken(undefined)).toBeNull();
+  it('parses cookie headers safely', () => {
+    const req = {
+      headers: { cookie: 'care4_cms_session=abc%2E123; care4_cms_refresh=ref_99' }
+    } as unknown as VercelRequest;
+    expect(parseCookies(req)).toEqual({
+      care4_cms_session: 'abc.123',
+      care4_cms_refresh: 'ref_99'
+    });
   });
 });

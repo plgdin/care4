@@ -1,22 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { currentSession, readAuthRecord } from '../../server/lib/auth';
+import { currentSession } from '../../server/lib/auth';
 import { methodNotAllowed, sendJson } from '../../server/lib/http';
-import { storeIdFor } from '../../server/lib/http';
+import { isStorageReady, isSupabaseConfigured } from '../../server/lib/supabase';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
 
-  const session = currentSession(req);
-  const storageConfigured = Boolean(storeIdFor('cms'));
-  let configured = Boolean(process.env.ADMIN_PASSWORD);
-
-  if (storageConfigured) {
-    try {
-      configured = Boolean(await readAuthRecord()) || configured;
-    } catch {
-      // Keep the ADMIN_PASSWORD result if the store cannot be read right now.
-    }
-  }
+  const configured = isSupabaseConfigured();
+  const [session, storageConfigured] = await Promise.all([
+    currentSession(req, res),
+    configured ? isStorageReady() : Promise.resolve(false)
+  ]);
 
   return sendJson(res, 200, {
     authenticated: Boolean(session),

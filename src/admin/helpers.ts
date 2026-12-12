@@ -48,5 +48,8 @@ export function formatRelative(value: string | null | undefined) {
 }
 
 export function isBlobUrl(url: string) {
-  return /^https?:\/\//.test(url) && url.includes('.blob.vercel-storage.com');
+  return (
+    /^https?:\/\//.test(url) &&
+    (url.includes('/storage/v1/object/public/') || url.includes('.blob.vercel-storage.com'))
+  );
 }

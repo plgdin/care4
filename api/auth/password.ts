@@ -1,9 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   changePassword,
-  createSessionToken,
   requireAuth,
-  setSessionCookie
+  setSessionCookies
 } from '../../server/lib/auth';
 import {
   bodyObject,
@@ -18,7 +17,9 @@ export const config = { api: { bodyParser: { sizeLimit: '16kb' } } };
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
   if (!requireSameOrigin(req, res)) return;
-  if (!requireAuth(req, res)) return;
+
+  const session = await requireAuth(req, res);
+  if (!session) return;
 
   const body = bodyObject(req);
   const currentPassword = typeof body?.currentPassword === 'string' ? body.currentPassword : '';
@@ -34,11 +35,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return fail(res, 400, 'New password must be different');
   }
 
-  const result = await changePassword(currentPassword, newPassword);
+  const result = await changePassword(session, currentPassword, newPassword);
   if (!result.ok) return fail(res, 400, result.message);
 
-  const token = createSessionToken(result.version);
-  if (token) setSessionCookie(res, token);
+  if (result.accessToken) {
+    setSessionCookies(res, result.accessToken, result.refreshToken);
+  }
 
   return sendJson(res, 200, { ok: true });
 }

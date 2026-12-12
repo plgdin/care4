@@ -26,6 +26,7 @@ export interface ProductCatalogCard {
   brands: string[];
   industries: string[];
   factors: string[];
+  brochure?: string | null;
 }
 
 export interface CutleryLineup {

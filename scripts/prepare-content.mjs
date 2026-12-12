@@ -1,16 +1,16 @@
 /**
  * Generates src/data/content.generated.json before dev/build/test.
  *
- * By default it reads the published CMS snapshot from the private Vercel Blob
- * store. When credentials are unavailable (or --offline is passed) it falls
- * back to the committed seed content so the site always builds.
+ * By default it reads the published CMS snapshot from Supabase (`cms_documents`).
+ * When credentials are unavailable (or --offline is passed) it falls back to
+ * the committed seed content so the site always builds.
  *
  * Usage:
  *   node scripts/prepare-content.mjs            # published snapshot
  *   node scripts/prepare-content.mjs --draft    # current draft (preview)
  *   node scripts/prepare-content.mjs --offline  # committed seed only
  */
-import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { writeFileSync, copyFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import dotenv from 'dotenv';
 
@@ -46,32 +46,36 @@ async function main() {
     return;
   }
 
-  const storeId = process.env.CMS_BLOB_STORE_ID;
-  if (!storeId) {
-    useSeed('CMS_BLOB_STORE_ID is not set');
+  const url = process.env.SUPABASE_URL?.trim();
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !key) {
+    useSeed('Supabase credentials are not set');
     return;
   }
 
   try {
-    const { get } = await import('@vercel/blob');
-    const pathname = useDraft ? 'cms/draft.json' : 'cms/published.json';
-    const token = process.env.CMS_BLOB_READ_WRITE_TOKEN;
-    const result = await get(pathname, {
-      access: 'private',
-      storeId,
-      useCache: false,
-      ...(token ? { token } : {})
+    const { createClient } = await import('@supabase/supabase-js');
+    const supabase = createClient(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false }
     });
+    const docKey = useDraft ? 'draft' : 'published';
+    const { data, error } = await supabase
+      .from('cms_documents')
+      .select('data')
+      .eq('key', docKey)
+      .maybeSingle();
 
-    if (!result || result.statusCode !== 200 || !result.stream) {
-      useSeed(`No ${useDraft ? 'draft' : 'published'} content blob found`);
+    if (error) {
+      useSeed(`Could not query cms_documents (${error.message})`);
       return;
     }
 
-    const raw = await new Response(result.stream).text();
-    const parsed = JSON.parse(raw);
-    const content = parsed?.content ?? parsed;
+    if (!data?.data) {
+      useSeed(`No ${docKey} snapshot found in Supabase`);
+      return;
+    }
 
+    const content = data.data?.content ?? data.data;
     if (!isValid(content)) {
       useSeed('CMS content is malformed');
       return;
@@ -79,7 +83,7 @@ async function main() {
 
     writeFileSync(outPath, `${JSON.stringify(content, null, 2)}\n`, 'utf8');
     console.log(
-      `[content] Loaded ${useDraft ? 'draft' : 'published'} snapshot — ${
+      `[content] Loaded ${docKey} snapshot — ${
         content.products.length
       } products (updated ${content.updatedAt ?? 'unknown'})`
     );

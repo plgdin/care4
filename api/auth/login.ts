@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { login, setSessionCookie } from '../../server/lib/auth';
+import { login, setSessionCookies } from '../../server/lib/auth';
 import {
   bodyObject,
   fail,
@@ -21,10 +21,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const result = await login(email, password);
   if (!result.ok) {
-    if (result.retryAfter) res.setHeader('Retry-After', String(result.retryAfter));
     return fail(res, result.status, result.message);
   }
 
-  setSessionCookie(res, result.token);
+  setSessionCookies(res, result.accessToken, result.refreshToken);
   return sendJson(res, 200, { ok: true });
 }

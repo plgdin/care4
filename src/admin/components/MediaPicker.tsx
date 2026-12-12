@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Image as ImageIcon, Loader2, Search, Upload, X } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Check, ExternalLink, FileText, Image as ImageIcon, Loader2, Search, Upload, X } from 'lucide-react';
 import { ApiError, api, getSiteImages, type MediaBlob } from '../api';
 import { formatBytes } from './ui';
 
@@ -280,6 +280,123 @@ export function ImageField({ label, value, onChange, notify, hint }: ImageFieldP
         currentUrl={value}
         notify={notify}
       />
+    </div>
+  );
+}
+
+interface BrochureFieldProps {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  notify: MediaPickerProps['notify'];
+  hint?: string;
+}
+
+export function BrochureField({ label, value, onChange, notify, hint }: BrochureFieldProps) {
+  const [uploading, setUploading] = useState(false);
+  const [options, setOptions] = useState<string[]>([]);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const listId = useId();
+  const inputId = useId();
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      getSiteImages(),
+      api.getMedia('brochures').catch(() => ({ blobs: [] as MediaBlob[] }))
+    ]).then(([manifest, uploaded]) => {
+      if (!active) return;
+      const merged = Array.from(
+        new Set([...(manifest.brochures ?? []), ...uploaded.blobs.map(blob => blob.url)])
+      );
+      setOptions(merged);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const upload = async (file: File | undefined) => {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const result = await api.uploadBrochure(file);
+      onChange(result.url);
+      setOptions(prev => (prev.includes(result.url) ? prev : [result.url, ...prev]));
+      notify({
+        tone: 'success',
+        title: 'Catalogue PDF uploaded',
+        message: `${file.name} (${formatBytes(result.size)})`
+      });
+    } catch (error) {
+      notify({
+        tone: 'error',
+        title: 'PDF upload failed',
+        message: error instanceof ApiError ? error.message : 'Choose a PDF up to 50 MB.'
+      });
+    } finally {
+      setUploading(false);
+      if (fileInput.current) fileInput.current.value = '';
+    }
+  };
+
+  return (
+    <div className="adm-field">
+      <label className="adm-field-label" htmlFor={inputId}>
+        {label}
+      </label>
+      <div className="adm-image-field-body">
+        <input
+          id={inputId}
+          className="adm-input"
+          list={listId}
+          value={value}
+          onChange={event => onChange(event.target.value)}
+          placeholder="/brochures/example.pdf or https://…"
+        />
+        <datalist id={listId}>
+          {options.map(url => (
+            <option key={url} value={url} />
+          ))}
+        </datalist>
+        <div className="adm-image-field-actions">
+          <button
+            type="button"
+            className="adm-btn adm-btn-secondary adm-btn-sm"
+            onClick={() => fileInput.current?.click()}
+            disabled={uploading}
+          >
+            {uploading ? <Loader2 size={14} className="adm-spin" /> : <Upload size={14} />}
+            {uploading ? 'Uploading…' : 'Upload PDF'}
+          </button>
+          {value && (
+            <a
+              href={value}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="adm-btn adm-btn-ghost adm-btn-sm"
+            >
+              <ExternalLink size={14} /> Open PDF
+            </a>
+          )}
+          <button
+            type="button"
+            className="adm-btn adm-btn-ghost adm-btn-sm"
+            onClick={() => onChange('')}
+            disabled={!value}
+          >
+            <FileText size={14} /> Clear
+          </button>
+        </div>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="application/pdf,.pdf"
+          hidden
+          onChange={event => void upload(event.target.files?.[0])}
+        />
+        {hint && <span className="adm-field-hint">{hint}</span>}
+      </div>
     </div>
   );
 }

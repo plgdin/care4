@@ -134,7 +134,7 @@ export function MediaView({ notify }: MediaViewProps) {
     <div className="adm-page">
       <SectionHeader
         title="Media library"
-        description="Uploaded images are stored in the public Vercel Blob store and can be reused anywhere on the site."
+        description="Uploaded images are stored in Supabase Storage and can be reused anywhere on the site."
         actions={
           <Button
             variant="primary"

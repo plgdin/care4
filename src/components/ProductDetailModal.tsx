@@ -74,7 +74,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     : Array.from(new Set([product.image, ...(specSheet.galleryImages || [])]));
   const currentMainImage = gallery[activeImageIndex % gallery.length] || product.image;
 
-  const brochure = isGenericRange ? null : findBrochure(product.brands);
+  const brochure = product.brochure || (isGenericRange ? null : findBrochure(product.brands));
   const backButtonLabel =
     !activeCategory || activeCategory === 'All'
       ? 'Back to Listings'

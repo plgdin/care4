@@ -19,7 +19,7 @@ export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'GET') {
-    if (!requireAuth(req, res)) return;
+    if (!(await requireAuth(req, res))) return;
 
     const stored = await getDraftContent();
     const publishState = await getPublishState();
@@ -35,7 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (req.method === 'PUT') {
     if (!requireSameOrigin(req, res)) return;
-    if (!requireAuth(req, res)) return;
+    if (!(await requireAuth(req, res))) return;
 
     const body = bodyObject(req);
     const content = body?.content as ContentData | undefined;
@@ -74,7 +74,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (req.method === 'DELETE') {
     if (!requireSameOrigin(req, res)) return;
-    if (!requireAuth(req, res)) return;
+    if (!(await requireAuth(req, res))) return;
 
     try {
       await discardDraft();

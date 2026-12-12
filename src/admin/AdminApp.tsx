@@ -6,7 +6,6 @@ import {
   CloudUpload,
   FolderTree,
   Image as ImageIcon,
-  Inbox,
   LayoutGrid,
   Loader2,
   LogOut,
@@ -21,11 +20,10 @@ import { LoginScreen } from './LoginScreen';
 import { ProductsView } from './views/ProductsView';
 import { TaxonomyView } from './views/TaxonomyView';
 import { MediaView } from './views/MediaView';
-import { InquiriesView } from './views/InquiriesView';
 import { SettingsView } from './views/SettingsView';
 import { formatRelative } from './helpers';
 
-type Tab = 'products' | 'taxonomy' | 'media' | 'inquiries' | 'settings';
+type Tab = 'products' | 'taxonomy' | 'media' | 'settings';
 
 interface Toast {
   id: number;
@@ -38,7 +36,6 @@ const TABS: Array<{ id: Tab; label: string; icon: React.ReactNode }> = [
   { id: 'products', label: 'Products', icon: <LayoutGrid size={18} /> },
   { id: 'taxonomy', label: 'Categories & Brands', icon: <FolderTree size={18} /> },
   { id: 'media', label: 'Media library', icon: <ImageIcon size={18} /> },
-  { id: 'inquiries', label: 'Inquiries', icon: <Inbox size={18} /> },
   { id: 'settings', label: 'Settings', icon: <Settings size={18} /> }
 ];
 
@@ -50,7 +47,6 @@ export function AdminApp() {
   const [tab, setTab] = useState<Tab>('products');
   const [navOpen, setNavOpen] = useState(false);
   const [toasts, setToasts] = useState<Toast[]>([]);
-  const [newInquiryCount, setNewInquiryCount] = useState(0);
 
   const notify = useCallback((toast: Omit<Toast, 'id'>) => {
     const id = ++toastId;
@@ -64,7 +60,6 @@ export function AdminApp() {
     try {
       const response = await api.me();
       setMe(response);
-      if (!response.authenticated) setNewInquiryCount(0);
     } catch {
       setMe({ authenticated: false, configured: false, storageConfigured: false });
     } finally {
@@ -94,21 +89,6 @@ export function AdminApp() {
       });
     }
   });
-
-  useEffect(() => {
-    if (!authenticated) return;
-    let cancelled = false;
-    api
-      .getInquiries()
-      .then(data => {
-        if (cancelled) return;
-        setNewInquiryCount(data.inquiries.filter(row => row.status === 'new').length);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, [authenticated, tab]);
 
   const handleLogin = useCallback(
     async (email: string, password: string) => {
@@ -196,9 +176,6 @@ export function AdminApp() {
             >
               {item.icon}
               <span>{item.label}</span>
-              {item.id === 'inquiries' && newInquiryCount > 0 && (
-                <span className="adm-nav-count">{newInquiryCount}</span>
-              )}
             </button>
           ))}
         </nav>
@@ -340,9 +317,6 @@ export function AdminApp() {
                 <TaxonomyView content={content.content} update={content.update} notify={notify} />
               )}
               {tab === 'media' && <MediaView notify={notify} />}
-              {tab === 'inquiries' && (
-                <InquiriesView notify={notify} onCountChange={setNewInquiryCount} />
-              )}
               {tab === 'settings' && (
                 <SettingsView
                   me={me}

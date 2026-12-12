@@ -8,7 +8,7 @@ import {
   Users
 } from 'lucide-react';
 import type { CategoryItem, ContentData } from '../../data/contentTypes';
-import { ImageField } from '../components/MediaPicker';
+import { BrochureField, ImageField } from '../components/MediaPicker';
 import { Badge, Button, Field, SectionHeader, TextArea, TextInput } from '../components/ui';
 import { moveItem, uniqueSlug } from '../helpers';
 
@@ -420,28 +420,22 @@ function BrandsEditor({
                     <em>{(brand.scale ?? 1).toFixed(2)}×</em>
                   </label>
                 </div>
-                <Field
-                  label="Brochure URL"
-                  htmlFor={`brand-brochure-${rowIndex}-${brandIndex}`}
-                  hint="Optional catalogue PDF shown on product pages."
-                >
-                  <TextInput
-                    id={`brand-brochure-${rowIndex}-${brandIndex}`}
-                    value={content.brandBrochures[brand.name] ?? ''}
-                    placeholder="/brochures/example.pdf"
-                    onChange={event => {
-                      const value = event.target.value;
-                      update(draft => {
-                        if (value.trim()) {
-                          draft.brandBrochures[brand.name] = value;
-                        } else {
-                          delete draft.brandBrochures[brand.name];
-                        }
-                        return draft;
-                      });
-                    }}
-                  />
-                </Field>
+                <BrochureField
+                  label="Product catalogue (PDF)"
+                  value={content.brandBrochures[brand.name] ?? ''}
+                  notify={notify}
+                  hint="Optional catalogue PDF shown on product pages for this brand."
+                  onChange={value => {
+                    update(draft => {
+                      if (value.trim()) {
+                        draft.brandBrochures[brand.name] = value.trim();
+                      } else {
+                        delete draft.brandBrochures[brand.name];
+                      }
+                      return draft;
+                    });
+                  }}
+                />
 
                 <button
                   type="button"

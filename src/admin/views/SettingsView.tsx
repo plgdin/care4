@@ -139,7 +139,7 @@ export function SettingsView({
           </header>
           <dl className="adm-facts">
             <div>
-              <dt>Private CMS store</dt>
+              <dt>Supabase backend</dt>
               <dd>
                 {me?.storageConfigured ? (
                   <span className="adm-ok">
@@ -209,7 +209,7 @@ export function SettingsView({
           </div>
           <p className="adm-card-note">
             Downloading gives you a point-in-time backup of the catalogue. Published versions are
-            also backed up automatically in the private store.
+            also backed up automatically in Supabase.
           </p>
         </section>
 

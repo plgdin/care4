@@ -1,32 +1,35 @@
+import { randomUUID } from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { put, putImage } from '@vercel/blob';
 import { requireAuth } from '../../server/lib/auth';
 import {
   fail,
   methodNotAllowed,
   requireSameOrigin,
-  sendJson,
-  storeIdFor,
-  storeOptions,
-  storeTokenFor
+  sendJson
 } from '../../server/lib/http';
 import {
+  MAX_PDF_BYTES,
   MAX_UPLOAD_BYTES,
   detectImage,
   slugifyFilename
 } from '../../server/lib/media';
+import {
+  createSupabaseAdmin,
+  isSupabaseConfigured,
+  mediaBucketName
+} from '../../server/lib/supabase';
 
 export const config = { api: { bodyParser: false } };
 
-function readRawBody(req: VercelRequest): Promise<Buffer> {
+function readRawBody(req: VercelRequest, limit: number): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
     let size = 0;
 
     req.on('data', (chunk: Buffer) => {
       size += chunk.length;
-      if (size > MAX_UPLOAD_BYTES) {
-        reject(Object.assign(new Error('File is larger than 4 MB'), { statusCode: 413 }));
+      if (size > limit) {
+        reject(Object.assign(new Error('Payload too large'), { statusCode: 413 }));
         req.destroy();
         return;
       }
@@ -40,13 +43,51 @@ function readRawBody(req: VercelRequest): Promise<Buffer> {
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
   if (!requireSameOrigin(req, res)) return;
-  if (!requireAuth(req, res)) return;
-  if (!storeIdFor('media')) {
-    return fail(res, 503, 'Media storage is not configured (MEDIA_BLOB_STORE_ID is missing).');
+  if (!(await requireAuth(req, res))) return;
+  if (!isSupabaseConfigured()) {
+    return fail(res, 503, 'Supabase storage is not configured.');
   }
 
   try {
-    const buffer = await readRawBody(req);
+    const supabase = createSupabaseAdmin();
+    const bucket = mediaBucketName();
+
+    if (req.query.kind === 'pdf') {
+      const raw = await readRawBody(req, 16 * 1024);
+      let body: Record<string, unknown> | null = null;
+      try {
+        body = JSON.parse(raw.toString('utf8')) as Record<string, unknown>;
+      } catch {
+        return fail(res, 400, 'Invalid JSON body');
+      }
+
+      const filename = typeof body?.filename === 'string' ? body.filename.trim() : '';
+      const contentType = typeof body?.contentType === 'string' ? body.contentType : '';
+      const size = typeof body?.size === 'number' ? body.size : 0;
+
+      if (!filename || !filename.toLowerCase().endsWith('.pdf') || contentType !== 'application/pdf') {
+        return fail(res, 415, 'Only PDF files are allowed for product catalogues.');
+      }
+      if (size <= 0 || size > MAX_PDF_BYTES) {
+        return fail(res, 413, 'PDF must be between 1 byte and 50 MB.');
+      }
+
+      const slug = slugifyFilename(filename);
+      const pathname = `brochures/${slug}-${randomUUID().slice(0, 8)}.pdf`;
+      const { data, error } = await supabase.storage.from(bucket).createSignedUploadUrl(pathname);
+      if (error || !data) {
+        return fail(res, 500, `Could not prepare PDF upload: ${error?.message ?? 'unknown error'}`);
+      }
+
+      const { data: publicData } = supabase.storage.from(bucket).getPublicUrl(pathname);
+      return sendJson(res, 200, {
+        signedUrl: data.signedUrl,
+        publicUrl: publicData.publicUrl,
+        pathname
+      });
+    }
+
+    const buffer = await readRawBody(req, MAX_UPLOAD_BYTES);
     if (buffer.length === 0) return fail(res, 400, 'Empty upload');
     if (buffer.length > MAX_UPLOAD_BYTES) return fail(res, 413, 'File is larger than 4 MB');
 
@@ -62,43 +103,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const filename =
       typeof req.query.filename === 'string' ? req.query.filename : `upload.${kind.extension}`;
     const slug = slugifyFilename(filename);
+    const pathname = `media/${slug}-${randomUUID().slice(0, 8)}.${kind.extension}`;
 
-    let blob;
-    let optimized = true;
-    try {
-      // putImage only accepts OIDC credentials, so never pass a read-write
-      // token here: the SDK reads VERCEL_OIDC_TOKEN and the explicit storeId.
-      blob = await putImage(`media/${slug}.webp`, buffer, {
-        access: 'public' as const,
-        storeId: storeIdFor('media') as string,
-        addRandomSuffix: true,
-        optimizeImage: { width: 2000, quality: 82, format: 'webp' as const }
-      });
-    } catch (error) {
-      optimized = false;
-      console.warn('putImage failed, storing original instead', error);
-      const token = storeTokenFor('media');
-      blob = await put(
-        `media/${slug}.${kind.extension}`,
-        buffer,
-        storeOptions('media', {
-          access: 'public' as const,
-          addRandomSuffix: true,
-          contentType: kind.contentType,
-          ...(token ? { token } : {})
-        })
-      );
+    const { error } = await supabase.storage.from(bucket).upload(pathname, buffer, {
+      contentType: kind.contentType,
+      cacheControl: '31536000',
+      upsert: false
+    });
+
+    if (error) {
+      return fail(res, 500, `Upload failed: ${error.message}`);
     }
 
+    const { data: publicData } = supabase.storage.from(bucket).getPublicUrl(pathname);
+
     return sendJson(res, 200, {
-      url: blob.url,
-      pathname: blob.pathname,
-      optimized,
+      url: publicData.publicUrl,
+      pathname,
+      optimized: false,
       size: buffer.length
     });
   } catch (error) {
     const status = (error as { statusCode?: number }).statusCode ?? 500;
     console.error('Media upload failed', error);
-    return fail(res, status, status === 413 ? 'File is larger than 4 MB' : 'Upload failed');
+    return fail(res, status, status === 413 ? 'File is too large' : 'Upload failed');
   }
 }

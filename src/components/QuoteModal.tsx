@@ -4,7 +4,7 @@ import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 import { InquiryErrors, validateInquiryForm } from '../utils/inquiryValidation';
-import { submitInquiry } from '../utils/submitInquiry';
+import { sendInquiryEmail } from '../utils/sendInquiryEmail';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -15,7 +15,7 @@ interface QuoteModalProps {
 export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initialProduct }) => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [deliveryFailed, setDeliveryFailed] = useState(false);
+  const [fallbackMailto, setFallbackMailto] = useState(false);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<InquiryErrors>({});
@@ -35,7 +35,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initial
     if (isOpen) {
       setSubmitted(false);
       setSubmitting(false);
-      setDeliveryFailed(false);
+      setFallbackMailto(false);
       setStartedAt(Date.now());
       setWebsite('');
       setErrors({});
@@ -69,7 +69,7 @@ ${formData.message || 'General catalog quotation'}
 
 Sent via Care4 Associates Web Portal`
     );
-    return `mailto:${CONTACT_INFO.emails[0]}?subject=${subject}&body=${body}`;
+    return `mailto:${CONTACT_INFO.inquiryEmail}?subject=${subject}&body=${body}`;
   };
 
   const generateWhatsAppUrl = () => {
@@ -97,7 +97,7 @@ ${formData.message || 'General catalog quotation'}`
 
     setErrors({});
     setSubmitting(true);
-    const result = await submitInquiry({
+    const result = await sendInquiryEmail({
       type: 'quote',
       name: formData.name,
       company: formData.business,
@@ -111,7 +111,7 @@ ${formData.message || 'General catalog quotation'}`
     setSubmitting(false);
 
     if (result.ok) {
-      setDeliveryFailed(false);
+      setFallbackMailto(false);
       setSubmitted(true);
       return;
     }
@@ -121,13 +121,21 @@ ${formData.message || 'General catalog quotation'}`
       return;
     }
 
-    // Keep the lead safe: show WhatsApp/email fallback instead of losing it.
-    setDeliveryFailed(true);
+    setFallbackMailto(true);
     setSubmitted(true);
+    try {
+      window.location.href = generateMailtoUrl();
+    } catch {
+      // Fallback handled in success state
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmitting(false);
+    setFallbackMailto(false);
+    setStartedAt(Date.now());
+    setWebsite('');
     setErrors({});
     onClose();
   };
@@ -151,19 +159,20 @@ ${formData.message || 'General catalog quotation'}`
           <div className="modal-success-state">
             <CheckCircle size={56} color="#16a34a" aria-hidden="true" />
             <h3 id="quote-success-title" className="success-title">
-              {deliveryFailed ? 'Could Not Save Automatically' : 'Inquiry Received!'}
+              {fallbackMailto ? 'Inquiry Prepared!' : 'Inquiry Sent!'}
             </h3>
             <p className="success-desc">
-              {deliveryFailed ? (
+              {fallbackMailto ? (
                 <>
-                  We could not save your inquiry just now. Send it directly to{' '}
-                  <strong>{CONTACT_INFO.emails[0]}</strong> or message our sales team on WhatsApp
-                  so we do not miss it.
+                  Your quotation details have been generated for{' '}
+                  <strong>{CONTACT_INFO.inquiryEmail}</strong>. You can send it directly or chat
+                  instantly with our sales team via WhatsApp.
                 </>
               ) : (
                 <>
-                  Thank you — our team has received your quote request and will contact you shortly.
-                  You can also reach us instantly on WhatsApp.
+                  Thank you — your quote request has been sent to{' '}
+                  <strong>{CONTACT_INFO.inquiryEmail}</strong>. You can also chat instantly with
+                  our sales team via WhatsApp.
                 </>
               )}
             </p>

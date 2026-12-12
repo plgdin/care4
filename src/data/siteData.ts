@@ -59,7 +59,8 @@ export const CATALOG_PRODUCTS: ProductCatalogCard[] = [...content.products]
     category: product.category,
     brands: product.brands,
     industries: product.industries,
-    factors: product.factors
+    factors: product.factors,
+    brochure: product.brochure
   }));
 
 const PRODUCT_RECORDS: ProductRecord[] = [...content.products].sort((a, b) => a.order - b.order);
@@ -279,6 +280,7 @@ export const CONTACT_INFO = {
   fullAddress:
     'Care4 Associates, Shanum, TC-26/1960, GPO Lane, Statue, Thiruvananthapuram – 695 001, Kerala, India.',
   emails: ['care4associate@gmail.com', 'info@care4associates.com'],
+  inquiryEmail: 'carefour2027@gmail.com',
   landlines: ['+91 471 245 0977', '+91 471 247 5111'],
   mobiles: ['+91 99954 65830', '+91 98470 11830'],
   whatsapp: '+91 99955 34830',

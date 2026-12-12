@@ -1,50 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-export const CMS_STORE_ENV = 'CMS_BLOB_STORE_ID';
-export const MEDIA_STORE_ENV = 'MEDIA_BLOB_STORE_ID';
-
-export type StoreName = 'cms' | 'media';
-
-/** Read-write tokens look like `vercel_blob_rw_<storeId>_<secret>`. */
-function storeIdFromToken(token: string | null): string | null {
-  if (!token || !token.startsWith('vercel_blob_rw_')) return null;
-  const [, , , storeId] = token.split('_');
-  return storeId ? storeId : null;
-}
-
-export function storeIdFor(store: StoreName): string | null {
-  const value = store === 'cms' ? process.env.CMS_BLOB_STORE_ID : process.env.MEDIA_BLOB_STORE_ID;
-  if (value && value.trim()) return value.trim();
-  // Tokens identify their own store, so a token alone is enough to start.
-  return storeIdFromToken(storeTokenFor(store));
-}
-
-export function storeTokenFor(store: StoreName): string | null {
-  const value =
-    store === 'cms'
-      ? process.env.CMS_BLOB_READ_WRITE_TOKEN
-      : process.env.MEDIA_BLOB_READ_WRITE_TOKEN;
-  return value && value.trim() ? value.trim() : null;
-}
-
-export function storeOptions<T extends Record<string, unknown>>(
-  store: StoreName,
-  extra?: T
-): { storeId: string; token?: string } & T {
-  const storeId = storeIdFor(store);
-  if (!storeId) {
-    throw new Error(
-      `Storage is not configured: missing ${store === 'cms' ? CMS_STORE_ENV : MEDIA_STORE_ENV}`
-    );
-  }
-  const token = storeTokenFor(store);
-  return {
-    storeId,
-    ...(token ? { token } : {}),
-    ...(extra ?? ({} as T))
-  } as { storeId: string; token?: string } & T;
-}
-
 export function noStore(res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');

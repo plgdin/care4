@@ -12,7 +12,7 @@ import {
   Trash2
 } from 'lucide-react';
 import type { ContentData, ProductRecord } from '../../data/contentTypes';
-import { ImageField, MediaPicker } from '../components/MediaPicker';
+import { BrochureField, ImageField, MediaPicker } from '../components/MediaPicker';
 import { Badge, Button, Field, Select, TextArea, TextInput, Toggle } from '../components/ui';
 import { formatRelative, joinList, moveItem, slugify, splitList, uniqueSlug } from '../helpers';
 
@@ -521,6 +521,16 @@ function ProductEditor({
                 onChange={event => onPatch({ factors: splitList(event.target.value) })}
               />
             </Field>
+
+            <div className="span-2">
+              <BrochureField
+                label="Product catalogue (PDF)"
+                value={product.brochure ?? ''}
+                onChange={value => onPatch({ brochure: value.trim() ? value.trim() : null })}
+                notify={notify}
+                hint="Optional PDF shown on the Product Catalogue button. Leave blank to fall back to the brand catalogue."
+              />
+            </div>
           </div>
         )}
 

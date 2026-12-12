@@ -1,14 +1,12 @@
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import seedContent from '../../data/content.seed.json';
 import type { ContentData } from '../../src/data/contentTypes';
-import { BlobPreconditionFailedError } from '@vercel/blob';
-import { readJson, writeJson, listBlobs, deleteBlobs } from './blob';
-import { storeIdFor } from './http';
+import { createSupabaseAdmin, isSupabaseConfigured } from './supabase';
 
-export const DRAFT_PATH = 'cms/draft.json';
-export const PUBLISHED_PATH = 'cms/published.json';
-export const PUBLISH_STATE_PATH = 'cms/publish-state.json';
-export const BACKUP_PREFIX = 'cms/backups/';
+export const DRAFT_KEY = 'draft';
+export const PUBLISHED_KEY = 'published';
+export const PUBLISH_STATE_KEY = 'publish_state';
 
 const highlightSchema = z.object({
   label: z.string().trim().min(1).max(120),
@@ -187,60 +185,127 @@ interface ContentEnvelope {
   publishedAt?: string;
 }
 
+interface DocumentRow<T> {
+  key: string;
+  data: T;
+  etag: string;
+  updated_at: string;
+}
+
+async function readDocument<T>(key: string): Promise<DocumentRow<T> | null> {
+  const supabase = createSupabaseAdmin();
+  const { data, error } = await supabase
+    .from('cms_documents')
+    .select('key, data, etag, updated_at')
+    .eq('key', key)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Supabase read failed (${key}): ${error.message}`);
+  }
+  return (data as DocumentRow<T> | null) ?? null;
+}
+
+async function upsertDocument<T>(key: string, data: T, updatedAt = new Date().toISOString()) {
+  const supabase = createSupabaseAdmin();
+  const etag = randomUUID();
+  const { data: row, error } = await supabase
+    .from('cms_documents')
+    .upsert({ key, data, etag, updated_at: updatedAt }, { onConflict: 'key' })
+    .select('etag')
+    .single();
+
+  if (error || !row) {
+    throw new Error(`Supabase write failed (${key}): ${error?.message ?? 'unknown error'}`);
+  }
+  return { etag: (row as { etag: string }).etag };
+}
+
 export async function getDraftContent(): Promise<StoredContent> {
-  const draft = await readJson<ContentEnvelope>('cms', DRAFT_PATH);
-  if (draft && draft.data?.content) {
-    return {
-      content: draft.data.content,
-      etag: draft.etag,
-      savedAt: draft.data.updatedAt ?? null,
-      source: 'draft'
-    };
+  if (!isSupabaseConfigured()) {
+    return { content: seed, etag: null, savedAt: null, source: 'seed' };
   }
 
-  const published = await readJson<ContentEnvelope>('cms', PUBLISHED_PATH);
-  if (published && published.data?.content) {
-    return {
-      content: published.data.content,
-      etag: null,
-      savedAt: published.data.publishedAt ?? null,
-      source: 'published'
-    };
+  try {
+    const draft = await readDocument<ContentEnvelope>(DRAFT_KEY);
+    if (draft?.data?.content) {
+      return {
+        content: draft.data.content,
+        etag: draft.etag,
+        savedAt: draft.data.updatedAt ?? draft.updated_at ?? null,
+        source: 'draft'
+      };
+    }
+
+    const published = await readDocument<ContentEnvelope>(PUBLISHED_KEY);
+    if (published?.data?.content) {
+      return {
+        content: published.data.content,
+        etag: null,
+        savedAt: published.data.publishedAt ?? published.updated_at ?? null,
+        source: 'published'
+      };
+    }
+  } catch (error) {
+    console.warn('Falling back to seed content:', error);
   }
 
   return { content: seed, etag: null, savedAt: null, source: 'seed' };
 }
 
 export async function saveDraft(content: ContentData, ifMatch?: string) {
+  if (!isSupabaseConfigured()) {
+    return {
+      ok: false as const,
+      errors: ['Supabase is not configured.']
+    };
+  }
+
   const normalized = normalizeContent(content);
   const validation = validateContent(normalized);
   if (!validation.ok) {
     return { ok: false as const, errors: validation.errors };
   }
 
-  try {
-    const result = await writeJson(
-      'cms',
-      DRAFT_PATH,
-      { content: normalized, updatedAt: normalized.updatedAt },
-      { ifMatch }
-    );
-    return {
-      ok: true as const,
-      etag: result.etag,
-      savedAt: normalized.updatedAt,
-      content: normalized
-    };
-  } catch (error) {
-    if (error instanceof BlobPreconditionFailedError) {
+  const envelope: ContentEnvelope = { content: normalized, updatedAt: normalized.updatedAt };
+
+  if (ifMatch) {
+    const supabase = createSupabaseAdmin();
+    const nextEtag = randomUUID();
+    const { data, error } = await supabase
+      .from('cms_documents')
+      .update({ data: envelope, etag: nextEtag, updated_at: normalized.updatedAt })
+      .eq('key', DRAFT_KEY)
+      .eq('etag', ifMatch)
+      .select('etag')
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Draft save failed: ${error.message}`);
+    }
+    if (!data) {
       return {
         ok: false as const,
         conflict: true,
         errors: ['This draft was changed in another tab. Reload before saving.']
       };
     }
-    throw error;
+
+    return {
+      ok: true as const,
+      etag: (data as { etag: string }).etag,
+      savedAt: normalized.updatedAt,
+      content: normalized
+    };
   }
+
+  const result = await upsertDocument(DRAFT_KEY, envelope, normalized.updatedAt);
+  return {
+    ok: true as const,
+    etag: result.etag,
+    savedAt: normalized.updatedAt,
+    content: normalized
+  };
 }
 
 export interface PublishResult {
@@ -254,14 +319,14 @@ export async function publishDraft(): Promise<
   | { ok: true; result: PublishResult }
   | { ok: false; errors: string[] }
 > {
-  if (!storeIdFor('cms')) {
+  if (!isSupabaseConfigured()) {
     return {
       ok: false,
-      errors: ['CMS storage is not configured (CMS_BLOB_STORE_ID is missing).']
+      errors: ['Supabase is not configured.']
     };
   }
 
-  const draft = await readJson<ContentEnvelope>('cms', DRAFT_PATH);
+  const draft = await readDocument<ContentEnvelope>(DRAFT_KEY);
   if (!draft || !draft.data?.content) {
     return { ok: false, errors: ['There is no draft to publish.'] };
   }
@@ -275,18 +340,27 @@ export async function publishDraft(): Promise<
   const normalized = normalizeContent(validation.content);
   const envelope = { content: normalized, publishedAt };
 
-  await writeJson('cms', PUBLISHED_PATH, envelope);
-  await writeJson('cms', `${BACKUP_PREFIX}${publishedAt.replace(/[:.]/g, '-')}.json`, envelope, {
-    cacheMaxAge: 60
-  });
+  await upsertDocument(PUBLISHED_KEY, envelope, publishedAt);
+
+  const supabase = createSupabaseAdmin();
+  const backupId = publishedAt.replace(/[:.]/g, '-');
+  const { error: backupError } = await supabase
+    .from('cms_backups')
+    .upsert({ id: backupId, data: envelope, created_at: publishedAt }, { onConflict: 'id' });
+  if (backupError) {
+    console.warn('Backup snapshot insert failed', backupError);
+  }
 
   // Best-effort backup retention: keep the 20 newest snapshots.
   try {
-    const { blobs } = await listBlobs('cms', { prefix: BACKUP_PREFIX, limit: 1000 });
-    const sorted = [...blobs].sort((a, b) => a.pathname.localeCompare(b.pathname));
-    const stale = sorted.slice(0, Math.max(0, sorted.length - 20));
+    const { data: backups } = await supabase
+      .from('cms_backups')
+      .select('id, created_at')
+      .order('created_at', { ascending: false });
+
+    const stale = (backups ?? []).slice(20).map(row => (row as { id: string }).id);
     if (stale.length > 0) {
-      await deleteBlobs('cms', stale.map(blob => blob.pathname));
+      await supabase.from('cms_backups').delete().in('id', stale);
     }
   } catch (error) {
     console.warn('Backup cleanup failed', error);
@@ -317,35 +391,37 @@ export async function publishDraft(): Promise<
       'Content published. VERCEL_DEPLOY_HOOK_URL is not set, so the live site was not rebuilt.';
   }
 
-  await writeJson('cms', PUBLISH_STATE_PATH, {
-    publishedAt,
-    deployTriggered,
-    deployJobId,
-    message
-  });
+  await upsertDocument(
+    PUBLISH_STATE_KEY,
+    { publishedAt, deployTriggered, deployJobId, message },
+    publishedAt
+  );
 
   return { ok: true, result: { publishedAt, deployTriggered, deployJobId, message } };
 }
 
 export async function discardDraft() {
-  try {
-    await deleteBlobs('cms', DRAFT_PATH);
-  } catch (error) {
-    // Deleting a missing draft is fine; anything else should surface to the UI.
-    if (error instanceof Error && /not found|404|does not exist/i.test(error.message)) return;
-    throw error;
+  if (!isSupabaseConfigured()) return;
+  const supabase = createSupabaseAdmin();
+  const { error } = await supabase.from('cms_documents').delete().eq('key', DRAFT_KEY);
+  if (error) {
+    throw new Error(`Could not discard draft: ${error.message}`);
   }
 }
 
 export async function getPublishState() {
-  const state = await readJson<{
-    publishedAt?: string;
-    deployTriggered?: boolean;
-    deployJobId?: string | null;
-    message?: string;
-  }>('cms', PUBLISH_STATE_PATH);
-
-  return state?.data ?? null;
+  if (!isSupabaseConfigured()) return null;
+  try {
+    const state = await readDocument<{
+      publishedAt?: string;
+      deployTriggered?: boolean;
+      deployJobId?: string | null;
+      message?: string;
+    }>(PUBLISH_STATE_KEY);
+    return state?.data ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export function seedSnapshot(): ContentData {

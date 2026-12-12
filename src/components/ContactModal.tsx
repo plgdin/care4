@@ -14,7 +14,7 @@ import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 import { InquiryErrors, validateInquiryForm } from '../utils/inquiryValidation';
-import { submitInquiry } from '../utils/submitInquiry';
+import { sendInquiryEmail } from '../utils/sendInquiryEmail';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -24,7 +24,7 @@ interface ContactModalProps {
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [deliveryFailed, setDeliveryFailed] = useState(false);
+  const [fallbackMailto, setFallbackMailto] = useState(false);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<InquiryErrors>({});
@@ -44,7 +44,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     if (isOpen) {
       setSubmitted(false);
       setSubmitting(false);
-      setDeliveryFailed(false);
+      setFallbackMailto(false);
       setStartedAt(Date.now());
       setWebsite('');
       setErrors({});
@@ -69,7 +69,7 @@ ${formData.message || 'General hospitality inquiry'}
 
 Sent via Care4 Associates Web Portal`
     );
-    return `mailto:${CONTACT_INFO.emails[0]}?subject=${subject}&body=${body}`;
+    return `mailto:${CONTACT_INFO.inquiryEmail}?subject=${subject}&body=${body}`;
   };
 
   const generateWhatsAppUrl = () => {
@@ -97,7 +97,7 @@ ${formData.message || 'General hospitality inquiry'}`
 
     setErrors({});
     setSubmitting(true);
-    const result = await submitInquiry({
+    const result = await sendInquiryEmail({
       type: 'contact',
       name: formData.name,
       company: formData.business,
@@ -111,7 +111,7 @@ ${formData.message || 'General hospitality inquiry'}`
     setSubmitting(false);
 
     if (result.ok) {
-      setDeliveryFailed(false);
+      setFallbackMailto(false);
       setSubmitted(true);
       return;
     }
@@ -121,14 +121,19 @@ ${formData.message || 'General hospitality inquiry'}`
       return;
     }
 
-    setDeliveryFailed(true);
+    setFallbackMailto(true);
     setSubmitted(true);
+    try {
+      window.location.href = generateMailtoUrl();
+    } catch {
+      // Fallback handled in success state
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
     setSubmitting(false);
-    setDeliveryFailed(false);
+    setFallbackMailto(false);
     setStartedAt(Date.now());
     setWebsite('');
     setErrors({});
@@ -180,19 +185,19 @@ ${formData.message || 'General hospitality inquiry'}`
               <div className="contact-modal-success">
                 <CheckCircle size={56} className="success-icon" />
                 <h3 className="success-title">
-                  {deliveryFailed ? 'Could Not Save Automatically' : 'Message Received!'}
+                  {fallbackMailto ? 'Inquiry Prepared!' : 'Message Sent!'}
                 </h3>
                 <p className="success-message">
-                  {deliveryFailed ? (
+                  {fallbackMailto ? (
                     <>
-                      We could not save your message just now. Send it directly to{' '}
-                      <strong>{CONTACT_INFO.emails[0]}</strong> or chat with our team on WhatsApp
-                      so we do not miss it.
+                      Your message has been drafted for <strong>{CONTACT_INFO.inquiryEmail}</strong>.
+                      You can send it directly or chat instantly with our sales team via WhatsApp.
                     </>
                   ) : (
                     <>
-                      Thank you — our team has received your message and will contact you shortly.
-                      You can also chat with us instantly on WhatsApp.
+                      Thank you — your enquiry has been sent to{' '}
+                      <strong>{CONTACT_INFO.inquiryEmail}</strong>. You can also chat instantly with
+                      our sales team via WhatsApp.
                     </>
                   )}
                 </p>

@@ -52,23 +52,6 @@ export interface MediaBlob {
   uploadedAt: string;
 }
 
-export interface InquiryRow {
-  id: string;
-  pathname: string;
-  createdAt: string;
-  status: 'new' | 'read' | 'archived';
-  type: 'quote' | 'contact';
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  industry: string;
-  location: string;
-  message: string;
-  items: Array<{ id?: string; name: string; quantity?: string | number; notes?: string }>;
-  page: string;
-}
-
 export interface PublishState {
   publishedAt?: string;
   deployTriggered?: boolean;
@@ -117,7 +100,10 @@ export const api = {
       method: 'POST'
     }),
 
-  getMedia: () => request<{ blobs: MediaBlob[]; cursor: string | null; hasMore: boolean }>('/api/media'),
+  getMedia: (prefix: 'media' | 'brochures' = 'media') =>
+    request<{ blobs: MediaBlob[]; cursor: string | null; hasMore: boolean }>(
+      `/api/media?prefix=${encodeURIComponent(prefix)}`
+    ),
   deleteMedia: (url: string, force = false) =>
     request<{ ok: true }>(`/api/media?url=${encodeURIComponent(url)}${force ? '&force=1' : ''}`, {
       method: 'DELETE'
@@ -140,24 +126,41 @@ export const api = {
     }
     return data as { url: string; pathname: string; optimized: boolean; size: number };
   },
+  uploadBrochure: async (file: File) => {
+    const header = await file.slice(0, 5).text();
+    if (header !== '%PDF-') {
+      throw new ApiError(415, 'Please choose a valid PDF file.');
+    }
 
-  getInquiries: () => request<{ inquiries: InquiryRow[] }>('/api/inquiries'),
-  updateInquiry: (pathname: string, status: InquiryRow['status']) =>
-    request<{ ok: true }>('/api/inquiries/item', {
-      method: 'PATCH',
-      body: JSON.stringify({ pathname, status })
-    }),
-  deleteInquiry: (pathname: string) =>
-    request<{ ok: true }>(`/api/inquiries/item?pathname=${encodeURIComponent(pathname)}`, {
-      method: 'DELETE'
-    }),
+    const signed = await request<{ signedUrl: string; publicUrl: string; pathname: string }>(
+      '/api/media/upload?kind=pdf',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          filename: file.name,
+          size: file.size,
+          contentType: 'application/pdf'
+        })
+      }
+    );
 
-  exportInquiriesUrl: '/api/inquiries/export'
+    const uploadRes = await fetch(signed.signedUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/pdf' },
+      body: file
+    });
+    if (!uploadRes.ok) {
+      throw new ApiError(uploadRes.status, 'Could not upload the PDF to storage.');
+    }
+
+    return { url: signed.publicUrl, pathname: signed.pathname, size: file.size };
+  }
 };
 
 export interface SiteImageManifest {
   generatedAt: string;
   images: string[];
+  brochures?: string[];
 }
 
 let siteImagesPromise: Promise<SiteImageManifest> | null = null;
@@ -165,8 +168,10 @@ let siteImagesPromise: Promise<SiteImageManifest> | null = null;
 export function getSiteImages() {
   if (!siteImagesPromise) {
     siteImagesPromise = fetch('/images/manifest.json')
-      .then(response => (response.ok ? response.json() : { generatedAt: '', images: [] }))
-      .catch(() => ({ generatedAt: '', images: [] }));
+      .then(response =>
+        response.ok ? response.json() : { generatedAt: '', images: [], brochures: [] }
+      )
+      .catch(() => ({ generatedAt: '', images: [], brochures: [] }));
   }
   return siteImagesPromise;
 }
