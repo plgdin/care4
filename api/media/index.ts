@@ -28,16 +28,34 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const supabase = createSupabaseAdmin();
     const bucket = mediaBucketName();
-    const { data, error } = await supabase.storage.from(bucket).list(folder, {
-      limit: 200,
-      sortBy: { column: 'created_at', order: 'desc' }
-    });
+    const pageSize = 200;
+    const allItems: Array<{
+      name: string;
+      id?: string | null;
+      metadata?: Record<string, unknown> | null;
+      created_at?: string | null;
+      updated_at?: string | null;
+    }> = [];
 
-    if (error) {
-      return fail(res, 500, `Could not list media: ${error.message}`);
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await supabase.storage.from(bucket).list(folder, {
+        limit: pageSize,
+        offset,
+        sortBy: { column: 'created_at', order: 'desc' }
+      });
+
+      if (error) {
+        return fail(res, 500, `Could not list media: ${error.message}`);
+      }
+
+      const batch = data ?? [];
+      allItems.push(...batch);
+      if (batch.length < pageSize) break;
     }
 
-    const files = (data ?? []).filter(item => item.name && item.name !== '.emptyFolderPlaceholder');
+    const files = allItems.filter(
+      item => item.name && item.name !== '.emptyFolderPlaceholder' && Boolean(item.id || item.metadata)
+    );
     const blobs = files.map(item => {
       const pathname = `${folder}/${item.name}`;
       const { data: publicData } = supabase.storage.from(bucket).getPublicUrl(pathname);

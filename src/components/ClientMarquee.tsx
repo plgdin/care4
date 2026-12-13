@@ -98,6 +98,15 @@ const SERVED_SECTORS: { label: string; icon: LucideIcon }[] = [
   { label: 'Industrial Canteens', icon: Factory },
   { label: 'Homestays', icon: House },
 ];
+const MEDIA_BUCKET_BASE =
+  'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media';
+
+function clientLogoSrc(file: string): string {
+  return file.toLowerCase().endsWith('.svg')
+    ? `/images/clients/${file}`
+    : `${MEDIA_BUCKET_BASE}/${file}`;
+}
+
 /* ─── component ─── */
 export const ClientMarquee: React.FC = () => {
   return (
@@ -124,7 +133,7 @@ export const ClientMarquee: React.FC = () => {
             {[...ROW_1, ...ROW_1].map((logo, i) => (
               <div className="marquee-logo-card" key={`r1-${i}`}>
                 <img
-                  src={`/images/clients/${logo.file}`}
+                  src={clientLogoSrc(logo.file)}
                   alt={logo.name}
                   className="marquee-logo-img"
                   style={logo.scale ? { transform: `scale(${logo.scale})`, transformOrigin: 'center center' } : undefined}
@@ -143,7 +152,7 @@ export const ClientMarquee: React.FC = () => {
             {[...ROW_2, ...ROW_2].map((logo, i) => (
               <div className="marquee-logo-card" key={`r2-${i}`}>
                 <img
-                  src={`/images/clients/${logo.file}`}
+                  src={clientLogoSrc(logo.file)}
                   alt={logo.name}
                   className="marquee-logo-img"
                   style={logo.scale ? { transform: `scale(${logo.scale})`, transformOrigin: 'center center' } : undefined}

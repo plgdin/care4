@@ -127,7 +127,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           <div className="our-story-right">
             <div className="story-image-card">
               <img
-                src="/images/about_restaurant_setting.webp"
+                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/about_restaurant_setting.webp"
                 alt="Hospitality Dining Experience"
                 className="story-img"
                 loading="lazy"
@@ -291,7 +291,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           min-height: 476px;
           box-sizing: border-box;
           background-color: var(--color-navy-deep);
-          background-image: url('/images/image__fine_dining__2ac60065.webp');
+          background-image: url('https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/image__fine_dining__2ac60065.webp');
           background-size: cover;
           background-position: center;
           padding: 72px 0 44px 0;

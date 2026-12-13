@@ -18,7 +18,7 @@
 .product-hero-section {
   position: relative;
   background-color: var(--color-navy-deep, #0f1c2d);
-  background-image: url('/images/product_catalog_hero_bright.webp');
+  background-image: url('https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/product_catalog_hero_bright.webp');
   background-size: cover;
   background-position: center;
   padding: 72px 0 0 0;

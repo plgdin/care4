@@ -162,17 +162,17 @@ export function brandColor(brand: string): BrandTone {
 export const HERO_SLIDES = [
   {
     id: 1,
-    image: '/images/heroimage_3f45b21f.webp',
+    image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/heroimage_3f45b21f.webp',
     alt: 'Fine dining hospitality table setting'
   },
   {
     id: 2,
-    image: '/images/product_catalog_hero_bright.webp',
+    image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/product_catalog_hero_bright.webp',
     alt: 'Hospitality tableware and equipment collection'
   },
   {
     id: 3,
-    image: '/images/FineDining.webp',
+    image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/FineDining.webp',
     alt: 'Hospitality catering and banquet'
   }
 ];
@@ -202,19 +202,19 @@ export const WHO_WE_SERVE: WhoWeServeItem[] = [
     title: 'Hotels',
     description:
       'Premium guest amenities, luxury linens and housekeeping hardware for boutique & chain hotels.',
-    image: '/images/who_we_serve_hotels.webp'
+    image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/who_we_serve_hotels.webp'
   },
   {
     title: 'Restaurants & Cafes',
     description:
       'Commercial tableware, cutlery, heavy cookware and hygiene solutions for dining operations.',
-    image: '/images/who_we_serve_restaurants.webp'
+    image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/who_we_serve_restaurants.webp'
   },
   {
     title: 'Catering',
     description:
       'Reliable banquetware, chaffing systems, catering vessels and bulk logistics for large events.',
-    image: '/images/who_we_serve_catering.webp'
+    image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/who_we_serve_catering.webp'
   }
 ];
 

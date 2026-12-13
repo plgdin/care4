@@ -45,7 +45,7 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onLearnMore }) => {
         <div className="about-snippet-right">
           <div className="about-image-card">
             <img
-              src="/images/about_restaurant_setting.webp"
+              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/about_restaurant_setting.webp"
               alt="Care4 Hospitality Table Setting"
               className="about-snippet-img"
               loading="lazy"

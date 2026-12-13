@@ -17,7 +17,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="hero-panel hero-panel-1">
           <div className="panel-inner panel-inner-1">
             <img 
-              src="/images/FineDining.webp" 
+              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/FineDining.webp" 
               alt="Dining Essentials" 
               className="panel-img panel-img-dining"
               decoding="async"
@@ -34,7 +34,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="hero-panel hero-panel-2">
           <div className="panel-inner panel-inner-2">
             <img 
-              src="/images/KitchenEquipment.webp" 
+              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/KitchenEquipment.webp" 
               alt="Professional Kitchen Equipment" 
               className="panel-img panel-img-kitchen"
               decoding="async"
@@ -48,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="hero-panel hero-panel-3">
           <div className="panel-inner panel-inner-3">
             <img 
-              src="/images/HotelAmenities.webp" 
+              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/HotelAmenities.webp" 
               alt="Hotel and Guest Amenities" 
               className="panel-img panel-img-amenities"
               decoding="async"
@@ -129,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="hero-industries-row">
             <div className="industry-item">
               <img 
-                src="/images/icon_hotel_lg.webp" 
+                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_hotel_lg.webp" 
                 alt="Hotels" 
                 className="industry-icon-img" 
               />
@@ -137,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
             <div className="industry-item">
               <img 
-                src="/images/icon_restaurant_lg.webp" 
+                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_restaurant_lg.webp" 
                 alt="Restaurants & Cafes" 
                 className="industry-icon-img" 
               />
@@ -145,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
             <div className="industry-item">
               <img 
-                src="/images/icon_catering_lg.webp" 
+                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_catering_lg.webp" 
                 alt="Catering" 
                 className="industry-icon-img" 
               />

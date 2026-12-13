@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Check,
   Copy,
+  FileText,
   Image as ImageIcon,
   Loader2,
   Search,
@@ -18,11 +19,12 @@ interface MediaViewProps {
 
 export function MediaView({ notify }: MediaViewProps) {
   const [uploads, setUploads] = useState<MediaBlob[]>([]);
+  const [brochures, setBrochures] = useState<MediaBlob[]>([]);
   const [siteImages, setSiteImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [query, setQuery] = useState('');
-  const [source, setSource] = useState<'uploads' | 'site'>('uploads');
+  const [source, setSource] = useState<'uploads' | 'brochures' | 'site'>('uploads');
   const [copied, setCopied] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -30,11 +32,13 @@ export function MediaView({ notify }: MediaViewProps) {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [media, manifest] = await Promise.all([
-        api.getMedia().catch(() => ({ blobs: [] as MediaBlob[] })),
+      const [media, pdfs, manifest] = await Promise.all([
+        api.getMedia('media').catch(() => ({ blobs: [] as MediaBlob[] })),
+        api.getMedia('brochures').catch(() => ({ blobs: [] as MediaBlob[] })),
         getSiteImages()
       ]);
       setUploads(media.blobs);
+      setBrochures(pdfs.blobs);
       setSiteImages(manifest.images);
     } finally {
       setLoading(false);
@@ -49,28 +53,41 @@ export function MediaView({ notify }: MediaViewProps) {
     const list = Array.from(files).slice(0, 10);
     if (list.length === 0) return;
     setUploading(true);
-    let uploaded = 0;
+    let uploadedImages = 0;
+    let uploadedPdfs = 0;
     for (const file of list) {
+      const isPdf =
+        file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
       try {
-        await api.uploadMedia(file);
-        uploaded += 1;
+        if (isPdf) {
+          await api.uploadBrochure(file);
+          uploadedPdfs += 1;
+        } else {
+          await api.uploadMedia(file);
+          uploadedImages += 1;
+        }
       } catch (error) {
         notify({
           tone: 'error',
           title: `Could not upload ${file.name}`,
-          message: error instanceof ApiError ? error.message : 'Try a JPG, PNG or WebP under 4 MB.'
+          message: error instanceof ApiError
+            ? error.message
+            : isPdf
+              ? 'Choose a PDF up to 50 MB.'
+              : 'Try a JPG, PNG or WebP under 4 MB.'
         });
       }
     }
     setUploading(false);
-    if (uploaded > 0) {
+    const totalUploaded = uploadedImages + uploadedPdfs;
+    if (totalUploaded > 0) {
       notify({
         tone: 'success',
-        title: `${uploaded} image${uploaded === 1 ? '' : 's'} uploaded`,
-        message: 'Optimised when possible and stored in the public media library.'
+        title: `${totalUploaded} file${totalUploaded === 1 ? '' : 's'} uploaded`,
+        message: 'Stored in the care4-media Supabase Storage bucket (images converted to high-quality WebP).'
       });
       await load();
-      setSource('uploads');
+      setSource(uploadedPdfs > 0 && uploadedImages === 0 ? 'brochures' : 'uploads');
     }
     if (fileInput.current) fileInput.current.value = '';
   };
@@ -126,15 +143,18 @@ export function MediaView({ notify }: MediaViewProps) {
   const filteredUploads = uploads.filter(blob =>
     needle ? blob.pathname.toLowerCase().includes(needle) : true
   );
+  const filteredBrochures = brochures.filter(blob =>
+    needle ? blob.pathname.toLowerCase().includes(needle) : true
+  );
   const filteredSite = siteImages.filter(url => (needle ? url.toLowerCase().includes(needle) : true));
 
-  const totalBytes = uploads.reduce((sum, blob) => sum + blob.size, 0);
+  const totalBytes = [...uploads, ...brochures].reduce((sum, blob) => sum + blob.size, 0);
 
   return (
     <div className="adm-page">
       <SectionHeader
         title="Media library"
-        description="Uploaded images are stored in Supabase Storage and can be reused anywhere on the site."
+        description="Uploaded images (high-quality WebP) and catalogue PDFs are stored in the Supabase care4-media bucket."
         actions={
           <Button
             variant="primary"
@@ -142,7 +162,7 @@ export function MediaView({ notify }: MediaViewProps) {
             disabled={uploading}
           >
             {uploading ? <Loader2 size={16} className="adm-spin" /> : <Upload size={16} />}
-            {uploading ? 'Uploading…' : 'Upload images'}
+            {uploading ? 'Uploading…' : 'Upload images or PDF'}
           </Button>
         }
       />
@@ -163,7 +183,7 @@ export function MediaView({ notify }: MediaViewProps) {
         <input
           ref={fileInput}
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/avif,image/heic"
+          accept="image/jpeg,image/png,image/webp,image/avif,image/heic,application/pdf,.pdf"
           multiple
           hidden
           onChange={event => {
@@ -174,20 +194,23 @@ export function MediaView({ notify }: MediaViewProps) {
           <Upload size={20} />
         </span>
         <div>
-          <strong>Drop images here, or click to browse</strong>
-          <p>JPG, PNG, WebP, AVIF or HEIC · up to 4 MB each · optimised to WebP when available.</p>
+          <strong>Drop images or catalogue PDFs here, or click to browse</strong>
+          <p>Photos auto-convert to high-quality WebP (up to 4 MB) · PDFs upload up to 50 MB.</p>
         </div>
       </div>
 
       <div className="adm-media-stats">
         <span>
-          <strong>{uploads.length}</strong> uploaded files
+          <strong>{uploads.length}</strong> bucket images
+        </span>
+        <span>
+          <strong>{brochures.length}</strong> catalogue PDFs
         </span>
         <span>
           <strong>{formatBytes(totalBytes)}</strong> used
         </span>
         <span>
-          <strong>{siteImages.length}</strong> bundled site images
+          <strong>{siteImages.length}</strong> bundled site assets
         </span>
       </div>
 
@@ -198,14 +221,21 @@ export function MediaView({ notify }: MediaViewProps) {
             className={source === 'uploads' ? 'is-active' : ''}
             onClick={() => setSource('uploads')}
           >
-            Uploads
+            Bucket images
+          </button>
+          <button
+            type="button"
+            className={source === 'brochures' ? 'is-active' : ''}
+            onClick={() => setSource('brochures')}
+          >
+            Catalogues (PDF)
           </button>
           <button
             type="button"
             className={source === 'site' ? 'is-active' : ''}
             onClick={() => setSource('site')}
           >
-            Site images
+            Site vectors
           </button>
         </div>
         <div className="adm-search">
@@ -266,6 +296,47 @@ export function MediaView({ notify }: MediaViewProps) {
                     type="button"
                     className="adm-icon-btn adm-icon-btn-danger"
                     aria-label="Delete image"
+                    onClick={() => void remove(blob)}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+              </figure>
+            ))}
+          </div>
+        )
+      ) : source === 'brochures' ? (
+        filteredBrochures.length === 0 ? (
+          <EmptyState
+            title={brochures.length === 0 ? 'No catalogue PDFs yet' : 'No matching PDFs'}
+            description="Upload a catalogue PDF to store it in the care4-media bucket."
+          />
+        ) : (
+          <div className="adm-media-grid">
+            {filteredBrochures.map(blob => (
+              <figure key={blob.pathname} className="adm-media-card">
+                <div className="adm-media-card-image" style={{ display: 'grid', placeItems: 'center' }}>
+                  <FileText size={40} strokeWidth={1.5} />
+                </div>
+                <figcaption>
+                  <strong title={blob.pathname}>{blob.pathname.split('/').pop()}</strong>
+                  <span>
+                    {formatBytes(blob.size)} · {formatRelative(blob.uploadedAt)}
+                  </span>
+                </figcaption>
+                <div className="adm-media-card-actions">
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn-ghost adm-btn-sm"
+                    onClick={() => void copy(blob.url)}
+                  >
+                    {copied === blob.url ? <Check size={14} /> : <Copy size={14} />}
+                    {copied === blob.url ? 'Copied' : 'Copy URL'}
+                  </button>
+                  <button
+                    type="button"
+                    className="adm-icon-btn adm-icon-btn-danger"
+                    aria-label="Delete PDF"
                     onClick={() => void remove(blob)}
                   >
                     <Trash2 size={15} />

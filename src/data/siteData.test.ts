@@ -28,6 +28,8 @@ const FORBIDDEN_BRANDS = ['Inscape', 'Pinnacle'];
 /** Classifications the client asked to keep free of supplier brand names. */
 const UNBRANDED_CATEGORIES = ['Linen', 'Guest Amenities', 'Kitchen Equipments'];
 
+const isRemoteAsset = (value: string) => /^https?:\/\/.+\.webp(\?.*)?$/i.test(value);
+
 describe('siteData catalog integrity', () => {
   it('ensures all catalog products belong to declared category filters', () => {
     expect(CATALOG_PRODUCTS.length).toBeGreaterThan(0);
@@ -164,22 +166,25 @@ describe('siteData catalog integrity', () => {
     }
   });
 
-  it('ships a Product Catalogue PDF for every mapped brochure brand', () => {
+  it('provides a Product Catalogue PDF for every mapped brochure brand', () => {
     const allBrands = new Set(CATALOG_PRODUCTS.flatMap(p => p.brands));
 
     for (const [brand, brochurePath] of Object.entries(BRAND_BROCHURES)) {
       expect(allBrands.has(brand), `${brand} must exist in the catalog`).toBe(true);
-      expect(
-        existsSync(resolve(process.cwd(), 'public', brochurePath.replace(/^\//, ''))),
-        `${brochurePath} must exist on disk`
-      ).toBe(true);
+      const isRemoteUrl = /^https?:\/\/.+\.pdf(\?.*)?$/i.test(brochurePath);
+      if (!isRemoteUrl) {
+        expect(
+          existsSync(resolve(process.cwd(), 'public', brochurePath.replace(/^\//, ''))),
+          `${brochurePath} must exist on disk`
+        ).toBe(true);
+      }
     }
 
-    // Mapped brands really resolve through the helper
-    expect(findBrochure(['Dinewell'])).toBe('/brochures/dinewell-catalogue.pdf');
-    expect(findBrochure(['Claycraft'])).toBe('/brochures/claycraft-catalogue.pdf');
-    expect(findBrochure(['Ocean'])).toBe('/brochures/ocean-catalogue.pdf');
-    expect(findBrochure(['Union'])).toBe('/brochures/union-glass-catalogue.pdf');
+    // Mapped brands really resolve through the helper to bucket PDFs
+    expect(findBrochure(['Dinewell'])).toMatch(/\/brochures\/dinewell-catalogue\.pdf$/);
+    expect(findBrochure(['Claycraft'])).toMatch(/\/brochures\/claycraft-catalogue\.pdf$/);
+    expect(findBrochure(['Ocean'])).toMatch(/\/brochures\/ocean-catalogue\.pdf$/);
+    expect(findBrochure(['Union'])).toMatch(/\/brochures\/union-glass-catalogue\.pdf$/);
     expect(findBrochure(['Nobody Real'])).toBeNull();
   });
 
@@ -318,7 +323,9 @@ describe('siteData catalog integrity', () => {
     for (const row of BRANDS_ROWS) {
       expect(row.length).toBe(6);
       for (const brand of row) {
-        expect(existsSync(resolve(process.cwd(), 'public', brand.logo.replace(/^\//, '')))).toBe(true);
+        if (!isRemoteAsset(brand.logo)) {
+          expect(existsSync(resolve(process.cwd(), 'public', brand.logo.replace(/^\//, '')))).toBe(true);
+        }
       }
     }
   });
@@ -334,10 +341,12 @@ describe('siteData catalog integrity', () => {
 
     expect(new Set(cutlery.map(p => p.image)).size).toBe(cutlery.length);
     for (const product of cutlery) {
-      expect(
-        existsSync(resolve(process.cwd(), 'public', product.image.replace(/^\//, ''))),
-        `${product.image} must exist on disk`
-      ).toBe(true);
+      if (!isRemoteAsset(product.image)) {
+        expect(
+          existsSync(resolve(process.cwd(), 'public', product.image.replace(/^\//, ''))),
+          `${product.image} must exist on disk`
+        ).toBe(true);
+      }
 
       const copy = productCopyFor(product.id);
       expect(copy, `${product.id} needs tagline & write-up`).not.toBeNull();
@@ -372,10 +381,12 @@ describe('siteData catalog integrity', () => {
     ]);
 
     for (const product of crockery) {
-      expect(
-        existsSync(resolve(process.cwd(), 'public', product.image.replace(/^\//, ''))),
-        `${product.image} must exist on disk`
-      ).toBe(true);
+      if (!isRemoteAsset(product.image)) {
+        expect(
+          existsSync(resolve(process.cwd(), 'public', product.image.replace(/^\//, ''))),
+          `${product.image} must exist on disk`
+        ).toBe(true);
+      }
 
       const copy = productCopyFor(product.id);
       expect(copy, `${product.id} needs tagline, write-up & portfolio`).not.toBeNull();

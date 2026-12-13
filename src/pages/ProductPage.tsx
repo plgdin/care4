@@ -528,7 +528,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           <div className="product-hero-right">
             <div className="product-hero-image-card">
               <img
-                src="/images/product_catalog_hero_bright.webp"
+                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/product_catalog_hero_bright.webp"
                 alt="Hospitality Tableware & Equipment Collection"
                 className="product-hero-img"
               />

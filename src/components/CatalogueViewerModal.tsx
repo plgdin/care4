@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Download,
   ExternalLink,
   Loader2,
@@ -29,13 +31,13 @@ interface TextItemRecord {
 interface PageTextEntry {
   pageNumber: number;
   items: TextItemRecord[];
+  itemRanges: Array<{ start: number; end: number }>;
   combined: string;
 }
 
 interface SearchMatch {
   pageNumber: number;
   itemIndices: number[];
-  snippet: string;
 }
 
 interface HighlightBox {
@@ -43,6 +45,7 @@ interface HighlightBox {
   topPct: number;
   widthPct: number;
   heightPct: number;
+  isActive: boolean;
 }
 
 export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
@@ -53,14 +56,24 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
 }) => {
   const dialogRef = useAccessibleModal(isOpen && Boolean(url), onClose);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const renderTaskRef = useRef<{ cancel: () => void } | null>(null);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+  const activeHighlightRef = useRef<HTMLSpanElement | null>(null);
+  const manualZoomRef = useRef(false);
+  const renderTaskRef = useRef<{ cancel: () => void; promise: Promise<void> } | null>(null);
   const pdfDocRef = useRef<import('pdfjs-dist').PDFDocumentProxy | null>(null);
   const pageTextCacheRef = useRef<Map<number, PageTextEntry>>(new Map());
+
+  const getInitialScale = () => {
+    if (typeof window === 'undefined') return 1.15;
+    if (window.innerWidth < 640) return 0.6;
+    if (window.innerWidth < 900) return 0.9;
+    return 1.15;
+  };
 
   const [numPages, setNumPages] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageInput, setPageInput] = useState('1');
-  const [scale, setScale] = useState(1.25);
+  const [scale, setScale] = useState(getInitialScale);
   const [loadingDoc, setLoadingDoc] = useState(false);
   const [renderingPage, setRenderingPage] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -78,12 +91,13 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     if (!isOpen || !url) return;
 
     let cancelled = false;
+    manualZoomRef.current = false;
     setLoadingDoc(true);
     setLoadError(null);
     setNumPages(0);
     setCurrentPage(1);
     setPageInput('1');
-    setScale(1.25);
+    setScale(getInitialScale());
     setQueryInput('');
     setActiveQuery('');
     setMatches([]);
@@ -108,7 +122,19 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
           void loadingTask.destroy();
           return;
         }
+        // Fit first page neatly inside the viewer stage before mounting the canvas
+        const firstPage = await doc.getPage(1);
+        if (cancelled) {
+          void loadingTask.destroy();
+          return;
+        }
         pdfDocRef.current = doc;
+        if (!manualZoomRef.current && bodyRef.current) {
+          const baseViewport = firstPage.getViewport({ scale: 1 });
+          const availW = Math.max(240, bodyRef.current.clientWidth - 36);
+          const fitScale = Math.min(1.15, Math.max(0.55, Number((availW / baseViewport.width).toFixed(2))));
+          setScale(fitScale);
+        }
         setNumPages(doc.numPages);
       } catch (err) {
         if (!cancelled) {
@@ -136,23 +162,35 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     if (cached) return cached;
 
     const doc = pdfDocRef.current;
-    if (!doc) return { pageNumber, items: [], combined: '' };
+    if (!doc) return { pageNumber, items: [], itemRanges: [], combined: '' };
 
     const page = await doc.getPage(pageNumber);
     const content = await page.getTextContent();
     const items: TextItemRecord[] = [];
+    const itemRanges: Array<{ start: number; end: number }> = [];
+    const parts: string[] = [];
+    let cursor = 0;
+
     for (const raw of content.items) {
-      if ('str' in raw && raw.str.trim()) {
+      if ('str' in raw) {
+        const cleaned = raw.str.trim().replace(/\s+/g, ' ');
+        if (!cleaned) continue;
         items.push({
           str: raw.str,
           transform: raw.transform,
           width: raw.width,
           height: raw.height
         });
+        if (parts.length > 0) cursor += 1; // space separator
+        const start = cursor;
+        const end = start + cleaned.length;
+        itemRanges.push({ start, end });
+        parts.push(cleaned);
+        cursor = end;
       }
     }
-    const combined = items.map(item => item.str).join(' ');
-    const entry = { pageNumber, items, combined };
+    const combined = parts.join(' ');
+    const entry = { pageNumber, items, itemRanges, combined };
     pageTextCacheRef.current.set(pageNumber, entry);
     return entry;
   }, []);
@@ -161,7 +199,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
   useEffect(() => {
     const doc = pdfDocRef.current;
     const canvas = canvasRef.current;
-    if (!isOpen || !doc || !canvas || currentPage < 1 || currentPage > doc.numPages) return;
+    if (!isOpen || loadingDoc || !doc || !canvas || currentPage < 1 || currentPage > doc.numPages) return;
 
     let cancelled = false;
     setRenderingPage(true);
@@ -171,6 +209,17 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
       try {
         const page = await doc.getPage(currentPage);
         if (cancelled) return;
+
+        const prevTask = renderTaskRef.current;
+        if (prevTask) {
+          prevTask.cancel();
+          try {
+            await prevTask.promise;
+          } catch {
+            // Ignore RenderingCancelledException from superseded render
+          }
+          if (cancelled) return;
+        }
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const viewport = page.getViewport({ scale });
@@ -182,7 +231,6 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         canvas.style.width = `${Math.floor(viewport.width)}px`;
         canvas.style.height = `${Math.floor(viewport.height)}px`;
 
-        renderTaskRef.current?.cancel();
         const task = page.render({
           canvas,
           canvasContext: context,
@@ -191,10 +239,13 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         });
         renderTaskRef.current = task;
         await task.promise;
+        if (renderTaskRef.current === task) {
+          renderTaskRef.current = null;
+        }
         if (cancelled) return;
 
         // Compute percentage-based highlight boxes for current page matches
-        const needle = activeQuery.trim().toLowerCase();
+        const needle = activeQuery.trim().toLowerCase().replace(/\s+/g, ' ');
         if (!needle) {
           setHighlightBoxes([]);
           return;
@@ -203,56 +254,40 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         const entry = await readPageText(currentPage);
         if (cancelled) return;
 
-        const matchingBoxes: HighlightBox[] = [];
-        for (const item of entry.items) {
-          if (item.str.toLowerCase().includes(needle)) {
-            const x0 = item.transform[4];
-            const y0 = item.transform[5];
-            const itemH = Math.max(
-              item.height || 0,
-              Math.hypot(item.transform[2], item.transform[3]),
-              10
-            );
-            const [vx1, vy1] = viewport.convertToViewportPoint(x0, y0 + itemH);
-            const [vx2, vy2] = viewport.convertToViewportPoint(x0 + item.width, y0);
-            const left = Math.min(vx1, vx2);
-            const top = Math.min(vy1, vy2);
-            const w = Math.max(8, Math.abs(vx2 - vx1));
-            const h = Math.max(10, Math.abs(vy2 - vy1));
-            matchingBoxes.push({
-              leftPct: (left / viewport.width) * 100,
-              topPct: (top / viewport.height) * 100,
-              widthPct: (w / viewport.width) * 100,
-              heightPct: (h / viewport.height) * 100
-            });
-          }
-        }
+        const pageMatches = matches
+          .map((match, idx) => ({ match, globalIdx: idx }))
+          .filter(({ match }) => match.pageNumber === currentPage);
 
-        // If query spans adjacent items (e.g. multi-word), highlight all matching tokens on the page
-        if (matchingBoxes.length === 0 && needle.includes(' ')) {
-          const words = needle.split(/\s+/).filter(w => w.length >= 2);
-          for (const item of entry.items) {
-            const lower = item.str.toLowerCase();
-            if (words.some(w => lower.includes(w))) {
-              const x0 = item.transform[4];
-              const y0 = item.transform[5];
-              const itemH = Math.max(
-                item.height || 0,
-                Math.hypot(item.transform[2], item.transform[3]),
-                10
-              );
-              const [vx1, vy1] = viewport.convertToViewportPoint(x0, y0 + itemH);
-              const [vx2, vy2] = viewport.convertToViewportPoint(x0 + item.width, y0);
-              const left = Math.min(vx1, vx2);
-              const top = Math.min(vy1, vy2);
-              const w = Math.max(8, Math.abs(vx2 - vx1));
-              const h = Math.max(10, Math.abs(vy2 - vy1));
-              matchingBoxes.push({
-                leftPct: (left / viewport.width) * 100,
-                topPct: (top / viewport.height) * 100,
-                widthPct: (w / viewport.width) * 100,
-                heightPct: (h / viewport.height) * 100
-              });
+        const toBox = (item: TextItemRecord, isActive: boolean): HighlightBox => {
+          const x0 = item.transform[4];
+          const y0 = item.transform[5];
+          const itemH = Math.max(
+            item.height || 0,
+            Math.hypot(item.transform[2], item.transform[3]),
+            10
+          );
+          const [vx1, vy1] = viewport.convertToViewportPoint(x0, y0 + itemH);
+          const [vx2, vy2] = viewport.convertToViewportPoint(x0 + item.width, y0);
+          const left = Math.min(vx1, vx2);
+          const top = Math.min(vy1, vy2);
+          const w = Math.max(8, Math.abs(vx2 - vx1));
+          const h = Math.max(10, Math.abs(vy2 - vy1));
+          return {
+            leftPct: (left / viewport.width) * 100,
+            topPct: (top / viewport.height) * 100,
+            widthPct: (w / viewport.width) * 100,
+            heightPct: (h / viewport.height) * 100,
+            isActive
+          };
+        };
+
+        const matchingBoxes: HighlightBox[] = [];
+        for (const { match, globalIdx } of pageMatches) {
+          const isActive = globalIdx === activeMatchIdx;
+          for (const itemIndex of match.itemIndices) {
+            const item = entry.items[itemIndex];
+            if (item) {
+              matchingBoxes.push(toBox(item, isActive));
             }
           }
         }
@@ -269,8 +304,22 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
 
     return () => {
       cancelled = true;
+      renderTaskRef.current?.cancel();
     };
-  }, [isOpen, numPages, currentPage, scale, activeQuery, readPageText]);
+  }, [isOpen, loadingDoc, numPages, currentPage, scale, activeQuery, matches, activeMatchIdx, readPageText]);
+
+  // Smoothly scroll the active match into view after highlight boxes render
+  useEffect(() => {
+    if (!highlightBoxes.some(box => box.isActive)) return;
+    const frame = requestAnimationFrame(() => {
+      activeHighlightRef.current?.scrollIntoView({
+        block: 'center',
+        inline: 'nearest',
+        behavior: 'smooth'
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [highlightBoxes, activeMatchIdx, currentPage]);
 
   const runSearch = async (event?: React.FormEvent) => {
     if (event) event.preventDefault();
@@ -286,6 +335,12 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
       return;
     }
 
+    // Acrobat-style: pressing Enter on the same query steps to the next occurrence
+    if (raw === activeQuery && matches.length > 0 && !searching) {
+      jumpMatch(1);
+      return;
+    }
+
     setSearching(true);
     setActiveQuery(raw);
     setMatches([]);
@@ -296,20 +351,20 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     try {
       for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
         const entry = await readPageText(pageNumber);
-        const normalizedPage = entry.combined.toLowerCase().replace(/\s+/g, ' ');
-        if (normalizedPage.includes(needle)) {
+        const normalizedPage = entry.combined.toLowerCase();
+        let pos = 0;
+        while ((pos = normalizedPage.indexOf(needle, pos)) !== -1) {
+          const matchEnd = pos + needle.length;
           const itemIndices: number[] = [];
-          entry.items.forEach((item, index) => {
-            if (item.str.toLowerCase().includes(needle)) itemIndices.push(index);
+          entry.itemRanges.forEach((range, idx) => {
+            if (range.end > pos && range.start < matchEnd) {
+              itemIndices.push(idx);
+            }
           });
-          const hitPos = normalizedPage.indexOf(needle);
-          const snippetStart = Math.max(0, hitPos - 28);
-          const snippetEnd = Math.min(entry.combined.length, hitPos + needle.length + 42);
-          found.push({
-            pageNumber,
-            itemIndices,
-            snippet: entry.combined.slice(snippetStart, snippetEnd).trim()
-          });
+          if (itemIndices.length > 0) {
+            found.push({ pageNumber, itemIndices });
+          }
+          pos = matchEnd;
         }
         if (pageNumber % 4 === 0 || pageNumber === doc.numPages) {
           setSearchProgress({ done: pageNumber, total: doc.numPages });
@@ -342,7 +397,22 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     setCurrentPage(matches[next].pageNumber);
   };
 
-  const matchingPages = useMemo(() => matches.map(m => m.pageNumber), [matches]);
+  const firstActiveBoxIdx = highlightBoxes.findIndex(box => box.isActive);
+
+  const downloadUrl = useMemo(() => {
+    if (!url) return '';
+    try {
+      const parsed = new URL(url, 'https://care4associates.com');
+      if (parsed.pathname.includes('/storage/v1/object/public/') && !parsed.searchParams.has('download')) {
+        const filename = parsed.pathname.split('/').pop() || 'catalogue.pdf';
+        parsed.searchParams.set('download', filename);
+        return parsed.toString();
+      }
+    } catch {
+      // Fallback to original url for relative/non-standard paths
+    }
+    return url;
+  }, [url]);
 
   if (!isOpen || !url) return null;
 
@@ -353,27 +423,32 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         className="cv-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby="cv-modal-title"
         tabIndex={-1}
         onClick={e => e.stopPropagation()}
       >
         <header className="cv-header">
           <div className="cv-title-group">
-            <h3 className="cv-title">{title}</h3>
-            {numPages > 0 && (
-              <span className="cv-page-meta">
-                Page {currentPage} of {numPages}
-              </span>
-            )}
+            <h2 id="cv-modal-title" className="cv-title">{title}</h2>
+            <span className="cv-page-meta">
+              {numPages > 0 ? `Page ${currentPage} of ${numPages}` : 'Brand Catalogue'}
+            </span>
           </div>
 
           <form className="cv-search-form" onSubmit={runSearch}>
             <div className="cv-search-input-wrap">
-              <Search size={15} className="cv-search-ico" />
+              <Search size={16} className="cv-search-ico" aria-hidden="true" />
               <input
-                type="search"
+                type="text"
+                inputMode="search"
                 value={queryInput}
                 onChange={e => setQueryInput(e.target.value)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && e.shiftKey && queryInput.trim() === activeQuery && matches.length > 0) {
+                    e.preventDefault();
+                    jumpMatch(-1);
+                  }
+                }}
                 placeholder="Search item code or product name..."
                 aria-label="Search inside catalogue"
               />
@@ -389,9 +464,45 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
               )}
             </div>
             <button type="submit" className="cv-search-btn" disabled={searching || loadingDoc}>
-              {searching ? <Loader2 size={14} className="cv-spin" /> : <Search size={14} />}
+              {searching ? <Loader2 size={15} className="cv-spin" aria-hidden="true" /> : <Search size={15} aria-hidden="true" />}
               <span>{searching ? 'Searching…' : 'Search'}</span>
             </button>
+
+            {(activeQuery || searching) && (
+              <div className="cv-find-stepper" role="status" aria-live="polite">
+                {searching && searchProgress ? (
+                  <span className="cv-find-count">
+                    {searchProgress.done}/{searchProgress.total}
+                  </span>
+                ) : matches.length === 0 ? (
+                  <span className="cv-find-count is-empty">0 / 0</span>
+                ) : (
+                  <>
+                    <span className="cv-find-count">
+                      <strong>{activeMatchIdx + 1}</strong> / {matches.length}
+                    </span>
+                    <div className="cv-find-arrows">
+                      <button
+                        type="button"
+                        onClick={() => jumpMatch(-1)}
+                        aria-label="Previous match"
+                        title="Previous match (Shift+Enter)"
+                      >
+                        <ChevronUp size={16} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => jumpMatch(1)}
+                        aria-label="Next match"
+                        title="Next match (Enter)"
+                      >
+                        <ChevronDown size={16} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
           </form>
 
           <div className="cv-header-actions">
@@ -402,16 +513,17 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
               className="cv-action-btn"
               title="Open PDF in new tab"
             >
-              <ExternalLink size={15} />
-              <span>Open PDF</span>
+              <ExternalLink size={15} aria-hidden="true" />
+              <span className="cv-action-label">Open PDF</span>
             </a>
             <a
-              href={url}
+              href={downloadUrl}
               download
-              className="cv-action-btn"
+              className="cv-action-btn cv-action-icon"
               title="Download PDF"
+              aria-label="Download PDF"
             >
-              <Download size={15} />
+              <Download size={15} aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -419,68 +531,23 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
               onClick={onClose}
               aria-label="Close catalogue viewer"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
         </header>
 
-        {(activeQuery || searching) && (
-          <div className="cv-search-bar-status">
-            {searching && searchProgress ? (
-              <span>
-                Searching catalogue… {searchProgress.done}/{searchProgress.total} pages
-              </span>
-            ) : matches.length === 0 ? (
-              <span>No matches for “{activeQuery}”. Try a shorter word or item code.</span>
-            ) : (
-              <>
-                <span>
-                  Found on <strong>{matches.length}</strong>{' '}
-                  {matches.length === 1 ? 'page' : 'pages'} ({activeMatchIdx + 1} of{' '}
-                  {matches.length})
-                </span>
-                <div className="cv-match-nav">
-                  <button type="button" onClick={() => jumpMatch(-1)} aria-label="Previous match">
-                    <ChevronLeft size={14} /> Prev
-                  </button>
-                  <button type="button" onClick={() => jumpMatch(1)} aria-label="Next match">
-                    Next <ChevronRight size={14} />
-                  </button>
-                </div>
-                <div className="cv-match-pills">
-                  {matchingPages.slice(0, 12).map((pageNo, idx) => (
-                    <button
-                      key={pageNo}
-                      type="button"
-                      className={`cv-page-pill${pageNo === currentPage ? ' is-active' : ''}`}
-                      onClick={() => {
-                        setActiveMatchIdx(idx);
-                        setCurrentPage(pageNo);
-                      }}
-                    >
-                      p. {pageNo}
-                    </button>
-                  ))}
-                  {matchingPages.length > 12 && (
-                    <span className="cv-more-pages">+{matchingPages.length - 12} more</span>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
-        )}
-
-        <div className="cv-body">
+        <div className="cv-body" ref={bodyRef}>
           {loadingDoc ? (
             <div className="cv-state">
-              <Loader2 size={28} className="cv-spin" />
+              <Loader2 size={28} className="cv-spin cv-state-spinner" aria-hidden="true" />
               <span>Loading catalogue PDF…</span>
             </div>
           ) : loadError ? (
-            <div className="cv-state">
+            <div className="cv-state cv-state-error">
               <p>{loadError}</p>
               <a href={url} target="_blank" rel="noopener noreferrer" className="cv-search-btn">
-                Open PDF directly
+                <ExternalLink size={15} aria-hidden="true" />
+                <span>Open PDF directly</span>
               </a>
             </div>
           ) : (
@@ -490,7 +557,8 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
                 {highlightBoxes.map((box, idx) => (
                   <span
                     key={idx}
-                    className="cv-highlight-box"
+                    ref={idx === firstActiveBoxIdx ? activeHighlightRef : undefined}
+                    className={`cv-highlight-box${box.isActive ? ' is-active' : ''}`}
                     style={{
                       left: `${box.leftPct}%`,
                       top: `${box.topPct}%`,
@@ -502,7 +570,8 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
               </div>
               {renderingPage && (
                 <div className="cv-rendering-badge">
-                  <Loader2 size={14} className="cv-spin" /> Rendering…
+                  <Loader2 size={14} className="cv-spin cv-status-ico" aria-hidden="true" />
+                  <span>Rendering…</span>
                 </div>
               )}
             </div>
@@ -517,7 +586,8 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               aria-label="Previous page"
             >
-              <ChevronLeft size={16} /> Prev
+              <ChevronLeft size={16} aria-hidden="true" />
+              <span>Prev</span>
             </button>
             <form
               className="cv-page-jump"
@@ -546,25 +616,34 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
               onClick={() => setCurrentPage(p => Math.min(numPages, p + 1))}
               aria-label="Next page"
             >
-              Next <ChevronRight size={16} />
+              <span>Next</span>
+              <ChevronRight size={16} aria-hidden="true" />
             </button>
           </div>
 
           <div className="cv-zoom">
             <button
               type="button"
-              onClick={() => setScale(s => Math.max(0.6, Number((s - 0.2).toFixed(2))))}
+              disabled={scale <= 0.5 || loadingDoc}
+              onClick={() => {
+                manualZoomRef.current = true;
+                setScale(s => Math.max(0.5, Number((s - 0.2).toFixed(2))));
+              }}
               aria-label="Zoom out"
             >
-              <ZoomOut size={16} />
+              <ZoomOut size={16} aria-hidden="true" />
             </button>
-            <span>{Math.round(scale * 100)}%</span>
+            <span className="cv-zoom-pct">{Math.round(scale * 100)}%</span>
             <button
               type="button"
-              onClick={() => setScale(s => Math.min(2.4, Number((s + 0.2).toFixed(2))))}
+              disabled={scale >= 2.4 || loadingDoc}
+              onClick={() => {
+                manualZoomRef.current = true;
+                setScale(s => Math.min(2.4, Number((s + 0.2).toFixed(2))));
+              }}
               aria-label="Zoom in"
             >
-              <ZoomIn size={16} />
+              <ZoomIn size={16} aria-hidden="true" />
             </button>
           </div>
         </footer>
@@ -575,209 +654,325 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
           position: fixed;
           inset: 0;
           z-index: 2500;
-          background: rgba(12, 24, 42, 0.78);
-          backdrop-filter: blur(6px);
+          background: rgba(15, 23, 42, 0.65);
+          backdrop-filter: blur(4px);
+          -webkit-backdrop-filter: blur(4px);
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 16px;
+          padding: 20px;
+          animation: cvFadeIn 0.2s ease-out;
+        }
+        @keyframes cvFadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
         .cv-dialog {
-          background: #0f172a;
-          color: #f8fafc;
+          background: #ffffff;
+          color: #0f1c2d;
+          font-family: var(--font-body);
           width: 100%;
-          max-width: 1120px;
+          max-width: 1180px;
           height: 92vh;
-          border-radius: 12px;
+          border-radius: 16px;
           display: flex;
           flex-direction: column;
           overflow: hidden;
-          box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          border: 1px solid #e2e8f0;
+          animation: cvScaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes cvScaleUp {
+          from { opacity: 0; transform: scale(0.97) translateY(6px); }
+          to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .cv-header {
           display: flex;
           align-items: center;
-          gap: 12px;
-          padding: 12px 16px;
-          background: #102843;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 14px 24px;
+          background: #ffffff;
+          border-bottom: 1px solid #e2e8f0;
         }
         .cv-title-group {
           display: flex;
           flex-direction: column;
-          min-width: 160px;
+          gap: 2px;
+          min-width: 0;
+          flex-shrink: 1;
         }
         .cv-title {
           margin: 0;
-          font-size: 0.95rem;
-          font-weight: 700;
-          color: #ffffff;
+          font-family: var(--font-heading);
+          font-size: 1.08rem;
+          font-weight: 800;
+          letter-spacing: -0.015em;
+          line-height: 1.25;
+          color: #0f1c2d;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .cv-page-meta {
-          font-size: 0.75rem;
-          color: #94a3b8;
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #64748b;
+          font-variant-numeric: tabular-nums;
         }
         .cv-search-form {
           display: flex;
           align-items: center;
           gap: 8px;
-          flex: 1;
-          min-width: 240px;
-          max-width: 480px;
+          flex: 1 1 360px;
+          max-width: 600px;
+          flex-wrap: wrap;
         }
         .cv-search-input-wrap {
           position: relative;
-          flex: 1;
+          flex: 1 1 200px;
           display: flex;
           align-items: center;
         }
         .cv-search-ico {
           position: absolute;
-          left: 10px;
-          color: #94a3b8;
+          left: 12px;
+          color: #64748b;
           pointer-events: none;
         }
         .cv-search-input-wrap input {
           width: 100%;
-          background: #0b1b30;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.18);
-          border-radius: 6px;
-          padding: 7px 30px 7px 32px;
-          font-size: 0.85rem;
+          height: 40px;
+          background: #f8fafc;
+          color: #0f1c2d;
+          font-family: var(--font-body);
+          border: 1.5px solid #cbd5e1;
+          border-radius: 8px;
+          padding: 0 34px 0 36px;
+          font-size: 0.875rem;
           outline: none;
+          transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .cv-search-input-wrap input::placeholder {
+          color: #64748b;
+        }
+        .cv-search-input-wrap input:hover {
+          border-color: #94a3b8;
         }
         .cv-search-input-wrap input:focus {
-          border-color: #60a5fa;
+          background: #ffffff;
+          border-color: var(--color-primary, #02348d);
+          box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.14);
         }
         .cv-clear-btn {
           position: absolute;
           right: 6px;
           background: transparent;
           border: none;
-          color: #94a3b8;
+          color: #64748b;
           cursor: pointer;
-          padding: 4px;
-          display: flex;
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .cv-clear-btn:hover {
+          background: #e2e8f0;
+          color: #0f1c2d;
         }
         .cv-search-btn {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          background: #2563eb;
+          justify-content: center;
+          gap: 7px;
+          height: 40px;
+          background: var(--color-primary, #02348d);
           color: #ffffff;
-          border: none;
-          border-radius: 6px;
-          padding: 8px 14px;
-          font-size: 0.85rem;
-          font-weight: 600;
+          border: 1.5px solid var(--color-primary, #02348d);
+          border-radius: 8px;
+          padding: 0 16px;
+          font-family: var(--font-body);
+          font-size: 0.875rem;
+          font-weight: 700;
           cursor: pointer;
           text-decoration: none;
+          white-space: nowrap;
+          box-shadow: 0 2px 8px rgba(2, 52, 141, 0.22);
+          transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
         }
         .cv-search-btn:hover:not(:disabled) {
-          background: #1d4ed8;
+          background: #012463;
+          border-color: #012463;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(2, 52, 141, 0.3);
+        }
+        .cv-search-btn:active:not(:disabled) {
+          transform: translateY(1px) scale(0.985);
         }
         .cv-search-btn:disabled {
-          opacity: 0.6;
+          opacity: 0.55;
           cursor: not-allowed;
         }
         .cv-header-actions {
           display: flex;
           align-items: center;
           gap: 8px;
-          margin-left: auto;
+          flex-shrink: 0;
         }
-        .cv-action-btn,
-        .cv-close-btn {
+        .cv-action-btn {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          background: rgba(255, 255, 255, 0.08);
-          color: #e2e8f0;
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          border-radius: 6px;
-          padding: 7px 10px;
-          font-size: 0.8rem;
+          justify-content: center;
+          gap: 7px;
+          height: 40px;
+          background: #ffffff;
+          color: #1e293b;
+          border: 1.5px solid #cbd5e1;
+          border-radius: 8px;
+          padding: 0 13px;
+          font-family: var(--font-body);
+          font-size: 0.84rem;
           font-weight: 600;
           text-decoration: none;
           cursor: pointer;
+          white-space: nowrap;
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
         }
-        .cv-action-btn:hover,
-        .cv-close-btn:hover {
-          background: rgba(255, 255, 255, 0.16);
+        .cv-action-icon {
+          width: 40px;
+          padding: 0;
         }
-        .cv-search-bar-status {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 8px 16px;
-          background: #172554;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-          font-size: 0.82rem;
-          color: #dbeafe;
-          flex-wrap: wrap;
+        .cv-action-btn:hover {
+          background: #eff6ff;
+          border-color: var(--color-primary, #02348d);
+          color: var(--color-primary, #02348d);
+          transform: translateY(-1px);
         }
-        .cv-match-nav {
-          display: inline-flex;
-          gap: 6px;
+        .cv-action-btn:active {
+          transform: translateY(1px) scale(0.985);
         }
-        .cv-match-nav button,
-        .cv-page-pill {
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          background: rgba(255, 255, 255, 0.12);
-          color: #ffffff;
+        .cv-close-btn {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
           border: none;
-          border-radius: 4px;
-          padding: 4px 8px;
-          font-size: 0.78rem;
-          cursor: pointer;
-        }
-        .cv-page-pill.is-active {
-          background: #eab308;
-          color: #0f172a;
-          font-weight: 700;
-        }
-        .cv-match-pills {
-          display: flex;
+          background: #f1f5f9;
+          color: #475569;
+          display: inline-flex;
           align-items: center;
-          gap: 5px;
-          flex-wrap: wrap;
+          justify-content: center;
+          cursor: pointer;
+          margin-left: 4px;
+          transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
         }
-        .cv-more-pages {
-          font-size: 0.75rem;
-          color: #93c5fd;
+        .cv-close-btn:hover {
+          background: #e2e8f0;
+          color: #0f1c2d;
+        }
+        .cv-close-btn:active {
+          transform: scale(0.96);
+        }
+        .cv-find-stepper {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          height: 40px;
+          padding: 0 4px 0 10px;
+          background: #f8fafc;
+          border: 1.5px solid #cbd5e1;
+          border-radius: 8px;
+          flex-shrink: 0;
+        }
+        .cv-find-count {
+          font-size: 0.82rem;
+          font-weight: 600;
+          color: #475569;
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .cv-find-count strong {
+          color: #0f1c2d;
+          font-weight: 800;
+        }
+        .cv-find-count.is-empty {
+          padding-right: 6px;
+          color: #991b1b;
+        }
+        .cv-find-arrows {
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+        }
+        .cv-find-arrows button {
+          width: 30px;
+          height: 30px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: #ffffff;
+          color: #1e293b;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+        }
+        .cv-find-arrows button:hover {
+          background: #eff6ff;
+          border-color: var(--color-primary, #02348d);
+          color: var(--color-primary, #02348d);
+        }
+        .cv-find-arrows button:active {
+          transform: scale(0.96);
         }
         .cv-body {
           flex: 1;
           overflow: auto;
-          background: #1e293b;
+          background: #f1f5f9;
           display: flex;
-          justify-content: center;
-          align-items: flex-start;
-          padding: 20px;
+          padding: 24px;
         }
         .cv-state {
           margin: auto;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 12px;
-          color: #cbd5e1;
+          text-align: center;
+          gap: 14px;
+          color: #334155;
+          font-size: 0.95rem;
+          font-weight: 500;
+        }
+        .cv-state-spinner {
+          color: var(--color-primary, #02348d);
+        }
+        .cv-state-error {
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 14px;
+          padding: 28px 32px;
+          max-width: 420px;
+          box-shadow: 0 4px 20px rgba(15, 28, 45, 0.06);
+        }
+        .cv-state-error p {
+          margin: 0;
+          color: #991b1b;
+          font-weight: 600;
         }
         .cv-canvas-wrap {
           position: relative;
-          box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+          margin: auto;
+          flex-shrink: 0;
           background: #ffffff;
-          max-width: 100%;
+          border: 1px solid #cbd5e1;
+          border-radius: 8px;
+          overflow: hidden;
+          box-shadow: 0 12px 32px -4px rgba(15, 28, 45, 0.14), 0 2px 6px rgba(15, 28, 45, 0.06);
         }
         .cv-canvas {
           display: block;
-          max-width: 100%;
-          height: auto !important;
         }
         .cv-highlights {
           position: absolute;
@@ -786,30 +981,38 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         }
         .cv-highlight-box {
           position: absolute;
-          background: rgba(250, 204, 21, 0.42);
-          border: 2px solid #eab308;
+          background: rgba(250, 204, 21, 0.28);
+          border: 1px solid rgba(217, 119, 6, 0.55);
           border-radius: 2px;
+        }
+        .cv-highlight-box.is-active {
+          background: rgba(245, 158, 11, 0.44);
+          border: 2px solid #02348d;
+          box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.22);
         }
         .cv-rendering-badge {
           position: absolute;
-          top: 10px;
-          right: 10px;
-          background: rgba(15, 23, 42, 0.85);
-          color: #f8fafc;
-          padding: 5px 10px;
-          border-radius: 999px;
-          font-size: 0.75rem;
+          top: 12px;
+          right: 12px;
+          background: rgba(255, 255, 255, 0.96);
+          color: #0f1c2d;
+          border: 1px solid #cbd5e1;
+          padding: 6px 12px;
+          border-radius: 9999px;
+          font-size: 0.78rem;
+          font-weight: 600;
           display: inline-flex;
           align-items: center;
           gap: 6px;
+          box-shadow: 0 4px 12px rgba(15, 28, 45, 0.12);
         }
         .cv-footer {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 10px 16px;
-          background: #102843;
-          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          padding: 12px 24px;
+          background: #ffffff;
+          border-top: 1px solid #e2e8f0;
           gap: 12px;
         }
         .cv-pager,
@@ -822,35 +1025,76 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         .cv-zoom button {
           display: inline-flex;
           align-items: center;
-          gap: 4px;
-          background: rgba(255, 255, 255, 0.08);
-          color: #f8fafc;
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          border-radius: 6px;
-          padding: 6px 10px;
-          font-size: 0.8rem;
+          justify-content: center;
+          gap: 5px;
+          height: 36px;
+          background: #ffffff;
+          color: #1e293b;
+          border: 1.5px solid #cbd5e1;
+          border-radius: 8px;
+          padding: 0 12px;
+          font-family: var(--font-body);
+          font-size: 0.84rem;
+          font-weight: 600;
           cursor: pointer;
+          transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
         }
-        .cv-pager button:disabled {
-          opacity: 0.4;
+        .cv-zoom button {
+          width: 36px;
+          padding: 0;
+        }
+        .cv-pager button:hover:not(:disabled),
+        .cv-zoom button:hover:not(:disabled) {
+          background: #eff6ff;
+          border-color: var(--color-primary, #02348d);
+          color: var(--color-primary, #02348d);
+          transform: translateY(-1px);
+        }
+        .cv-pager button:active:not(:disabled),
+        .cv-zoom button:active:not(:disabled) {
+          transform: translateY(1px) scale(0.985);
+        }
+        .cv-pager button:disabled,
+        .cv-zoom button:disabled {
+          opacity: 0.42;
           cursor: not-allowed;
         }
         .cv-page-jump {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          font-size: 0.82rem;
-          color: #cbd5e1;
+          font-size: 0.84rem;
+          font-weight: 600;
+          color: #64748b;
+          font-variant-numeric: tabular-nums;
         }
         .cv-page-jump input {
-          width: 44px;
+          width: 48px;
+          height: 36px;
           text-align: center;
-          background: #0b1b30;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          border-radius: 4px;
-          padding: 4px;
-          font-size: 0.82rem;
+          background: #f8fafc;
+          color: #0f1c2d;
+          font-family: var(--font-body);
+          border: 1.5px solid #cbd5e1;
+          border-radius: 8px;
+          padding: 0 4px;
+          font-size: 0.85rem;
+          font-weight: 700;
+          outline: none;
+          transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .cv-page-jump input:focus {
+          background: #ffffff;
+          border-color: var(--color-primary, #02348d);
+          box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.14);
+        }
+        .cv-zoom-pct {
+          min-width: 48px;
+          text-align: center;
+          font-size: 0.84rem;
+          font-weight: 700;
+          color: #0f1c2d;
+          font-variant-numeric: tabular-nums;
         }
         .cv-spin {
           animation: cvSpin 0.9s linear infinite;
@@ -858,6 +1102,100 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         @keyframes cvSpin {
           from { transform: rotate(0deg); }
           to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 860px) {
+          .cv-backdrop {
+            padding: 10px;
+          }
+          .cv-dialog {
+            height: 95vh;
+            border-radius: 14px;
+          }
+          .cv-header {
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            gap: 10px;
+          }
+          .cv-title-group {
+            order: 1;
+            flex: 1 1 0;
+            min-width: 0;
+          }
+          .cv-header-actions {
+            order: 2;
+            flex-shrink: 0;
+          }
+          .cv-search-form {
+            order: 3;
+            flex: 1 0 100%;
+            max-width: none;
+          }
+          .cv-body {
+            padding: 16px;
+          }
+          .cv-footer {
+            padding: 10px 16px;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .cv-backdrop {
+            padding: 0;
+          }
+          .cv-dialog {
+            height: 100vh;
+            height: 100dvh;
+            border-radius: 0;
+            border: none;
+          }
+          .cv-action-label {
+            display: none;
+          }
+          .cv-action-btn {
+            width: 44px;
+            height: 44px;
+            padding: 0;
+          }
+          .cv-close-btn {
+            width: 44px;
+            height: 44px;
+          }
+          .cv-search-input-wrap input {
+            height: 44px;
+            font-size: 16px;
+          }
+          .cv-search-btn {
+            height: 44px;
+          }
+          .cv-find-stepper {
+            height: 44px;
+            flex: 1 0 100%;
+            justify-content: space-between;
+            padding: 0 6px 0 12px;
+          }
+          .cv-find-arrows button {
+            width: 38px;
+            height: 36px;
+          }
+          .cv-pager button,
+          .cv-zoom button {
+            height: 44px;
+          }
+          .cv-zoom button {
+            width: 44px;
+          }
+          .cv-page-jump input {
+            height: 44px;
+            font-size: 16px;
+          }
+          .cv-pager button span {
+            display: none;
+          }
+          .cv-pager button {
+            width: 44px;
+            padding: 0;
+          }
         }
       `}</style>
     </div>

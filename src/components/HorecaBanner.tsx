@@ -16,7 +16,7 @@ export const HorecaBanner: React.FC = () => {
               {/* Exact user-provided HO|RE|CA| Logo */}
               <div className="horeca-brand-logo">
                 <img 
-                  src="/images/horeca_logo.webp" 
+                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/horeca_logo.webp" 
                   alt="HO|RE|CA|" 
                   className="horeca-brand-logo-img" 
                   loading="lazy"
@@ -47,7 +47,7 @@ export const HorecaBanner: React.FC = () => {
             <div className="horeca-pillar">
               <div className="pillar-icon-box">
                 <img 
-                  src="/images/icon_hotel_lg.webp" 
+                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_hotel_lg.webp" 
                   alt="Hotels Icon" 
                   className="pillar-icon-img" 
                   loading="lazy"
@@ -69,7 +69,7 @@ export const HorecaBanner: React.FC = () => {
             <div className="horeca-pillar">
               <div className="pillar-icon-box">
                 <img 
-                  src="/images/icon_restaurant_lg.webp" 
+                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_restaurant_lg.webp" 
                   alt="Restaurants & Cafes Icon" 
                   className="pillar-icon-img" 
                   loading="lazy"
@@ -91,7 +91,7 @@ export const HorecaBanner: React.FC = () => {
             <div className="horeca-pillar">
               <div className="pillar-icon-box">
                 <img 
-                  src="/images/icon_catering_lg.webp" 
+                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_catering_lg.webp" 
                   alt="Catering Icon" 
                   className="pillar-icon-img" 
                   loading="lazy"

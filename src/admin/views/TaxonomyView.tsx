@@ -94,7 +94,7 @@ export function TaxonomyView({ content, update, notify }: TaxonomyProps) {
         id,
         title: 'New category',
         subtitle: '',
-        image: '/images/product_catalog_hero_bright.webp',
+        image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/product_catalog_hero_bright.webp',
         catalogLabel,
         order: draft.categories.length
       });
@@ -326,7 +326,7 @@ function BrandsEditor({
     update(draft => {
       draft.brandRows[rowIndex].push({
         name,
-        logo: '/images/product_catalog_hero_bright.webp'
+        logo: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/product_catalog_hero_bright.webp'
       });
       return draft;
     });

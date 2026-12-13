@@ -6,7 +6,7 @@
       "id": "crockery",
       "title": "Crockery",
       "subtitle": "Dining essentials, bone china & melamine collections.",
-      "image": "/images/crockery_category_tableware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_category_tableware.webp",
       "catalogLabel": "Crockery",
       "order": 0
     },
@@ -14,7 +14,7 @@
       "id": "cutlery",
       "title": "Cutlery",
       "subtitle": "Mirror & satin finished stainless steel flatware.",
-      "image": "/images/cutlery_category_flatware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_category_flatware.webp",
       "catalogLabel": "Cutlery",
       "order": 1
     },
@@ -22,7 +22,7 @@
       "id": "linen",
       "title": "Linen",
       "subtitle": "Luxury combed cotton bath towels, bed sheets & drapes.",
-      "image": "/images/luxury_hotel_linen.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/luxury_hotel_linen.webp",
       "catalogLabel": "Linen",
       "order": 2
     },
@@ -30,7 +30,7 @@
       "id": "guest-amenities",
       "title": "Guest Amenities",
       "subtitle": "In-room soaps, slippers, dental kits & comforts.",
-      "image": "/images/hotel_bath_slippers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/hotel_bath_slippers.webp",
       "catalogLabel": "Guest Amenities",
       "order": 3
     },
@@ -38,7 +38,7 @@
       "id": "kitchen-utensils",
       "title": "Kitchen Utensils",
       "subtitle": "Heavy-gauge commercial cookware, chef knives & prep tools.",
-      "image": "/images/kitchen_utensils_category.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/kitchen_utensils_category.webp",
       "catalogLabel": "Kitchen Utensils",
       "order": 4
     },
@@ -46,7 +46,7 @@
       "id": "housekeeping",
       "title": "Housekeeping",
       "subtitle": "Janitorial hardware, carts, bins, tissue & room care.",
-      "image": "/images/category_housekeeping.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/category_housekeeping.webp",
       "catalogLabel": "House Keeping",
       "order": 5
     },
@@ -54,7 +54,7 @@
       "id": "cleaning-chemicals",
       "title": "Cleaning Chemicals",
       "subtitle": "ISO concentrated degreasers, floor care & sanitizers.",
-      "image": "/images/commercial_cleaning_chemicals.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_cleaning_chemicals.webp",
       "catalogLabel": "Cleaning Chemicals",
       "order": 6
     },
@@ -62,7 +62,7 @@
       "id": "kitchen-equipments",
       "title": "Kitchen Equipments",
       "subtitle": "Heavy duty commercial cooking ranges, chillers, ovens, fresh air & exhaust systems, industrial hood, griddles, fryers etc.",
-      "image": "/images/commercial_kitchen_equipment.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_kitchen_equipment.webp",
       "catalogLabel": "Kitchen Equipments",
       "order": 7
     }
@@ -71,7 +71,7 @@
     [
       {
         "name": "Dinewell",
-        "logo": "/images/dinewell_logo_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dinewell_logo_clean.webp",
         "scale": 0.92
       },
       {
@@ -86,12 +86,12 @@
       },
       {
         "name": "Bharath Potteries",
-        "logo": "/images/bharath_potteries_logo_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/bharath_potteries_logo_clean.webp",
         "scale": 1.05
       },
       {
         "name": "MILTON",
-        "logo": "/images/milton_logo_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/milton_logo_clean.webp",
         "scale": 0.9
       },
       {
@@ -123,29 +123,29 @@
       },
       {
         "name": "FRESH N FINE",
-        "logo": "/images/fresh_n_fine_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/fresh_n_fine_clean.webp",
         "scale": 0.92
       },
       {
         "name": "SAC Chemicals",
-        "logo": "/images/sac_chemicals_logo_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/sac_chemicals_logo_clean.webp",
         "scale": 0.95
       }
     ],
     [
       {
         "name": "CONTA",
-        "logo": "/images/conta_logo_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/conta_logo_clean.webp",
         "scale": 0.92
       },
       {
         "name": "Kimberly-Clark",
-        "logo": "/images/kimberly_clark_logo_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/kimberly_clark_logo_clean.webp",
         "scale": 0.92
       },
       {
         "name": "3M",
-        "logo": "/images/3m_logo_clean.webp",
+        "logo": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/3m_logo_clean.webp",
         "scale": 0.85
       },
       {
@@ -198,10 +198,10 @@
     ]
   ],
   "brandBrochures": {
-    "Dinewell": "/brochures/dinewell-catalogue.pdf",
-    "Claycraft": "/brochures/claycraft-catalogue.pdf",
-    "Ocean": "/brochures/ocean-catalogue.pdf",
-    "Union": "/brochures/union-glass-catalogue.pdf"
+    "Dinewell": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/brochures/dinewell-catalogue.pdf",
+    "Claycraft": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/brochures/claycraft-catalogue.pdf",
+    "Ocean": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/brochures/ocean-catalogue.pdf",
+    "Union": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/brochures/union-glass-catalogue.pdf"
   },
   "products": [
     {
@@ -209,7 +209,7 @@
       "title": "Fine Porcelain Tableware",
       "subtitle": "Designed for Hospitality",
       "details": "100% vegetarian, bone-ash-free fine porcelain engineered for chip-resistant commercial strength from casual dining to luxury banquets.",
-      "image": "/images/crockery_ariane.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_ariane.webp",
       "category": "Crockery",
       "brands": [
         "Ariane"
@@ -239,7 +239,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_ariane.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_ariane.webp"
       ],
       "specs": [
         {
@@ -268,7 +268,7 @@
       "title": "Tableware & Drinkware",
       "subtitle": "Commercial-Grade Glassware, Made Everyday Proof",
       "details": "Fully tempered commercial-grade glassware, tumblers, jugs, and durable tableware engineered for daily high-turnover HORECA service.",
-      "image": "/images/crockery_arcoroc_tableware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_arcoroc_tableware.webp",
       "category": "Crockery",
       "brands": [
         "Arcoroc"
@@ -301,8 +301,8 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_arcoroc_tableware.webp",
-        "/images/crockery_arcoroc_stemware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_arcoroc_tableware.webp",
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_arcoroc_stemware.webp"
       ],
       "specs": [
         {
@@ -331,7 +331,7 @@
       "title": "Commercial Bar & Restaurant Stemware",
       "subtitle": "Commercial-Grade Glassware, Made Everyday Proof",
       "details": "Commercial-grade tempered barware, wine and champagne stemware, beer glasses, decanters, and everyday-proof hospitality drinkware.",
-      "image": "/images/crockery_arcoroc_stemware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_arcoroc_stemware.webp",
       "category": "Crockery",
       "brands": [
         "Arcoroc"
@@ -364,8 +364,8 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_arcoroc_stemware.webp",
-        "/images/crockery_arcoroc_tableware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_arcoroc_stemware.webp",
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_arcoroc_tableware.webp"
       ],
       "specs": [
         {
@@ -394,7 +394,7 @@
       "title": "Commercial Bar & Restaurant Stemware",
       "subtitle": "Solutions for Everyday Living",
       "details": "100% pure borosilicate glassware resisting extreme thermal shock from freezer to microwave or direct flame — non-porous, stain-resistant, and BPA-free.",
-      "image": "/images/crockery_borosil_stemware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_borosil_stemware.webp",
       "category": "Crockery",
       "brands": [
         "Borosil"
@@ -426,7 +426,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_borosil_stemware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_borosil_stemware.webp"
       ],
       "specs": [
         {
@@ -455,7 +455,7 @@
       "title": "Commercial Crockery",
       "subtitle": "Refined Bone China Tableware, Trusted by Top Hotels & Caterers",
       "details": "Lightweight, translucent fine bone china by Bharat Potteries Ltd., engineered for commercial hospitality from classic whites to banquet-ready designs.",
-      "image": "/images/crockery_bharath.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_bharath.webp",
       "category": "Crockery",
       "brands": [
         "Bharath Potteries"
@@ -487,7 +487,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_bharath.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_bharath.webp"
       ],
       "specs": [
         {
@@ -516,7 +516,7 @@
       "title": "Glassware & Opalware",
       "subtitle": "Solutions for Everyday Living",
       "details": "100% pure borosilicate glassware, bottles, tumblers, carafes, and storage jars — thermal shock resistant, non-porous, stain-resistant, and BPA-free.",
-      "image": "/images/crockery_borosil.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_borosil.webp",
       "category": "Crockery",
       "brands": [
         "Borosil"
@@ -548,7 +548,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_borosil.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_borosil.webp"
       ],
       "specs": [
         {
@@ -577,7 +577,7 @@
       "title": "Hospitality Tableware",
       "subtitle": "Chip-Resistant Food-Grade Melamine",
       "details": "Lightweight, shatterproof, stackable melamine dinnerware in White, Black, Onyx, Terracotta, Muddy & Walnut for high-traffic HoReCa dining.",
-      "image": "/images/crockery_cello.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_cello.webp",
       "category": "Crockery",
       "brands": [
         "Cello"
@@ -622,7 +622,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_cello.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_cello.webp"
       ],
       "specs": [
         {
@@ -655,7 +655,7 @@
       "title": "Fine Tableware",
       "subtitle": "Artistry in Every Serve — A Synonym for Quality Tableware",
       "details": "Lead- and cadmium-free commercial ceramic tableware with reinforced edges, stackable silhouettes, and scratch-resistant glaze for hotels and banquets.",
-      "image": "/images/crockery_claycraft.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_claycraft.webp",
       "category": "Crockery",
       "brands": [
         "Claycraft"
@@ -709,7 +709,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_claycraft.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_claycraft.webp"
       ],
       "specs": [
         {
@@ -738,7 +738,7 @@
       "title": "Dinnerware Collection",
       "subtitle": "Elegance On Every Table",
       "details": "Premium melamine and ceramic crockery trusted by HORECA for elegant design, durable quality, and refined presentation across every table and event.",
-      "image": "/images/dinewell_melamine_platters.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dinewell_melamine_platters.webp",
       "category": "Crockery",
       "brands": [
         "Dinewell"
@@ -770,7 +770,7 @@
         ]
       },
       "galleryImages": [
-        "/images/dinewell_melamine_platters.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dinewell_melamine_platters.webp"
       ],
       "specs": [
         {
@@ -798,7 +798,7 @@
           "value": "6 pieces per inner box; 24 / 48 per master carton"
         }
       ],
-      "brochure": "/brochures/dinewell-catalogue.pdf",
+      "brochure": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/brochures/dinewell-catalogue.pdf",
       "hidden": false,
       "order": 8
     },
@@ -807,7 +807,7 @@
       "title": "100% Melamine Collection",
       "subtitle": "Modern Style. Unbreakable Strength — Tough, Light, Refined",
       "details": "100% food-grade, BPA-free melamine tableware combining upscale designer styling with shatterproof, stain-resistant, stackable, dishwasher-safe durability.",
-      "image": "/images/crockery_finware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_finware.webp",
       "category": "Crockery",
       "brands": [
         "Finware"
@@ -836,7 +836,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_finware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_finware.webp"
       ],
       "specs": [
         {
@@ -885,7 +885,7 @@
       "title": "Commercial Dinnerware",
       "subtitle": "Crafted Perfection — Fine Porcelain Tableware",
       "details": "Commercial-grade fine porcelain by Jaipur Ceramics — from crisp classic whiteware to handcrafted reactive glazes, microwave-, oven-, and dishwasher-safe.",
-      "image": "/images/crockery_jcpl.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_jcpl.webp",
       "category": "Crockery",
       "brands": [
         "JCPL"
@@ -915,7 +915,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_jcpl.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_jcpl.webp"
       ],
       "specs": [
         {
@@ -944,7 +944,7 @@
       "title": "Commercial Glassware & Stemware",
       "subtitle": "Cheers to Beyond Ordinary Everyday",
       "details": "Thailand-based commercial glassware delivering brilliant clarity, timeless poise, and heavy-duty durability for luxury dining and premier hospitality.",
-      "image": "/images/crockery_ocean.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_ocean.webp",
       "category": "Crockery",
       "brands": [
         "Ocean"
@@ -977,7 +977,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_ocean.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_ocean.webp"
       ],
       "specs": [
         {
@@ -1006,7 +1006,7 @@
       "title": "Melamine Tableware",
       "subtitle": "Come, Serve Happiness",
       "details": "100% food-grade melamine dinnerware & displayware — chip- and stain-resistant, dishwasher-safe, built for hot and cold service across hotels and caterers.",
-      "image": "/images/crockery_servewell.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_servewell.webp",
       "category": "Crockery",
       "brands": [
         "Servewell"
@@ -1052,7 +1052,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_servewell.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_servewell.webp"
       ],
       "specs": [
         {
@@ -1101,7 +1101,7 @@
       "title": "Heavy-Duty Buffetware",
       "subtitle": "Quality the World Trusts — 100% Pure Melamine",
       "details": "Global 100% food-grade melamine tableware engineered to resist breaking, cracking, and chipping — dishwasher-safe and heat-resistant up to 140°C.",
-      "image": "/images/crockery_superware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_superware.webp",
       "category": "Crockery",
       "brands": [
         "Superware"
@@ -1148,7 +1148,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_superware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_superware.webp"
       ],
       "specs": [
         {
@@ -1197,7 +1197,7 @@
       "title": "Hospitality Glassware",
       "subtitle": "Made for Everyday Dining and Shared Moments",
       "details": "High-quality food-safe glassware with crystal-clear finish, lightweight balance, and daily-wear strength for busy hotels, banquets, cafes, and restaurants.",
-      "image": "/images/commercial_union_glassware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_union_glassware.webp",
       "category": "Crockery",
       "brands": [
         "Union"
@@ -1224,7 +1224,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_union_glassware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_union_glassware.webp"
       ],
       "specs": [
         {
@@ -1253,7 +1253,7 @@
       "title": "Banquet & Catering Tableware",
       "subtitle": "Experience Innovation — Strong. Safe. Smart",
       "details": "Unbreakable 100% food-grade recyclable polycarbonate (PC) & polypropylene (PP) commercial kitchenware and tableware for HoReCa venues.",
-      "image": "/images/crockery_v4.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_v4.webp",
       "category": "Crockery",
       "brands": [
         "V4"
@@ -1302,7 +1302,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_v4.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_v4.webp"
       ],
       "specs": [
         {
@@ -1327,7 +1327,7 @@
       "title": "Commercial Foodservice Glassware",
       "subtitle": "Rooted in Science, Crafted for Life — Celebrate Every Day with Yera",
       "details": "Food-safe Indian glassware crafted with brilliant clarity and lasting shine — from drinkware and tumblers to airtight storage jars and dispenser sets.",
-      "image": "/images/crockery_yera.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_yera.webp",
       "category": "Crockery",
       "brands": [
         "Yera"
@@ -1362,7 +1362,7 @@
         ]
       },
       "galleryImages": [
-        "/images/crockery_yera.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/crockery_yera.webp"
       ],
       "specs": [
         {
@@ -1391,7 +1391,7 @@
       "title": "Luxury Cutlery Collection",
       "subtitle": "Where Elegance Meets Everyday Dining",
       "details": "Heavy-gauge 2.5mm–5mm stainless steel flatware with a lifetime rust-proof guarantee, in mirror, matte, PVD, and 24K gold finishes.",
-      "image": "/images/cutlery_fns_distinct.jpg",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_fns_distinct.webp",
       "category": "Cutlery",
       "brands": [
         "FNS"
@@ -1439,7 +1439,7 @@
         }
       },
       "galleryImages": [
-        "/images/cutlery_fns_distinct.jpg"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_fns_distinct.webp"
       ],
       "specs": [
         {
@@ -1472,7 +1472,7 @@
       "title": "Commercial Flatware",
       "subtitle": "Designed to Shine, Crafted to Endure",
       "details": "Heavy-gauge HORECA spoons, forks, and knives in mirror, satin, and brushed finishes with custom branding across 7 signature collections.",
-      "image": "/images/cutlery_shapes_horeca.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_shapes_horeca.webp",
       "category": "Cutlery",
       "brands": [
         "Shapes"
@@ -1512,7 +1512,7 @@
         }
       },
       "galleryImages": [
-        "/images/cutlery_shapes_horeca.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_shapes_horeca.webp"
       ],
       "specs": [
         {
@@ -1545,7 +1545,7 @@
       "title": "Foodservice Cutlery",
       "subtitle": "Quality is What Makes a Difference.",
       "details": "Heavy-duty mirror-polished 202 and 304 food-grade stainless steel flatware across classic Elegance, Olympus, Hammered, and Marino lines.",
-      "image": "/images/cutlery_supreme_foodservice.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_supreme_foodservice.webp",
       "category": "Cutlery",
       "brands": [
         "Supreme"
@@ -1583,7 +1583,7 @@
         }
       },
       "galleryImages": [
-        "/images/cutlery_supreme_foodservice.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_supreme_foodservice.webp"
       ],
       "specs": [
         {
@@ -1612,7 +1612,7 @@
       "title": "Hospitality Cutlery",
       "subtitle": "Setting the Gold Standard in Luxury Hotel Dining.",
       "details": "Heavy-gauge stainless steel hotel flatware in mirror, satin, and luxury PVD gold, rose-gold, or black finishes across 19 signature series.",
-      "image": "/images/cutlery_venus_hotelware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_venus_hotelware.webp",
       "category": "Cutlery",
       "brands": [
         "Venus"
@@ -1652,7 +1652,7 @@
         }
       },
       "galleryImages": [
-        "/images/cutlery_venus_hotelware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cutlery_venus_hotelware.webp"
       ],
       "specs": [
         {
@@ -1681,7 +1681,7 @@
       "title": "Bath Mats",
       "subtitle": "Naturally dry. Effortlessly clean.",
       "details": "Plush, quick-drying bath mats with a non-slip grip that keep bathroom floors dry, safe and comfortable.",
-      "image": "/images/linen/linen-bath-mats.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bath-mats.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -1697,7 +1697,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-bath-mats.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bath-mats.webp"
       ],
       "specs": [
         {
@@ -1742,7 +1742,7 @@
       "title": "Bath Towels",
       "subtitle": "Purely absorbent. Naturally soft.",
       "details": "Fast-absorbing, quick-drying bath towels woven for everyday comfort and lasting freshness.",
-      "image": "/images/linen/linen-bath-towels.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bath-towels.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -1756,7 +1756,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-bath-towels.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bath-towels.webp"
       ],
       "specs": [
         {
@@ -1801,7 +1801,7 @@
       "title": "Bed Covers",
       "subtitle": "Smooth, breathable luxury designed for deep rest.",
       "details": "Smooth, breathable bed covers with cool, airy weaves for comfortable sleep in every season.",
-      "image": "/images/linen/linen-bed-covers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bed-covers.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -1815,7 +1815,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-bed-covers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bed-covers.webp"
       ],
       "specs": [
         {
@@ -1860,7 +1860,7 @@
       "title": "Bed Sheets",
       "subtitle": "Pure comfort, for restful sleep.",
       "details": "Cool, crisp bed sheets woven from long-staple fibres for breathable softness and enduring strength.",
-      "image": "/images/linen/linen-bed-sheets.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bed-sheets.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -1873,7 +1873,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-bed-sheets.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-bed-sheets.webp"
       ],
       "specs": [
         {
@@ -1918,7 +1918,7 @@
       "title": "Carpets",
       "subtitle": "Unmatched durability underfoot.",
       "details": "Plush, commercial-grade carpets that balance underfoot softness with enduring resilience.",
-      "image": "/images/linen/linen-carpets.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-carpets.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -1931,7 +1931,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-carpets.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-carpets.webp"
       ],
       "specs": [
         {
@@ -1976,7 +1976,7 @@
       "title": "Curtains",
       "subtitle": "Draped in elegance. Designed for comfort.",
       "details": "Gracefully draped curtains with blackout and sheer options for privacy, light control and quiet comfort.",
-      "image": "/images/linen/linen-curtains.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-curtains.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -1991,7 +1991,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-curtains.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-curtains.webp"
       ],
       "specs": [
         {
@@ -2036,7 +2036,7 @@
       "title": "Decorative Cushions",
       "subtitle": "Handpicked textures, crafted for everyday living.",
       "details": "Textured decorative cushions that bring warmth, personality and soft support to every seating area.",
-      "image": "/images/linen/linen-cushions.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-cushions.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2049,7 +2049,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-cushions.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-cushions.webp"
       ],
       "specs": [
         {
@@ -2094,7 +2094,7 @@
       "title": "Decorative Throws",
       "subtitle": "Woven for warmth. Styled for living.",
       "details": "Softly textured throws that add warmth, colour and an inviting layer to beds, sofas and reading corners.",
-      "image": "/images/linen/linen-decorative-throws.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-decorative-throws.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2106,7 +2106,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-decorative-throws.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-decorative-throws.webp"
       ],
       "specs": [
         {
@@ -2151,7 +2151,7 @@
       "title": "Duvets",
       "subtitle": "Soft. Plush. Perfect.",
       "details": "Lofty, plush duvets that give every bed a neat, inviting finish and a perfect night’s sleep.",
-      "image": "/images/linen/linen-duvets.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-duvets.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2165,7 +2165,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-duvets.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-duvets.webp"
       ],
       "specs": [
         {
@@ -2210,7 +2210,7 @@
       "title": "Face Towels",
       "subtitle": "Softness your skin deserves.",
       "details": "Ultra-soft face towels woven for gentle comfort and reliable absorbency against delicate skin.",
-      "image": "/images/linen/linen-face-towels.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-face-towels.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2223,7 +2223,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-face-towels.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-face-towels.webp"
       ],
       "specs": [
         {
@@ -2268,7 +2268,7 @@
       "title": "Hand Towels",
       "subtitle": "Gentle care in every touch.",
       "details": "Soft, highly absorbent hand towels that dry quickly and stay fresh between uses.",
-      "image": "/images/linen/linen-hand-towels.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-hand-towels.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2282,7 +2282,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-hand-towels.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-hand-towels.webp"
       ],
       "specs": [
         {
@@ -2327,7 +2327,7 @@
       "title": "Mattress Protectors",
       "subtitle": "Invisible protection, total comfort.",
       "details": "Fitted, machine-washable mattress protectors that shield every mattress from spills, allergens and daily wear.",
-      "image": "/images/linen/linen-mattress-protectors.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-mattress-protectors.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2340,7 +2340,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-mattress-protectors.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-mattress-protectors.webp"
       ],
       "specs": [
         {
@@ -2385,7 +2385,7 @@
       "title": "Pillow Covers",
       "subtitle": "Pure white, perfect sleep.",
       "details": "Crisp white pillow covers with strong stitching that stay bright, wash after wash.",
-      "image": "/images/linen/linen-pillow-covers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-pillow-covers.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2400,7 +2400,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-pillow-covers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-pillow-covers.webp"
       ],
       "specs": [
         {
@@ -2445,7 +2445,7 @@
       "title": "Pillows",
       "subtitle": "Sleep better. Wake happier.",
       "details": "Supportive pillows in soft, medium and firm options, filled to stay plump night after night.",
-      "image": "/images/linen/linen-pillows.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-pillows.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2460,7 +2460,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-pillows.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-pillows.webp"
       ],
       "specs": [
         {
@@ -2505,7 +2505,7 @@
       "title": "Pool Towels",
       "subtitle": "Soft. Thick. Poolside perfect.",
       "details": "Extra-large, super-absorbent pool towels in solid colours and stripes, made for poolside, beach and spa.",
-      "image": "/images/linen/linen-pool-towels.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-pool-towels.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2520,7 +2520,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-pool-towels.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-pool-towels.webp"
       ],
       "specs": [
         {
@@ -2565,7 +2565,7 @@
       "title": "Rugs",
       "subtitle": "Step into luxury.",
       "details": "Warm, elegant rugs in classic and modern designs, built for daily use and heavy foot traffic.",
-      "image": "/images/linen/linen-rugs.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-rugs.webp",
       "category": "Linen",
       "brands": [],
       "industries": [],
@@ -2579,7 +2579,7 @@
         ]
       },
       "galleryImages": [
-        "/images/linen/linen-rugs.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/linen-rugs.webp"
       ],
       "specs": [
         {
@@ -2624,7 +2624,7 @@
       "title": "Toilet Rolls & WC Bands",
       "subtitle": "",
       "details": "toilet rolls and wc bands provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/toilet_rolls_wc_bands.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/toilet_rolls_wc_bands.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -2638,7 +2638,7 @@
         ]
       },
       "galleryImages": [
-        "/images/toilet_rolls_wc_bands.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/toilet_rolls_wc_bands.webp"
       ],
       "specs": [
         {
@@ -2683,7 +2683,7 @@
       "title": "Glass Covers & Glass Coasters",
       "subtitle": "",
       "details": "glass covers and glass coasters provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/glass_covers_coasters.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/glass_covers_coasters.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -2697,7 +2697,7 @@
         ]
       },
       "galleryImages": [
-        "/images/glass_covers_coasters.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/glass_covers_coasters.webp"
       ],
       "specs": [
         {
@@ -2742,7 +2742,7 @@
       "title": "Bathroom Guest Kits",
       "subtitle": "",
       "details": "bathroom guest kits provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/bathroom_guest_kit.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/bathroom_guest_kit.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -2756,7 +2756,7 @@
         ]
       },
       "galleryImages": [
-        "/images/bathroom_guest_kit.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/bathroom_guest_kit.webp"
       ],
       "specs": [
         {
@@ -2797,7 +2797,7 @@
       "title": "Sewing & Medical Kits",
       "subtitle": "",
       "details": "sewing and medical kits provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/sewing_medical_kits.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/sewing_medical_kits.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -2811,7 +2811,7 @@
         ]
       },
       "galleryImages": [
-        "/images/sewing_medical_kits.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/sewing_medical_kits.webp"
       ],
       "specs": [
         {
@@ -2852,7 +2852,7 @@
       "title": "Guest Stationery & Folders",
       "subtitle": "",
       "details": "guest stationery and folders provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/guest_stationery_and_folders.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/guest_stationery_and_folders.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -2866,7 +2866,7 @@
         ]
       },
       "galleryImages": [
-        "/images/guest_stationery_and_folders.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/guest_stationery_and_folders.webp"
       ],
       "specs": [
         {
@@ -2911,7 +2911,7 @@
       "title": "Table & Guest Sundries",
       "subtitle": "",
       "details": "table and guest sundries provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/table_guest_sundries.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/table_guest_sundries.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -2925,7 +2925,7 @@
         ]
       },
       "galleryImages": [
-        "/images/table_guest_sundries.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/table_guest_sundries.webp"
       ],
       "specs": [
         {
@@ -2966,7 +2966,7 @@
       "title": "Liquid Amenities & Soaps",
       "subtitle": "",
       "details": "liquid amenities and soaps provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/liquid_amenities_and_soap.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/liquid_amenities_and_soap.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -2980,7 +2980,7 @@
         ]
       },
       "galleryImages": [
-        "/images/liquid_amenities_and_soap.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/liquid_amenities_and_soap.webp"
       ],
       "specs": [
         {
@@ -3021,7 +3021,7 @@
       "title": "Hygiene Bags & Laundry Essentials",
       "subtitle": "",
       "details": "hygiene bags and laundry essentials provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/hygiene_bag_and_laundry_essentials.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/hygiene_bag_and_laundry_essentials.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -3035,7 +3035,7 @@
         ]
       },
       "galleryImages": [
-        "/images/hygiene_bag_and_laundry_essentials.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/hygiene_bag_and_laundry_essentials.webp"
       ],
       "specs": [
         {
@@ -3080,7 +3080,7 @@
       "title": "Bath Slippers",
       "subtitle": "",
       "details": "bath slippers provides a useful in-room or bathroom item for hotel guests.",
-      "image": "/images/hotel_bath_slippers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/hotel_bath_slippers.webp",
       "category": "Guest Amenities",
       "brands": [],
       "industries": [],
@@ -3094,7 +3094,7 @@
         ]
       },
       "galleryImages": [
-        "/images/hotel_bath_slippers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/hotel_bath_slippers.webp"
       ],
       "specs": [
         {
@@ -3139,7 +3139,7 @@
       "title": "Ingredient Storage Bins",
       "subtitle": "Smart Storage. Smart Living.",
       "details": "High-quality, BPA-free, food-grade plastic storage bins and kitchenware by Alltime Plastics designed for strong, durable daily commercial use.",
-      "image": "/images/alltime_ingredient_bins.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/alltime_ingredient_bins.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "All Time"
@@ -3173,7 +3173,7 @@
         ]
       },
       "galleryImages": [
-        "/images/alltime_ingredient_bins.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/alltime_ingredient_bins.webp"
       ],
       "specs": [
         {
@@ -3202,7 +3202,7 @@
       "title": "Food Storage Containers",
       "subtitle": "Smart Storage. Smart Living.",
       "details": "Strong, durable, and food-safe BPA-free plastic containers, colanders, scoops, and kitchen storage solutions built for daily hospitality service.",
-      "image": "/images/alltime_food_storage.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/alltime_food_storage.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "All Time"
@@ -3236,7 +3236,7 @@
         ]
       },
       "galleryImages": [
-        "/images/alltime_food_storage.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/alltime_food_storage.webp"
       ],
       "specs": [
         {
@@ -3265,7 +3265,7 @@
       "title": "Food Storage Containers & Insulated Kitchenware",
       "subtitle": "100% Virgin, Food-Grade, BPA-Free Kitchenware",
       "details": "Food-grade, BPA-free modular airtight storage containers, insulated casseroles, and kitchen utility ware by Varmora Plastech for commercial kitchens.",
-      "image": "/images/varmora_kitchenware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/varmora_kitchenware.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Varmora"
@@ -3306,7 +3306,7 @@
         ]
       },
       "galleryImages": [
-        "/images/varmora_kitchenware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/varmora_kitchenware.webp"
       ],
       "specs": [
         {
@@ -3335,7 +3335,7 @@
       "title": "Culinary Prep & Pastry Tools",
       "subtitle": "World-Class Equipment for Modern Hospitality",
       "details": "Professional culinary prep and pastry tools: stainless steel whisks, dough scrapers, silicone spatulas, baking sheets, pastry nozzles and cake rings.",
-      "image": "/images/commercial_bakery_pastry_tools.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_bakery_pastry_tools.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Bakers"
@@ -3378,7 +3378,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_bakery_pastry_tools.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_bakery_pastry_tools.webp"
       ],
       "specs": [
         {
@@ -3403,7 +3403,7 @@
       "title": "GN Food Pans",
       "subtitle": "Move Smart. Stack Strong. Store Safe.",
       "details": "Durable, value-for-money plastic moulded crates, modular bins, ice boxes, and food storage utilities engineered by Nilkamal for busy kitchens.",
-      "image": "/images/cambro_food_pans.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cambro_food_pans.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Nilkamal"
@@ -3432,7 +3432,7 @@
         ]
       },
       "galleryImages": [
-        "/images/cambro_food_pans.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cambro_food_pans.webp"
       ],
       "specs": [
         {
@@ -3457,7 +3457,7 @@
       "title": "Ingredient Bins",
       "subtitle": "Move Smart. Stack Strong. Store Safe.",
       "details": "Heavy-duty moulded crates, modular storage bins, pallets, and utility carts built by Nilkamal for safe, long-lasting kitchen storage.",
-      "image": "/images/cambro_ingredient_bins.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cambro_ingredient_bins.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Nilkamal"
@@ -3486,7 +3486,7 @@
         ]
       },
       "galleryImages": [
-        "/images/cambro_ingredient_bins.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/cambro_ingredient_bins.webp"
       ],
       "specs": [
         {
@@ -3511,7 +3511,7 @@
       "title": "Commercial Roll-Top Chafing Dishes & Buffet Stations",
       "subtitle": "Curated Stainless Steel Kitchen, Dining & Bar Essentials",
       "details": "Curated high-grade stainless steel dining, bar, serving platters, and cutlery essentials engineered by Mosaic Houseware for HORECA kitchens.",
-      "image": "/images/mosaic.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/mosaic.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Mosaic"
@@ -3545,7 +3545,7 @@
         ]
       },
       "galleryImages": [
-        "/images/mosaic.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/mosaic.webp"
       ],
       "specs": [
         {
@@ -3570,7 +3570,7 @@
       "title": "Commercial Roll-Top Chafing Dishes & Buffet Stations",
       "subtitle": "Built for Durability — Engineered in Detail.",
       "details": "End-to-end stainless steel chafing dishes, buffet warmers, urns, and cookpots engineered by Pradeep Stainless for speed, hygiene, and durability.",
-      "image": "/images/pradeep_chafing_dishes.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/pradeep_chafing_dishes.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Pradeep"
@@ -3608,7 +3608,7 @@
         ]
       },
       "galleryImages": [
-        "/images/pradeep_chafing_dishes.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/pradeep_chafing_dishes.webp"
       ],
       "specs": [
         {
@@ -3633,7 +3633,7 @@
       "title": "Professional Knives",
       "subtitle": "Every Cut Is A Creation — Sharp. Strong. Stylish.",
       "details": "High-quality stainless steel knives and culinary scissors with sharp, long-lasting blades and ergonomic handles trusted by Godrej Cartini.",
-      "image": "/images/professional_knives_godrej.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/professional_knives_godrej.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Godrej Cartini"
@@ -3669,7 +3669,7 @@
         ]
       },
       "galleryImages": [
-        "/images/professional_knives_godrej.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/professional_knives_godrej.webp"
       ],
       "specs": [
         {
@@ -3694,7 +3694,7 @@
       "title": "HACCP Color-Coded Commercial Cutting Boards",
       "subtitle": "Smart Storage. Smart Living.",
       "details": "High-quality, BPA-free, food-grade chopping boards and prep essentials by Alltime Plastics designed for safe, hygienic daily kitchen use.",
-      "image": "/images/alltime_cutting_board.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/alltime_cutting_board.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "All Time"
@@ -3728,7 +3728,7 @@
         ]
       },
       "galleryImages": [
-        "/images/alltime_cutting_board.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/alltime_cutting_board.webp"
       ],
       "specs": [
         {
@@ -3757,7 +3757,7 @@
       "title": "HACCP Color-Coded Commercial Cutting Boards",
       "subtitle": "Move Smart. Stack Strong. Store Safe.",
       "details": "Commercial plastic moulded prep utilities, utility carts, and storage solutions by Nilkamal crafted for comfortable, long-lasting kitchen service.",
-      "image": "/images/commercial_cutting_boards.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_cutting_boards.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Nilkamal"
@@ -3786,7 +3786,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_cutting_boards.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_cutting_boards.webp"
       ],
       "specs": [
         {
@@ -3811,7 +3811,7 @@
       "title": "Commercial Kitchenware",
       "subtitle": "Excellence in Hotelware, Houseware and Beyond",
       "details": "Precision-crafted commercial metalware, buffetware, sizzlers, bakeware, and serving solutions by Indigo Metalware built for enduring HORECA performance.",
-      "image": "/images/commercial_kitchenware_indigo.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_kitchenware_indigo.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Indigo"
@@ -3840,7 +3840,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_kitchenware_indigo.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_kitchenware_indigo.webp"
       ],
       "specs": [
         {
@@ -3865,7 +3865,7 @@
       "title": "Kitchen Prep Accessories",
       "subtitle": "Where Elegance Meets Durability",
       "details": "Commercial food-grade polycarbonate, melamine, PP, and ABS GN pans, dough storage boxes, glass racks, and kitchen prep supplies by Kenford.",
-      "image": "/images/kitchen_prep_accessories.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/kitchen_prep_accessories.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Kenford"
@@ -3907,7 +3907,7 @@
         ]
       },
       "galleryImages": [
-        "/images/kitchen_prep_accessories.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/kitchen_prep_accessories.webp"
       ],
       "specs": [
         {
@@ -3932,7 +3932,7 @@
       "title": "Hospitality Metalware & Bakeware",
       "subtitle": "Trusted by the World’s Finest Kitchens — The Global Standard in Hospitality Metalware.",
       "details": "Heavy-duty, precision-made steel and metal cookware, bakeware, barware, and pizzaware with rust-proof coating by KMW Metal.",
-      "image": "/images/kmw_metalware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/kmw_metalware.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "KMW"
@@ -3960,7 +3960,7 @@
         ]
       },
       "galleryImages": [
-        "/images/kmw_metalware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/kmw_metalware.webp"
       ],
       "specs": [
         {
@@ -3985,7 +3985,7 @@
       "title": "Commercial Kitchenware",
       "subtitle": "Thermosteel Innovation for Kitchen, Dining & Service",
       "details": "Food-grade SS 304, leak-proof, BPA-free kitchenware, flasks, insulated casseroles, and Thermosteel vacuum-insulated containers by Milton.",
-      "image": "/images/commercial_kitchenware_milton.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_kitchenware_milton.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Milton"
@@ -4034,7 +4034,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_kitchenware_milton.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_kitchenware_milton.webp"
       ],
       "specs": [
         {
@@ -4063,7 +4063,7 @@
       "title": "Commercial Kitchen Vessels",
       "subtitle": "Curated Stainless Steel Kitchen, Dining & Bar Essentials",
       "details": "High-grade stainless steel cookware, colanders, cutlery holders, and serving essentials designed by Mosaic Houseware for modern HORECA kitchens.",
-      "image": "/images/commercial_stockpots.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_stockpots.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Mosaic"
@@ -4097,7 +4097,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_stockpots.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_stockpots.webp"
       ],
       "specs": [
         {
@@ -4122,7 +4122,7 @@
       "title": "Food Containers",
       "subtitle": "Unbreakable Trust",
       "details": "100% food-grade, BPA-free virgin plastic airtight containers, jars, and kitchen essentials built strong, unbreakable, and easy to clean by Polyguard.",
-      "image": "/images/commercial_food_storage_containers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_food_storage_containers.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Polyguard"
@@ -4164,7 +4164,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_food_storage_containers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_food_storage_containers.webp"
       ],
       "specs": [
         {
@@ -4189,7 +4189,7 @@
       "title": "Brooms, Dust Pans & Cleaning Tools",
       "subtitle": "Unbreakable Trust",
       "details": "Strong, unbreakable, lightweight virgin plastic brooms, dust pans, toilet brushes, wipers, boxes, and dustbins designed by Polyguard for daily commercial use.",
-      "image": "/images/polyguard_cleaning_tools.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/polyguard_cleaning_tools.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Polyguard"
@@ -4231,7 +4231,7 @@
         ]
       },
       "galleryImages": [
-        "/images/polyguard_cleaning_tools.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/polyguard_cleaning_tools.webp"
       ],
       "specs": [
         {
@@ -4256,7 +4256,7 @@
       "title": "Catering Degchis & Vessels",
       "subtitle": "Built for Durability — Engineered in Detail.",
       "details": "End-to-end stainless steel stockpots, cookpots, tri-ply cookware, steamers, and milk boilers built by Pradeep Stainless for institutional kitchens.",
-      "image": "/images/pradeep_catering_degchis.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/pradeep_catering_degchis.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Pradeep"
@@ -4294,7 +4294,7 @@
         ]
       },
       "galleryImages": [
-        "/images/pradeep_catering_degchis.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/pradeep_catering_degchis.webp"
       ],
       "specs": [
         {
@@ -4319,7 +4319,7 @@
       "title": "Cookware & Kitchen Appliances",
       "subtitle": "The Heart of Every Indian Kitchen",
       "details": "Pressure cookers, cooktops, electric kettles, grills, coffee makers, and smart kitchen appliances by Prestige built for lasting performance and energy efficiency.",
-      "image": "/images/prestige_commercial_cookware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/prestige_commercial_cookware.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Prestige"
@@ -4358,7 +4358,7 @@
         ]
       },
       "galleryImages": [
-        "/images/prestige_commercial_cookware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/prestige_commercial_cookware.webp"
       ],
       "specs": [
         {
@@ -4379,7 +4379,7 @@
       "title": "Professional Knives & Prep Blades",
       "subtitle": "A Cut Above The Rest — Make Every Chop Effortless",
       "details": "Hardened and tempered high-grade rust-resistant stainless steel chef knives, choppers, slicers, and ergonomic prep blades by Rena.",
-      "image": "/images/rena_commercial_knives.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/rena_commercial_knives.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Rena"
@@ -4413,7 +4413,7 @@
         ]
       },
       "galleryImages": [
-        "/images/rena_commercial_knives.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/rena_commercial_knives.webp"
       ],
       "specs": [
         {
@@ -4438,7 +4438,7 @@
       "title": "Commercial Kitchenware",
       "subtitle": "Cook. Serve. Store. In Style",
       "details": "Commercial-grade stainless steel triply cookware, multi kadais, insulated carriers, and canisters crafted by Rudra Kitchen World for continuous heavy service.",
-      "image": "/images/rudra_commercial_kitchenware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/rudra_commercial_kitchenware.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Rudra"
@@ -4471,7 +4471,7 @@
         ]
       },
       "galleryImages": [
-        "/images/rudra_commercial_kitchenware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/rudra_commercial_kitchenware.webp"
       ],
       "specs": [
         {
@@ -4496,7 +4496,7 @@
       "title": "Commercial Mixers & Blenders",
       "subtitle": "Power. Performance. Perfection",
       "details": "Heavy-duty juicers, mixer grinders, hand blenders, and commercial kitchen appliances renowned for Sujata reliability and performance.",
-      "image": "/images/commercial_mixers_blenders.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_mixers_blenders.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Sujata"
@@ -4525,7 +4525,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_mixers_blenders.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_mixers_blenders.webp"
       ],
       "specs": [
         {
@@ -4546,7 +4546,7 @@
       "title": "Commercial Cookware & GN Pans",
       "subtitle": "Back-of-House & Front-of-House HoReCa Cookware Partner",
       "details": "Heavy-duty commercial non-stick frying pans, cook pots, GN pans, chafing dishes, and buffet solutions by Zanuff-Corvus for hotels and caterers.",
-      "image": "/images/zanuff_corvus_cookware.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/zanuff_corvus_cookware.webp",
       "category": "Kitchen Utensils",
       "brands": [
         "Zanuff Corvus"
@@ -4585,7 +4585,7 @@
         ]
       },
       "galleryImages": [
-        "/images/zanuff_corvus_cookware.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/zanuff_corvus_cookware.webp"
       ],
       "specs": [
         {
@@ -4610,7 +4610,7 @@
       "title": "Housekeeping Trolleys",
       "subtitle": "Store Safe. Serve Smart. Stay Ready.",
       "details": "Commercial hospitality carts and trolleys built for food preparation, serving, bussing, and housekeeping transport.",
-      "image": "/images/housekeeping_service_cart.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_service_cart.webp",
       "category": "House Keeping",
       "brands": [
         "Nilkamal"
@@ -4643,7 +4643,7 @@
         ]
       },
       "galleryImages": [
-        "/images/housekeeping_service_cart.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_service_cart.webp"
       ],
       "specs": [
         {
@@ -4668,7 +4668,7 @@
       "title": "Utility Bins & Segregation",
       "subtitle": "Your Cleaning & Hygiene Partner",
       "details": "Quality cleaning and hygiene products catering to housekeeping teams, facility managers, hotels, hospitals, and offices.",
-      "image": "/images/housekeeping_conta_bins.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_conta_bins.webp",
       "category": "House Keeping",
       "brands": [
         "Conta"
@@ -4696,7 +4696,7 @@
         ]
       },
       "galleryImages": [
-        "/images/housekeeping_conta_bins.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_conta_bins.webp"
       ],
       "specs": [
         {
@@ -4721,7 +4721,7 @@
       "title": "Facility Hygiene & Air Fresheners",
       "subtitle": "Complete Hygiene & Freshness with Dabur Home Care",
       "details": "Effective germ protection and long-lasting fragrances to keep homes, offices, and institutional facilities clean, safe, and welcoming.",
-      "image": "/images/dabur.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dabur.webp",
       "category": "House Keeping",
       "brands": [
         "Dabur"
@@ -4743,7 +4743,7 @@
         ]
       },
       "galleryImages": [
-        "/images/dabur.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dabur.webp"
       ],
       "specs": [
         {
@@ -4764,7 +4764,7 @@
       "title": "Buckets, Basins, Bins & Utility Ware",
       "subtitle": "Strength in Every Shape",
       "details": "Durable, virgin-grade buckets, basins, bins, cloth hangers, crates, and utility essentials with practical, ergonomic designs built for daily commercial use.",
-      "image": "/images/housekeeping_familyplastic_utility.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_familyplastic_utility.webp",
       "category": "House Keeping",
       "brands": [
         "Family Plastic"
@@ -4801,7 +4801,7 @@
         ]
       },
       "galleryImages": [
-        "/images/housekeeping_familyplastic_utility.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_familyplastic_utility.webp"
       ],
       "specs": [
         {
@@ -4826,7 +4826,7 @@
       "title": "Professional Cleaning Tools",
       "subtitle": "Built To Clean, Made To Last.",
       "details": "Innovative brooms, mops, brushes, wipers, and cleaning tools designed to save time and effort across daily housekeeping.",
-      "image": "/images/housekeeping_gala_tools.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_gala_tools.webp",
       "category": "House Keeping",
       "brands": [
         "Gala"
@@ -4855,7 +4855,7 @@
         ]
       },
       "galleryImages": [
-        "/images/housekeeping_gala_tools.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_gala_tools.webp"
       ],
       "specs": [
         {
@@ -4876,7 +4876,7 @@
       "title": "Commercial Pest & Insect Solutions",
       "subtitle": "Kill Pests, Kill Diseases — Protection That Never Misses.",
       "details": "Instant, dependable pest control across mosquito, cockroach, crawling insect, and rodent solutions for cleaner, safer spaces.",
-      "image": "/images/pest_control_and_pesticides.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/pest_control_and_pesticides.webp",
       "category": "House Keeping",
       "brands": [
         "Hit"
@@ -4897,7 +4897,7 @@
         ]
       },
       "galleryImages": [
-        "/images/pest_control_and_pesticides.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/pest_control_and_pesticides.webp"
       ],
       "specs": [
         {
@@ -4918,7 +4918,7 @@
       "title": "Professional Paper Products & Dispensers",
       "subtitle": "Better Care For A Better World.",
       "details": "Touch-free dispenser systems paired with high-absorbency paper and wiping technologies to elevate washroom and facility hygiene.",
-      "image": "/images/paper_products_dispensers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/paper_products_dispensers.webp",
       "category": "House Keeping",
       "brands": [
         "Kimberly"
@@ -4942,7 +4942,7 @@
         ]
       },
       "galleryImages": [
-        "/images/paper_products_dispensers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/paper_products_dispensers.webp"
       ],
       "specs": [
         {
@@ -4967,7 +4967,7 @@
       "title": "Commercial Tissues & Dispensers",
       "subtitle": "Real Comfort. Real Hygiene",
       "details": "Premium facial tissues, toilet rolls, kitchen towels, hand towels, and value-added tissue products for hospitality and institutions.",
-      "image": "/images/commercial_tissues_dispensers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_tissues_dispensers.webp",
       "category": "House Keeping",
       "brands": [
         "Premier"
@@ -4992,7 +4992,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_tissues_dispensers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_tissues_dispensers.webp"
       ],
       "specs": [
         {
@@ -5017,7 +5017,7 @@
       "title": "Tissues & Dispensers",
       "subtitle": "Strength you can feel, softness you’ll love",
       "details": "High-performance tissue paper, food packaging, and washroom hygiene products made from 100% virgin fibre for high-traffic venues.",
-      "image": "/images/fresh_n_fine_tissues_and_dispensers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/fresh_n_fine_tissues_and_dispensers.webp",
       "category": "House Keeping",
       "brands": [
         "Fresh N Fine"
@@ -5045,7 +5045,7 @@
         ]
       },
       "galleryImages": [
-        "/images/fresh_n_fine_tissues_and_dispensers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/fresh_n_fine_tissues_and_dispensers.webp"
       ],
       "specs": [
         {
@@ -5070,7 +5070,7 @@
       "title": "Professional Infection Control & Disinfection",
       "subtitle": "Protect, Heal And Nurture.",
       "details": "Trusted germ-protection, disinfection, and surface hygiene brands supporting cleaner, healthier hospitality and institutional spaces.",
-      "image": "/images/reckitt.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/reckitt.webp",
       "category": "House Keeping",
       "brands": [
         "Reckitt"
@@ -5097,7 +5097,7 @@
         ]
       },
       "galleryImages": [
-        "/images/reckitt.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/reckitt.webp"
       ],
       "specs": [
         {
@@ -5118,7 +5118,7 @@
       "title": "Commercial Floor Machines & Tools",
       "subtitle": "The Complete Cleaning Solutions",
       "details": "World-class janitorial equipment and floor care machines engineered for maximum productivity, durability, and return on investment.",
-      "image": "/images/roots_floor_machines.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/roots_floor_machines.webp",
       "category": "House Keeping",
       "brands": [
         "Roots"
@@ -5153,7 +5153,7 @@
         ]
       },
       "galleryImages": [
-        "/images/roots_floor_machines.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/roots_floor_machines.webp"
       ],
       "specs": [
         {
@@ -5178,7 +5178,7 @@
       "title": "Executive Filing & Presentation Accessories",
       "subtitle": "Smart Filing. Sharp Impressions.",
       "details": "Skylark Industries supplies executive filing solutions, hospitality presentation accessories, and display products built for modern offices, institutions, hotels, and restaurants.",
-      "image": "/images/housekeeping_skylark_filing.jpg",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_skylark_filing.webp",
       "category": "House Keeping",
       "brands": [
         "Skylark"
@@ -5204,7 +5204,7 @@
         ]
       },
       "galleryImages": [
-        "/images/housekeeping_skylark_filing.jpg"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/housekeeping_skylark_filing.webp"
       ],
       "specs": [
         {
@@ -5229,7 +5229,7 @@
       "title": "Professional Cleaning Concentrates",
       "subtitle": "Building a safer & healthier world through sustainable innovation…",
       "details": "Biological, enzyme-based, and plant-derived eco-friendly cleaning lines for commercial kitchens, hospitality, healthcare, and facility management across India.",
-      "image": "/images/chemicals_diversey.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chemicals_diversey.webp",
       "category": "Cleaning Chemicals",
       "brands": [
         "Diversey"
@@ -5258,7 +5258,7 @@
         ]
       },
       "galleryImages": [
-        "/images/chemicals_diversey.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chemicals_diversey.webp"
       ],
       "specs": [
         {
@@ -5287,7 +5287,7 @@
       "title": "Commercial Hygiene Chemicals",
       "subtitle": "Provide Innovative Solutions, to satisfy Customer needs…",
       "details": "Commercial housekeeping, healthcare infection-control, and industrial cleaning solutions, offering a budget-friendly domestic alternative to multinational brands.",
-      "image": "/images/chemicals_sac.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chemicals_sac.webp",
       "category": "Cleaning Chemicals",
       "brands": [
         "SAC"
@@ -5324,7 +5324,7 @@
         ]
       },
       "galleryImages": [
-        "/images/chemicals_sac.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chemicals_sac.webp"
       ],
       "specs": [
         {
@@ -5349,7 +5349,7 @@
       "title": "Eco-Enzyme & Kitchen Hygiene Concentrates",
       "subtitle": "Creating Culture for Greener Environment...",
       "details": "100% enzyme-based, eco-safe range of housekeeping products that deliver high performance without toxic residues — ideal for homes, offices, and hospitality sectors.",
-      "image": "/images/chemicals_biotic.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chemicals_biotic.webp",
       "category": "Cleaning Chemicals",
       "brands": [
         "Biotic"
@@ -5381,7 +5381,7 @@
         ]
       },
       "galleryImages": [
-        "/images/chemicals_biotic.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chemicals_biotic.webp"
       ],
       "specs": [
         {
@@ -5406,7 +5406,7 @@
       "title": "Commercial Gas Ranges",
       "subtitle": "",
       "details": "commercial gas ranges is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/gas_range.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/gas_range.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5420,7 +5420,7 @@
         ]
       },
       "galleryImages": [
-        "/images/gas_range.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/gas_range.webp"
       ],
       "specs": [
         {
@@ -5469,7 +5469,7 @@
       "title": "Induction Cookers",
       "subtitle": "",
       "details": "induction cookers is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_induction_cookers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_induction_cookers.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5482,7 +5482,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_induction_cookers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_induction_cookers.webp"
       ],
       "specs": [
         {
@@ -5523,7 +5523,7 @@
       "title": "Dosa Plate / Dosa Tawa",
       "subtitle": "",
       "details": "A heavy cast-iron dosa plate built for even heat and crisp, golden dosas in commercial kitchens.",
-      "image": "/images/commercial_dosa_plates.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_dosa_plates.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5537,7 +5537,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_dosa_plates.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_dosa_plates.webp"
       ],
       "specs": [
         {
@@ -5582,7 +5582,7 @@
       "title": "Griddles",
       "subtitle": "",
       "details": "griddles is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/griddles.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/griddles.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5594,7 +5594,7 @@
         ]
       },
       "galleryImages": [
-        "/images/griddles.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/griddles.webp"
       ],
       "specs": [
         {
@@ -5635,7 +5635,7 @@
       "title": "Commercial Refrigerators",
       "subtitle": "",
       "details": "commercial refrigerators is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_refrigeration_units.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_refrigeration_units.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5649,7 +5649,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_refrigeration_units.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_refrigeration_units.webp"
       ],
       "specs": [
         {
@@ -5698,7 +5698,7 @@
       "title": "Deep Freezers",
       "subtitle": "",
       "details": "deep freezers is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/deep_freezer.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/deep_freezer.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5712,7 +5712,7 @@
         ]
       },
       "galleryImages": [
-        "/images/deep_freezer.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/deep_freezer.webp"
       ],
       "specs": [
         {
@@ -5761,7 +5761,7 @@
       "title": "Undercounter Chillers",
       "subtitle": "",
       "details": "undercounter chillers is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/undercounter_chillers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/undercounter_chillers.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5774,7 +5774,7 @@
         ]
       },
       "galleryImages": [
-        "/images/undercounter_chillers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/undercounter_chillers.webp"
       ],
       "specs": [
         {
@@ -5819,7 +5819,7 @@
       "title": "Display Counters",
       "subtitle": "",
       "details": "display counters is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/display_counter.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/display_counter.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5833,7 +5833,7 @@
         ]
       },
       "galleryImages": [
-        "/images/display_counter.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/display_counter.webp"
       ],
       "specs": [
         {
@@ -5882,7 +5882,7 @@
       "title": "Shawarma Machine",
       "subtitle": "",
       "details": "shawarma machine is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_shawarma_machine_v2.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_shawarma_machine_v2.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5895,7 +5895,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_shawarma_machine_v2.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_shawarma_machine_v2.webp"
       ],
       "specs": [
         {
@@ -5924,7 +5924,7 @@
       "title": "Chicken Grill Machine",
       "subtitle": "",
       "details": "chicken grill machine is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/chicken_grill_machine.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chicken_grill_machine.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -5938,7 +5938,7 @@
         ]
       },
       "galleryImages": [
-        "/images/chicken_grill_machine.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/chicken_grill_machine.webp"
       ],
       "specs": [
         {
@@ -5987,7 +5987,7 @@
       "title": "Dough Kneader",
       "subtitle": "",
       "details": "dough kneader is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/dough_kneader.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dough_kneader.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6001,7 +6001,7 @@
         ]
       },
       "galleryImages": [
-        "/images/dough_kneader.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dough_kneader.webp"
       ],
       "specs": [
         {
@@ -6050,14 +6050,14 @@
       "title": "Vegetable Cutter",
       "subtitle": "",
       "details": "vegetable cutter is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_vegetable_cutter.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_vegetable_cutter.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
       "factors": [],
       "detail": null,
       "galleryImages": [
-        "/images/commercial_vegetable_cutter.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_vegetable_cutter.webp"
       ],
       "specs": [
         {
@@ -6098,7 +6098,7 @@
       "title": "Pulverizer",
       "subtitle": "",
       "details": "pulverizer is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_pulverizer.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_pulverizer.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6111,7 +6111,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_pulverizer.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_pulverizer.webp"
       ],
       "specs": [
         {
@@ -6152,7 +6152,7 @@
       "title": "Meat Mincer",
       "subtitle": "",
       "details": "meat mincer is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_meat_mincer_v2.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_meat_mincer_v2.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6165,7 +6165,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_meat_mincer_v2.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_meat_mincer_v2.webp"
       ],
       "specs": [
         {
@@ -6206,7 +6206,7 @@
       "title": "Planetary Mixer",
       "subtitle": "",
       "details": "planetary mixer is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_planetary_mixer_v2.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_planetary_mixer_v2.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6219,7 +6219,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_planetary_mixer_v2.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_planetary_mixer_v2.webp"
       ],
       "specs": [
         {
@@ -6264,7 +6264,7 @@
       "title": "Deck Oven",
       "subtitle": "",
       "details": "deck oven is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/deck_oven.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/deck_oven.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6278,7 +6278,7 @@
         ]
       },
       "galleryImages": [
-        "/images/deck_oven.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/deck_oven.webp"
       ],
       "specs": [
         {
@@ -6327,7 +6327,7 @@
       "title": "Convection Oven",
       "subtitle": "",
       "details": "convection oven is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/convection_oven.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/convection_oven.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6341,7 +6341,7 @@
         ]
       },
       "galleryImages": [
-        "/images/convection_oven.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/convection_oven.webp"
       ],
       "specs": [
         {
@@ -6390,7 +6390,7 @@
       "title": "Pizza Oven",
       "subtitle": "",
       "details": "pizza oven is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_pizza_oven_v2.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_pizza_oven_v2.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6403,7 +6403,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_pizza_oven_v2.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_pizza_oven_v2.webp"
       ],
       "specs": [
         {
@@ -6444,7 +6444,7 @@
       "title": "Dishwasher",
       "subtitle": "",
       "details": "dishwasher is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/dishwasher.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dishwasher.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6458,7 +6458,7 @@
         ]
       },
       "galleryImages": [
-        "/images/dishwasher.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/dishwasher.webp"
       ],
       "specs": [
         {
@@ -6507,7 +6507,7 @@
       "title": "Water Cooler",
       "subtitle": "",
       "details": "water cooler is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_water_cooler_v2.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_water_cooler_v2.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6520,7 +6520,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_water_cooler_v2.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_water_cooler_v2.webp"
       ],
       "specs": [
         {
@@ -6565,7 +6565,7 @@
       "title": "Ice Cube Machine",
       "subtitle": "",
       "details": "ice cube machine is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_ice_cube_machine.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_ice_cube_machine.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6577,7 +6577,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_ice_cube_machine.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_ice_cube_machine.webp"
       ],
       "specs": [
         {
@@ -6618,7 +6618,7 @@
       "title": "Industrial Hood",
       "subtitle": "",
       "details": "industrial hood is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/industrial_hood.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/industrial_hood.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6630,7 +6630,7 @@
         ]
       },
       "galleryImages": [
-        "/images/industrial_hood.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/industrial_hood.webp"
       ],
       "specs": [
         {
@@ -6671,7 +6671,7 @@
       "title": "Fresh Air & Exhaust Systems",
       "subtitle": "",
       "details": "fresh air and exhaust systems is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/commercial_exhaust_hood.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_exhaust_hood.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6683,7 +6683,7 @@
         ]
       },
       "galleryImages": [
-        "/images/commercial_exhaust_hood.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/commercial_exhaust_hood.webp"
       ],
       "specs": [
         {
@@ -6724,7 +6724,7 @@
       "title": "SS Tables & Sinks",
       "subtitle": "",
       "details": "ss tables and sinks is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/KitchenEquipment.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/KitchenEquipment.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6737,7 +6737,7 @@
         ]
       },
       "galleryImages": [
-        "/images/KitchenEquipment.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/KitchenEquipment.webp"
       ],
       "specs": [
         {
@@ -6778,7 +6778,7 @@
       "title": "Fryers",
       "subtitle": "",
       "details": "fryers is equipment used to support food preparation, storage, cooking, or ventilation in commercial kitchens.",
-      "image": "/images/fryers.webp",
+      "image": "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/fryers.webp",
       "category": "Kitchen Equipments",
       "brands": [],
       "industries": [],
@@ -6790,7 +6790,7 @@
         ]
       },
       "galleryImages": [
-        "/images/fryers.webp"
+        "https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/fryers.webp"
       ],
       "specs": [
         {

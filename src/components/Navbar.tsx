@@ -81,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-label="Care4 Associates Home"
         >
           <img 
-            src="/images/care4_logo.webp" 
+            src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/care4_logo.webp" 
             alt="Care4 Associates" 
             className="navbar-logo-img"
           />

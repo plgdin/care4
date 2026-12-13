@@ -78,7 +78,7 @@ export function ProductsView({ content, update, notify }: ProductsViewProps) {
         title: 'New product',
         subtitle: '',
         details: '',
-        image: '/images/product_catalog_hero_bright.webp',
+        image: 'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/product_catalog_hero_bright.webp',
         category: fallbackCategory,
         brands: fallbackIsBrandFree || !defaultBrand ? [] : [defaultBrand],
         industries: [],

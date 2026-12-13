@@ -120,7 +120,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return sendJson(res, 200, {
       url: publicData.publicUrl,
       pathname,
-      optimized: false,
+      optimized: kind.extension === 'webp' && req.query.optimized === '1',
       size: buffer.length
     });
   } catch (error) {
