@@ -62,7 +62,7 @@ function enhanceResponse(res: ServerResponse) {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     react(),
     {
@@ -136,10 +136,21 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      input: {
-        main: resolve(process.cwd(), 'index.html'),
-        admin: resolve(process.cwd(), 'admin.html')
-      }
+      input: isSsrBuild
+        ? undefined
+        : {
+            main: resolve(process.cwd(), 'index.html'),
+            admin: resolve(process.cwd(), 'admin.html')
+          },
+      output: isSsrBuild
+        ? undefined
+        : {
+            manualChunks: {
+              'vendor-react': ['react', 'react-dom'],
+              'vendor-lucide': ['lucide-react'],
+              'vendor-motion': ['motion']
+            }
+          }
     }
   }
-});
+}));

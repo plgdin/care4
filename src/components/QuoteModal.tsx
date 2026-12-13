@@ -573,11 +573,34 @@ ${formData.message || 'General catalog quotation'}`
           text-decoration: underline;
         }
         @media (max-width: 600px) {
+          .modal-backdrop {
+            padding: 12px;
+          }
           .modal-container {
-            padding: 24px;
+            padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+            max-height: 92vh;
+            max-height: 92dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+          }
+          .modal-close-btn {
+            width: 44px;
+            height: 44px;
+            top: 8px;
+            right: 8px;
           }
           .form-grid {
             grid-template-columns: 1fr;
+          }
+          /* 16px prevents iOS Safari from auto-zooming on input focus */
+          .form-group input,
+          .form-group select,
+          .form-group textarea {
+            font-size: 16px;
+            min-height: 44px;
+          }
+          .btn-modal-submit {
+            min-height: 48px;
           }
         }
       `}</style>

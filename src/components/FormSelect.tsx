@@ -216,6 +216,16 @@ const FormSelect: React.FC<FormSelectProps> = ({ value, onChange, options, id, a
           color: #02348d;
           flex-shrink: 0;
         }
+        @media (max-width: 768px) {
+          .form-select-btn {
+            min-height: 44px;
+            font-size: 16px;
+          }
+          .form-select-option {
+            min-height: 42px;
+            font-size: 15px;
+          }
+        }
       `}</style>
     </div>
   );

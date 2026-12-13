@@ -262,7 +262,7 @@ const OriginButton = React.forwardRef<HTMLButtonElement, OriginButtonProps>(
         }}
         onPointerEnter={(event) => {
           onPointerEnter?.(event);
-          if (isDisabled || event.defaultPrevented) return;
+          if (isDisabled || event.defaultPrevented || event.pointerType === "touch") return;
           updateOriginFromPointer(event);
           setHovered(true);
         }}

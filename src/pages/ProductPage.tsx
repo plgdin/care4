@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import {
   Search,
   X,
@@ -31,9 +31,14 @@ import {
   findBrochure,
   productCopyFor
 } from '../data/siteData';
-import { ProductDetailModal } from '../components/ProductDetailModal';
-import { CatalogueViewerModal } from '../components/CatalogueViewerModal';
 import '../styles/product-page.css';
+
+const ProductDetailModal = lazy(() =>
+  import('../components/ProductDetailModal').then(m => ({ default: m.ProductDetailModal }))
+);
+const CatalogueViewerModal = lazy(() =>
+  import('../components/CatalogueViewerModal').then(m => ({ default: m.CatalogueViewerModal }))
+);
 
 
 // Category Icon Mapping
@@ -610,6 +615,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/product_catalog_hero_bright.webp"
                 alt="Hospitality Tableware & Equipment Collection"
                 className="product-hero-img"
+                decoding="async"
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
               />
               <div className="product-hero-img-gradient" />
             </div>
@@ -840,6 +847,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     alt={product.title}
                     className="lb-card-img"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div className="lb-card-cat-badge">
                     <CategoryIcon category={product.category} size={13} />
@@ -899,21 +907,29 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       </main>
 
       {/* ==================== 5. PRODUCT DETAIL MODAL ==================== */}
-      <ProductDetailModal
-        product={selectedDetailProduct}
-        activeCategory={activeCategory}
-        onClose={() => setSelectedDetailProduct(null)}
-        onInquire={(prodName) => {
-          setSelectedDetailProduct(null);
-          onOpenQuote(prodName);
-        }}
-      />
-      <CatalogueViewerModal
-        isOpen={brandCatalogueOpen && Boolean(brandCatalogueUrl)}
-        url={brandCatalogueUrl}
-        title={selectedBrand ? `${selectedBrand} — Product Catalogue` : 'Product Catalogue'}
-        onClose={() => setBrandCatalogueOpen(false)}
-      />
+      {selectedDetailProduct && (
+        <Suspense fallback={null}>
+          <ProductDetailModal
+            product={selectedDetailProduct}
+            activeCategory={activeCategory}
+            onClose={() => setSelectedDetailProduct(null)}
+            onInquire={(prodName) => {
+              setSelectedDetailProduct(null);
+              onOpenQuote(prodName);
+            }}
+          />
+        </Suspense>
+      )}
+      {brandCatalogueOpen && Boolean(brandCatalogueUrl) && (
+        <Suspense fallback={null}>
+          <CatalogueViewerModal
+            isOpen={brandCatalogueOpen && Boolean(brandCatalogueUrl)}
+            url={brandCatalogueUrl}
+            title={selectedBrand ? `${selectedBrand} — Product Catalogue` : 'Product Catalogue'}
+            onClose={() => setBrandCatalogueOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

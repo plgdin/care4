@@ -132,6 +132,7 @@ export const Hero: React.FC<HeroProps> = ({
                 src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_hotel_lg.webp" 
                 alt="Hotels" 
                 className="industry-icon-img" 
+                decoding="async"
               />
               <span className="industry-label">Hotels</span>
             </div>
@@ -140,6 +141,7 @@ export const Hero: React.FC<HeroProps> = ({
                 src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_restaurant_lg.webp" 
                 alt="Restaurants & Cafes" 
                 className="industry-icon-img" 
+                decoding="async"
               />
               <span className="industry-label">Restaurants &amp; Cafes</span>
             </div>
@@ -148,6 +150,7 @@ export const Hero: React.FC<HeroProps> = ({
                 src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_catering_lg.webp" 
                 alt="Catering" 
                 className="industry-icon-img" 
+                decoding="async"
               />
               <span className="industry-label">Catering</span>
             </div>

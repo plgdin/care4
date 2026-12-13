@@ -301,6 +301,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         }
         .mobile-menu-btn {
           display: none;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          border-radius: 10px;
           color: var(--color-navy-dark);
         }
         .mobile-drawer {
@@ -308,21 +313,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           top: 84px;
           left: 0;
           right: 0;
-          background: #ffffff;
-          padding: 24px;
+          background: #f0f4f9;
+          padding: 16px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+          max-height: calc(100dvh - 84px);
+          overflow-y: auto;
           display: flex;
           flex-direction: column;
-          gap: 18px;
+          gap: 8px;
           box-shadow: var(--shadow-dropdown);
           border-bottom: 1px solid rgba(2, 52, 141, 0.1);
         }
         .mobile-nav-link {
-          display: block;
+          display: flex;
+          align-items: center;
+          min-height: 44px;
           text-align: left;
-          font-size: 18px;
+          font-size: 17px;
           font-weight: 600;
           color: var(--color-navy-dark);
-          padding: 8px 0;
+          padding: 10px 4px;
+          border-bottom: 1px solid rgba(2, 52, 141, 0.06);
           text-decoration: none;
         }
         .mobile-nav-link.active {
@@ -330,17 +340,21 @@ export const Navbar: React.FC<NavbarProps> = ({
         }
         .mobile-quote-btn {
           text-align: center;
-          margin-top: 8px;
+          margin-top: 10px;
+          min-height: 48px;
         }
         @media (max-width: 900px) {
           .navbar-container {
-            padding: 0 20px;
+            padding: 0 16px;
+          }
+          .navbar-logo-img {
+            height: 54px;
           }
           .navbar-nav-desktop {
             display: none;
           }
           .mobile-menu-btn {
-            display: block;
+            display: inline-flex;
           }
         }
       `}</style>

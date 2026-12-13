@@ -1,13 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { QuoteModal } from './components/QuoteModal';
-import { ContactModal } from './components/ContactModal';
 import { HomePage } from './pages/HomePage';
 import { ProductPage } from './pages/ProductPage';
 import { AboutPage } from './pages/AboutPage';
 import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+
+const QuoteModal = lazy(() =>
+  import('./components/QuoteModal').then(m => ({ default: m.QuoteModal }))
+);
+const ContactModal = lazy(() =>
+  import('./components/ContactModal').then(m => ({ default: m.ContactModal }))
+);
 
 const SITE_ORIGIN = 'https://care4associates.com';
 const PAGE_METADATA = {
@@ -268,16 +273,24 @@ export const App: React.FC<AppProps> = ({ initialTab }) => {
         onOpenContact={handleOpenContact}
       />
 
-      <QuoteModal 
-        isOpen={quoteModalOpen} 
-        onClose={() => setQuoteModalOpen(false)} 
-        initialProduct={selectedQuoteProduct}
-      />
+      {quoteModalOpen && (
+        <Suspense fallback={null}>
+          <QuoteModal
+            isOpen={quoteModalOpen}
+            onClose={() => setQuoteModalOpen(false)}
+            initialProduct={selectedQuoteProduct}
+          />
+        </Suspense>
+      )}
 
-      <ContactModal 
-        isOpen={contactModalOpen} 
-        onClose={() => setContactModalOpen(false)} 
-      />
+      {contactModalOpen && (
+        <Suspense fallback={null}>
+          <ContactModal
+            isOpen={contactModalOpen}
+            onClose={() => setContactModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

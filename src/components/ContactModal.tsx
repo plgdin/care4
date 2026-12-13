@@ -580,6 +580,7 @@ ${formData.message || 'General hospitality inquiry'}`
           width: 100%;
           max-width: 1120px;
           max-height: 92vh;
+          max-height: 92dvh;
           position: relative;
           box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
           display: flex;
@@ -1090,11 +1091,33 @@ ${formData.message || 'General hospitality inquiry'}`
 
         /* Mobile responsiveness */
         @media (max-width: 768px) {
+          .contact-modal-backdrop {
+            padding: 12px;
+          }
+          .contact-modal-close-btn {
+            width: 44px;
+            height: 44px;
+            top: 8px;
+            right: 8px;
+          }
           .contact-modal-scrollable {
-            padding: 28px 20px 32px;
+            padding: 24px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+            -webkit-overflow-scrolling: touch;
           }
           .form-two-col-grid {
             grid-template-columns: 1fr;
+          }
+          /* 16px prevents iOS Safari from auto-zooming on input focus */
+          .form-field-group input,
+          .form-field-group select,
+          .form-field-group textarea {
+            font-size: 16px;
+            min-height: 44px;
+          }
+          .btn-modal-submit {
+            width: 100%;
+            justify-content: center;
+            min-height: 48px;
           }
           .contact-modal-info-section {
             grid-template-columns: 1fr;
@@ -1105,6 +1128,17 @@ ${formData.message || 'General hospitality inquiry'}`
           }
           .modal-map-embed iframe {
             height: 220px;
+          }
+        }
+        @media (max-width: 640px) {
+          .contact-modal-backdrop {
+            padding: 0;
+          }
+          .contact-modal-dialog {
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100dvh;
+            border-radius: 0;
           }
         }
       `}</style>

@@ -31,7 +31,9 @@ export const BrandsSection: React.FC<BrandsSectionProps> = ({ onViewAllBrands })
               <div className="brands-row">
                 {row.map((brand, i) => (
                   <React.Fragment key={brand.name}>
-                    <div className="brand-logo-cell">
+                    <div
+                      className={`brand-logo-cell${row.length % 2 === 1 && i === row.length - 1 ? ' is-row-odd-last' : ''}`}
+                    >
                       <img
                         src={brand.logo}
                         alt={brand.name}
@@ -190,11 +192,18 @@ export const BrandsSection: React.FC<BrandsSectionProps> = ({ onViewAllBrands })
           }
         }
         @media (max-width: 600px) {
+          .brands-section {
+            padding: 60px 0;
+          }
           .brands-container {
             padding: 0 20px;
           }
           .brands-row {
             grid-template-columns: repeat(2, 1fr);
+          }
+          .brand-logo-cell.is-row-odd-last {
+            grid-column: 1 / -1;
+            border-right: none;
           }
           .brands-title {
             font-size: 28px;

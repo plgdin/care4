@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense, lazy } from 'react';
 import {
   X,
   FileText,
@@ -17,7 +17,10 @@ import {
 } from '../data/siteData';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 import { OriginButton } from './ui/origin-button';
-import { CatalogueViewerModal } from './CatalogueViewerModal';
+
+const CatalogueViewerModal = lazy(() =>
+  import('./CatalogueViewerModal').then(m => ({ default: m.CatalogueViewerModal }))
+);
 
 interface ProductDetailModalProps {
   product: ProductCatalogCard | null;
@@ -338,12 +341,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         </div>
       </div>
 
-      <CatalogueViewerModal
-        isOpen={catalogueOpen}
-        url={brochure}
-        title={`${product.brands[0] || product.title} — Product Catalogue`}
-        onClose={() => setCatalogueOpen(false)}
-      />
+      {catalogueOpen && Boolean(brochure) && (
+        <Suspense fallback={null}>
+          <CatalogueViewerModal
+            isOpen={catalogueOpen}
+            url={brochure}
+            title={`${product.brands[0] || product.title} — Product Catalogue`}
+            onClose={() => setCatalogueOpen(false)}
+          />
+        </Suspense>
+      )}
 
       <style>{`
         .pdm-backdrop {
@@ -370,6 +377,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           width: 96vw;
           max-width: 1360px;
           max-height: 92vh;
+          max-height: 92dvh;
           display: flex;
           flex-direction: column;
           box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -887,15 +895,30 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         }
 
         @media (max-width: 860px) {
+          .pdm-backdrop {
+            padding: 12px;
+          }
+
           .pdm-dialog {
-            max-height: 96vh;
+            max-height: 94vh;
+            max-height: 94dvh;
             width: 100%;
+          }
+
+          .pdm-header {
+            padding: 12px 16px;
+          }
+
+          .pdm-close-btn {
+            width: 44px;
+            height: 44px;
           }
 
           .pdm-body {
             grid-template-columns: 1fr;
             gap: 20px;
             padding: 18px;
+            -webkit-overflow-scrolling: touch;
           }
 
           .pdm-left-col {
@@ -903,7 +926,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           }
 
           .pdm-main-img-card {
-            height: 280px;
+            height: 250px;
             min-height: unset;
             flex: initial;
           }
@@ -918,20 +941,49 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
           .pdm-footer {
             flex-direction: column;
-            gap: 12px;
-            padding: 14px 18px;
+            gap: 10px;
+            padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
           }
 
           .pdm-footer-left,
           .pdm-footer-right {
             width: 100%;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+          }
+
+          .pdm-btn-catalog,
+          .pdm-btn-viewpdf,
+          .pdm-btn-quote {
+            min-height: 44px;
+            justify-content: center;
           }
 
           .pdm-btn-viewpdf,
           .pdm-btn-quote {
             flex: 1;
-            justify-content: center;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .pdm-backdrop {
+            padding: 0;
+          }
+
+          .pdm-dialog {
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100dvh;
+            border-radius: 0;
+          }
+
+          .pdm-title {
+            font-size: 24px;
+          }
+
+          .pdm-btn-catalog {
+            flex: 1 1 100%;
           }
         }
       `}</style>
