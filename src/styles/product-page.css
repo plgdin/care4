@@ -1454,18 +1454,43 @@
    7. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1024px) {
+  .product-hero-section {
+    padding: 48px 0 0 0;
+  }
   .product-hero-container {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 28px;
     padding: 0 32px;
+    margin-bottom: 32px;
+  }
+  .product-hero-title {
+    font-size: 52px;
+  }
+  .product-hero-desc {
+    font-size: 18px;
+    text-align: left;
   }
   .product-hero-image-card {
     max-width: 100%;
     margin-left: 0;
-    height: 300px;
+    height: 280px;
   }
   .product-hero-tabs-container {
     padding: 0 32px;
+  }
+  .lookbook-subnav-inner {
+    padding: 0 32px;
+  }
+  .lookbook-search-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .lookbook-search-input-wrap {
+    max-width: 100%;
+    flex: 1 1 260px;
+  }
+  .lookbook-content-layout {
+    padding: 36px 32px 24px;
   }
   .dept-editorial-inner {
     grid-template-columns: 1fr;
@@ -1474,36 +1499,37 @@
     min-height: 280px;
   }
   .lookbook-cards-grid {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
 }
 
 @media (max-width: 768px) {
   .product-hero-section {
-    padding: 48px 0 0 0;
+    padding: 36px 0 0 0;
   }
   .product-hero-container {
     padding: 0 20px;
-    gap: 28px;
-    margin-bottom: 32px;
-  }
-  .product-hero-title {
-    font-size: 42px;
-  }
-  .product-hero-bar {
-    width: 220px;
-    margin-bottom: 18px;
-  }
-  .product-hero-desc {
-    font-size: 16px;
+    gap: 22px;
     margin-bottom: 24px;
   }
+  .product-hero-title {
+    font-size: 38px;
+  }
+  .product-hero-bar {
+    width: 180px;
+    margin-bottom: 14px;
+  }
+  .product-hero-desc {
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
   .product-hero-image-card {
-    height: 240px;
+    height: 210px;
   }
   .product-hero-tabs-container {
-    padding: 0 20px;
+    padding: 0 16px;
   }
   .dept-editorial-banner {
     padding: 24px 0;
@@ -1521,28 +1547,32 @@
     grid-template-columns: 1fr;
   }
   .product-hero-tabs-wrap {
-    padding: 4px 0 12px;
+    padding: 4px 0 10px;
   }
   .classification-tab-btn {
-    padding: 10px 15px;
-    font-size: 13px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    gap: 6px;
+  }
+  .lookbook-subnav-bar {
+    padding: 10px 0;
   }
   .lookbook-subnav-inner {
-    padding: 0 20px;
+    padding: 0 16px;
     flex-direction: column;
     align-items: stretch;
-    gap: 14px;
+    gap: 10px;
   }
   .lookbook-search-toggle-wrap {
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-    gap: 12px;
+    gap: 10px;
   }
   .lookbook-search-controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 8px;
   }
   .lookbook-search-input-wrap {
     width: 100%;
@@ -1555,16 +1585,41 @@
     flex: 1 1 100%;
     min-width: 0;
     width: 100%;
+    padding: 0 10px 0 12px;
+    font-size: 13px;
   }
   .lb-brand-menu {
     left: 0;
     right: 0;
     width: auto;
+    max-height: 60vh;
+    overflow-y: auto;
   }
   .lookbook-content-layout {
-    padding: 36px 20px 24px;
+    padding: 28px 16px 24px;
+  }
+  .lookbook-results-count {
+    font-size: 15px;
   }
   .lookbook-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .lb-card-actions {
+    gap: 8px;
+  }
+  .btn-lb-catalog,
+  .btn-lb-quote {
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .lookbook-search-controls {
+    grid-template-columns: 1fr;
+  }
+  .lb-card-actions {
     grid-template-columns: 1fr;
   }
 }

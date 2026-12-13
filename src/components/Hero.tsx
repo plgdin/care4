@@ -702,29 +702,50 @@ export const Hero: React.FC<HeroProps> = ({
             align-items: stretch;
             height: auto;
             min-height: auto;
+            max-height: none;
             padding-bottom: 0;
           }
           .hero-content-wrapper {
-            padding: 48px 24px 36px 24px;
+            padding: 36px 32px 32px 32px;
             pointer-events: auto;
           }
           .hero-content {
             max-width: 100%;
             transform: none;
           }
+          .hero-headline {
+            font-size: clamp(54px, 7.5vw, 72px);
+          }
           .hero-visual-track {
             position: relative;
             width: 100%;
-            height: 420px;
+            height: 340px;
+          }
+          /* Hide desktop left-side white fade & blur overlays so all 3 stacked panels show */
+          .hero-panel-1-blur,
+          .hero-panel-1-fade {
+            display: none;
           }
           .hero-panel-1 {
             clip-path: polygon(0 0, 36% 0, calc(36% - 40px) 100%, 0 100%);
           }
+          .panel-inner-1 {
+            left: 0;
+            width: 38%;
+          }
           .hero-panel-2 {
             clip-path: polygon(calc(36% + 2px) 0, 68% 0, calc(68% - 40px) 100%, calc(36% - 40px + 2px) 100%);
           }
+          .panel-inner-2 {
+            left: calc(36% - 40px);
+            width: calc(32% + 42px);
+          }
           .hero-panel-3 {
             clip-path: polygon(calc(68% + 2px) 0, 100% 0, 100% 100%, calc(68% - 40px + 2px) 100%);
+          }
+          .panel-inner-3 {
+            left: calc(68% - 40px);
+            width: calc(32% + 42px);
           }
           .hero-divider-0 {
             display: none;
@@ -735,26 +756,52 @@ export const Hero: React.FC<HeroProps> = ({
           .hero-divider-2 {
             clip-path: polygon(68% 0, calc(68% + 2px) 0, calc(68% - 40px + 2px) 100%, calc(68% - 40px) 100%);
           }
+          .panel-vignette-bottom {
+            height: 110px;
+          }
+          .panel-caption {
+            bottom: 18px;
+            max-width: 28%;
+          }
           .caption-1 {
-            left: 18%;
+            left: 17%;
           }
           .caption-2 {
-            left: 50%;
+            left: 49%;
           }
           .caption-3 {
-            left: 84%;
+            left: 82%;
           }
         }
 
         @media (max-width: 640px) {
+          .hero-visual-track {
+            height: 230px;
+          }
+          .hero-content-wrapper {
+            padding: 26px 20px 28px 20px;
+          }
+          .hero-eyebrow {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            margin-bottom: 12px;
+          }
           .hero-headline {
-            font-size: 42px;
+            font-size: clamp(40px, 11vw, 52px);
+            margin-bottom: 14px;
           }
           .hero-subhead {
             font-size: 19px;
+            margin-bottom: 12px;
+          }
+          .hero-body {
+            font-size: 15.5px;
+            line-height: 1.55;
+            margin-bottom: 24px;
           }
           .hero-industries-row {
-            gap: 14px;
+            flex-wrap: wrap;
+            gap: 12px 18px;
           }
           .industry-icon-img {
             width: 30px;
@@ -766,22 +813,28 @@ export const Hero: React.FC<HeroProps> = ({
           .hero-cta-buttons {
             flex-direction: column;
             width: 100%;
+            gap: 12px;
+            margin-bottom: 24px;
           }
           .btn-primary-explore, .btn-secondary-team {
             width: 100%;
             justify-content: center;
+            padding: 14px 22px;
+            font-size: 16px;
           }
-          .hero-visual-track {
-            height: 300px;
+          .panel-caption {
+            bottom: 12px;
           }
           .caption-text-main, .caption-text-sub {
-            font-size: 9.5px;
+            font-size: 8.5px;
+            letter-spacing: 0.06em;
           }
           .caption-line-track {
-            width: 60px;
+            width: 42px;
+            margin-top: 5px;
           }
           .caption-line-active {
-            width: 22px;
+            width: 18px;
           }
         }
       `}</style>
