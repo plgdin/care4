@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, CheckCircle, Send } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { X, CheckCircle, Send, Phone, Mail, Smartphone } from 'lucide-react';
 import { CONTACT_INFO, INDUSTRY_OPTIONS } from '../data/siteData';
 import FormSelect from './FormSelect';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
@@ -19,6 +19,8 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initial
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<InquiryErrors>({});
+  const [mobileTab, setMobileTab] = useState<'quote' | 'direct'>('quote');
+  const scrollBodyRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: '',
     business: '',
@@ -39,8 +41,16 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, onClose, initial
       setStartedAt(Date.now());
       setWebsite('');
       setErrors({});
+      setMobileTab('quote');
     }
   }, [isOpen]);
+
+  const handleMobileTabChange = (tab: 'quote' | 'direct') => {
+    setMobileTab(tab);
+    if (scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  };
 
   React.useEffect(() => {
     if (initialProduct && isOpen) {
@@ -145,6 +155,7 @@ ${formData.message || 'General catalog quotation'}`
       <div
         ref={dialogRef}
         className="modal-container"
+        data-quote-mobile-tab={mobileTab}
         role="dialog"
         aria-modal="true"
         aria-labelledby={submitted ? 'quote-success-title' : 'quote-modal-title'}
@@ -154,6 +165,37 @@ ${formData.message || 'General catalog quotation'}`
         <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close modal">
           <X size={20} />
         </button>
+
+        {/* Mobile Sticky Switcher Bar (hidden on Desktop) */}
+        <div className="quote-mobile-nav">
+          <div className="quote-mobile-top">
+            <span className="modal-badge">Direct Inquiry</span>
+          </div>
+          <div className="quote-mobile-tabs" role="tablist" aria-label="Quote sections">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === 'quote'}
+              className={`quote-mobile-tab${mobileTab === 'quote' ? ' active' : ''}`}
+              onClick={() => handleMobileTabChange('quote')}
+            >
+              <Send size={13} aria-hidden="true" />
+              <span>Request Quote</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === 'direct'}
+              className={`quote-mobile-tab${mobileTab === 'direct' ? ' active' : ''}`}
+              onClick={() => handleMobileTabChange('direct')}
+            >
+              <Phone size={13} aria-hidden="true" />
+              <span>Direct Contact</span>
+            </button>
+          </div>
+        </div>
+
+        <div ref={scrollBodyRef} className="quote-modal-scrollable">
 
         {submitted ? (
           <div className="modal-success-state">
@@ -328,6 +370,64 @@ ${formData.message || 'General catalog quotation'}`
             </div>
           </form>
         )}
+
+        {/* Mobile Direct Contact Tab Content */}
+        <div className="quote-mobile-direct-panel">
+          <div className="quote-direct-card">
+            <span className="quote-direct-badge">Head Office</span>
+            <h4 className="quote-direct-company">{CONTACT_INFO.company}</h4>
+            <p className="quote-direct-addr">
+              {CONTACT_INFO.addressLine1}<br />
+              {CONTACT_INFO.addressLine2}<br />
+              {CONTACT_INFO.addressLine3}
+            </p>
+
+            <div className="quote-direct-rows">
+              <div className="quote-direct-row">
+                <span className="quote-direct-row-label"><Phone size={14} /> Landline</span>
+                <div className="quote-direct-pills">
+                  {CONTACT_INFO.landlines.map((ll, idx) => (
+                    <a key={idx} href={`tel:${ll.replace(/\s+/g, '')}`} className="quote-direct-pill">
+                      {ll}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="quote-direct-row">
+                <span className="quote-direct-row-label"><Smartphone size={14} /> Mobile</span>
+                <div className="quote-direct-pills">
+                  {CONTACT_INFO.mobiles.map((mob, idx) => (
+                    <a key={idx} href={`tel:${mob.replace(/\s+/g, '')}`} className="quote-direct-pill">
+                      {mob}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="quote-direct-row">
+                <span className="quote-direct-row-label"><Mail size={14} /> Email</span>
+                <div className="quote-direct-pills">
+                  {CONTACT_INFO.emails.map((em, idx) => (
+                    <a key={idx} href={`mailto:${em}`} className="quote-direct-pill">
+                      {em}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <a
+              href={generateWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-modal-whatsapp quote-direct-wa-btn"
+            >
+              Chat on WhatsApp ({CONTACT_INFO.whatsapp})
+            </a>
+          </div>
+        </div>
+        </div>
       </div>
 
       <style>{`
@@ -572,35 +672,230 @@ ${formData.message || 'General catalog quotation'}`
         .direct-contact-text a:hover {
           text-decoration: underline;
         }
-        @media (max-width: 600px) {
+        .quote-mobile-nav,
+        .quote-mobile-direct-panel {
+          display: none;
+        }
+        @media (max-width: 768px) {
           .modal-backdrop {
-            padding: 12px;
+            padding: 12px 10px;
           }
           .modal-container {
-            padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
-            max-height: 92vh;
-            max-height: 92dvh;
+            padding: 0;
+            max-height: 90vh;
+            max-height: 90dvh;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+          }
+          .modal-close-btn {
+            width: 40px;
+            height: 40px;
+            top: 8px;
+            right: 8px;
+            z-index: 10;
+          }
+          .quote-mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px 16px 12px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+          }
+          .quote-mobile-top {
+            display: flex;
+            align-items: center;
+            min-height: 24px;
+            padding-right: 40px;
+          }
+          .quote-mobile-top .modal-badge {
+            margin-bottom: 0;
+          }
+          .quote-mobile-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+          }
+          .quote-mobile-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+          }
+          .quote-mobile-tab.active {
+            background: var(--color-navy-dark);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(16, 40, 67, 0.22);
+          }
+
+          .quote-modal-scrollable {
+            padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
           }
-          .modal-close-btn {
-            width: 44px;
-            height: 44px;
-            top: 8px;
-            right: 8px;
+          .modal-header .modal-badge {
+            display: none;
+          }
+          .modal-title {
+            font-size: 20px;
+            margin-bottom: 3px;
+          }
+          .modal-sub {
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 12px;
           }
           .form-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+          }
+          .form-group {
+            min-width: 0;
+            gap: 4px;
+          }
+          .form-group.full-width {
+            margin-bottom: 10px;
+          }
+          .form-group label {
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
           /* 16px prevents iOS Safari from auto-zooming on input focus */
           .form-group input,
           .form-group select,
           .form-group textarea {
             font-size: 16px;
-            min-height: 44px;
+            min-height: 40px;
+            padding: 8px 10px;
           }
-          .btn-modal-submit {
-            min-height: 48px;
+          .form-group textarea {
+            min-height: 62px;
+          }
+          .modal-container .btn-modal-submit {
+            min-height: 46px;
+            padding: 11px 20px;
+            margin-top: 4px;
+            border-radius: 9999px;
+          }
+          .modal-direct-contact {
+            display: none;
+          }
+          .modal-container[data-quote-mobile-tab="quote"] .quote-mobile-direct-panel {
+            display: none;
+          }
+          .modal-container[data-quote-mobile-tab="direct"] .modal-form,
+          .modal-container[data-quote-mobile-tab="direct"] .modal-success-state {
+            display: none;
+          }
+          .modal-container[data-quote-mobile-tab="direct"] .quote-mobile-direct-panel {
+            display: block;
+          }
+          .quote-direct-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          }
+          .quote-direct-badge {
+            align-self: flex-start;
+            font-family: var(--font-body);
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            background: #eff6ff;
+            padding: 3px 10px;
+            border-radius: 10px;
+          }
+          .quote-direct-company {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--color-navy-dark);
+            margin: 0;
+          }
+          .quote-direct-addr {
+            font-family: var(--font-body);
+            font-size: 13px;
+            line-height: 1.45;
+            color: #475569;
+            margin: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+          }
+          .quote-direct-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          }
+          .quote-direct-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+          }
+          .quote-direct-row-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-body);
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #64748b;
+          }
+          .quote-direct-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+          }
+          .quote-direct-pill {
+            font-family: var(--font-body);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--color-navy-dark);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 10px;
+            border-radius: 8px;
+            text-decoration: none;
+          }
+          .quote-direct-pill:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+          }
+          .quote-direct-wa-btn {
+            margin-top: 4px;
+            border-radius: 10px;
+          }
+        }
+        @media (max-width: 350px) {
+          .form-grid {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>

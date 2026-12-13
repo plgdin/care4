@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   X, 
   MapPin, 
@@ -28,6 +28,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<InquiryErrors>({});
+  const [mobileTab, setMobileTab] = useState<'inquiry' | 'details' | 'location'>('inquiry');
+  const scrollBodyRef = useRef<HTMLDivElement>(null);
   const [formData, setFormData] = useState({
     name: '',
     business: '',
@@ -48,8 +50,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
       setStartedAt(Date.now());
       setWebsite('');
       setErrors({});
+      setMobileTab('inquiry');
     }
   }, [isOpen]);
+
+  const handleMobileTabChange = (tab: 'inquiry' | 'details' | 'location') => {
+    setMobileTab(tab);
+    if (scrollBodyRef.current) {
+      scrollBodyRef.current.scrollTop = 0;
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -152,6 +162,7 @@ ${formData.message || 'General hospitality inquiry'}`
       <div
         ref={dialogRef}
         className="contact-modal-dialog"
+        data-mobile-tab={mobileTab}
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
@@ -168,8 +179,47 @@ ${formData.message || 'General hospitality inquiry'}`
           <X size={22} />
         </button>
 
+        {/* Mobile Quick Switcher (Hidden on Desktop) */}
+        <div className="contact-mobile-nav">
+          <div className="contact-mobile-top">
+            <span className="contact-badge-pill">Quick Inquiry</span>
+          </div>
+          <div className="contact-mobile-tabs" role="tablist" aria-label="Contact sections">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === 'inquiry'}
+              className={`contact-mobile-tab${mobileTab === 'inquiry' ? ' active' : ''}`}
+              onClick={() => handleMobileTabChange('inquiry')}
+            >
+              <Send size={13} aria-hidden="true" />
+              <span>Send Message</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === 'details'}
+              className={`contact-mobile-tab${mobileTab === 'details' ? ' active' : ''}`}
+              onClick={() => handleMobileTabChange('details')}
+            >
+              <Phone size={13} aria-hidden="true" />
+              <span>Contact Info</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobileTab === 'location'}
+              className={`contact-mobile-tab${mobileTab === 'location' ? ' active' : ''}`}
+              onClick={() => handleMobileTabChange('location')}
+            >
+              <MapPin size={13} aria-hidden="true" />
+              <span>Location</span>
+            </button>
+          </div>
+        </div>
+
         {/* Modal Scrollable Body */}
-        <div className="contact-modal-scrollable">
+        <div ref={scrollBodyRef} className="contact-modal-scrollable">
           
           {/* SECTION 1: Form (The very first thing you see) */}
           <div className="contact-modal-form-section">
@@ -1089,56 +1139,172 @@ ${formData.message || 'General hospitality inquiry'}`
           to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
+        /* Mobile Switcher Bar (hidden above 768px) */
+        .contact-mobile-nav {
+          display: none;
+        }
+
         /* Mobile responsiveness */
         @media (max-width: 768px) {
           .contact-modal-backdrop {
-            padding: 12px;
+            padding: 12px 10px;
+          }
+          .contact-modal-dialog {
+            height: auto;
+            max-height: 90vh;
+            max-height: 90dvh;
+            border-radius: 20px;
           }
           .contact-modal-close-btn {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             top: 8px;
             right: 8px;
           }
+          .contact-mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px 16px 12px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+          }
+          .contact-mobile-top {
+            display: flex;
+            align-items: center;
+            min-height: 24px;
+            padding-right: 40px;
+          }
+          .contact-mobile-top .contact-badge-pill {
+            margin-bottom: 0;
+          }
+          .contact-mobile-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+          }
+          .contact-mobile-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px 6px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+          }
+          .contact-mobile-tab.active {
+            background: var(--color-navy-dark);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(16, 40, 67, 0.22);
+          }
+
           .contact-modal-scrollable {
-            padding: 24px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+            padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
             -webkit-overflow-scrolling: touch;
           }
+          .contact-modal-form-section {
+            margin-bottom: 0;
+          }
+          .contact-modal-header {
+            margin-bottom: 12px;
+            padding-right: 0;
+          }
+          .contact-modal-header .contact-badge-pill {
+            display: none;
+          }
+          .contact-modal-title {
+            font-size: 20px;
+            margin-bottom: 3px;
+          }
+          .contact-modal-subtitle {
+            font-size: 13px;
+            line-height: 1.4;
+          }
+          .contact-modal-form {
+            gap: 10px;
+          }
           .form-two-col-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+          }
+          .form-field-group {
+            min-width: 0;
+            gap: 4px;
+          }
+          .form-field-group label {
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
           /* 16px prevents iOS Safari from auto-zooming on input focus */
           .form-field-group input,
           .form-field-group select,
           .form-field-group textarea {
             font-size: 16px;
-            min-height: 44px;
+            min-height: 40px;
+            padding: 8px 10px;
+          }
+          .form-field-group textarea {
+            min-height: 62px;
           }
           .btn-modal-submit {
             width: 100%;
             justify-content: center;
-            min-height: 48px;
+            min-height: 46px;
+            padding: 11px 20px;
+          }
+
+          .modal-section-divider {
+            display: none;
           }
           .contact-modal-info-section {
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 0;
+          }
+          .contact-modal-dialog[data-mobile-tab="inquiry"] .contact-modal-info-section {
+            display: none;
+          }
+          .contact-modal-dialog[data-mobile-tab="details"] .contact-modal-form-section,
+          .contact-modal-dialog[data-mobile-tab="details"] .modal-map-col {
+            display: none;
+          }
+          .contact-modal-dialog[data-mobile-tab="location"] .contact-modal-form-section,
+          .contact-modal-dialog[data-mobile-tab="location"] .modal-details-col {
+            display: none;
+          }
+
+          .modal-info-card {
+            padding: 18px 16px;
+            gap: 14px;
           }
           .modal-map-embed {
-            min-height: 220px;
+            min-height: 280px;
           }
           .modal-map-embed iframe {
-            height: 220px;
+            height: 280px;
           }
         }
-        @media (max-width: 640px) {
-          .contact-modal-backdrop {
-            padding: 0;
+        @media (max-width: 350px) {
+          .form-two-col-grid {
+            grid-template-columns: 1fr;
           }
-          .contact-modal-dialog {
-            height: 100vh;
-            height: 100dvh;
-            max-height: 100dvh;
-            border-radius: 0;
+          .contact-mobile-tab {
+            font-size: 11px;
+            gap: 4px;
+            padding: 7px 4px;
           }
         }
       `}</style>
