@@ -429,10 +429,11 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
   const brandCatalogueUrl = selectedBrand ? findBrochure([selectedBrand]) : null;
 
-  // Keep URL query params (?category=, ?brand=, ?q=) synced for shareable links
+  // Keep URL query params (?category=, ?brand=, ?q=) and dynamic SEO meta tags synced
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (!window.location.pathname.startsWith('/products')) return;
+
     const params = new URLSearchParams();
     if (activeCategory !== 'All') params.set('category', activeCategory);
     if (selectedBrand) params.set('brand', selectedBrand);
@@ -440,7 +441,72 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     const qs = params.toString();
     const nextUrl = qs ? `/products/?${qs}` : '/products/';
     window.history.replaceState({}, '', nextUrl);
-  }, [activeCategory, selectedBrand, searchQuery]);
+
+    const SITE_ORIGIN = 'https://care4associates.com';
+    const DEFAULT_TITLE = 'Hospitality Supplies & Commercial Kitchen Equipment | Care4 Associates';
+    const DEFAULT_DESC =
+      'Browse commercial kitchen equipment, crockery, cutlery, linen, guest amenities, housekeeping supplies and cleaning products from Care4 Associates.';
+
+    let dynamicTitle = DEFAULT_TITLE;
+    let dynamicDesc = DEFAULT_DESC;
+
+    if (selectedDetailProduct) {
+      const brandPrefix = selectedDetailProduct.brands[0] ? `${selectedDetailProduct.brands[0]} ` : '';
+      dynamicTitle = `${brandPrefix}${selectedDetailProduct.title} | ${selectedDetailProduct.category} | Care4 Associates`;
+      dynamicDesc =
+        selectedDetailProduct.subtitle ||
+        selectedDetailProduct.details ||
+        SECTION_INTROS[selectedDetailProduct.category]?.tagline ||
+        DEFAULT_DESC;
+    } else if (searchQuery.trim()) {
+      const scope = activeCategory !== 'All' ? ` in ${activeCategory}` : '';
+      dynamicTitle = `Search "${searchQuery.trim()}"${scope} | Care4 Associates`;
+      dynamicDesc = `Search results for ${searchQuery.trim()}${scope} across Care4 Associates hospitality and commercial kitchen supplies.`;
+    } else if (selectedBrand && activeCategory !== 'All') {
+      dynamicTitle = `${selectedBrand} — ${activeCategory} | Care4 Associates`;
+      dynamicDesc = `Explore ${selectedBrand} ${activeCategory.toLowerCase()} products supplied by Care4 Associates across Kerala.`;
+    } else if (selectedBrand) {
+      dynamicTitle = `${selectedBrand} Hospitality Products | Care4 Associates`;
+      dynamicDesc = `Browse ${selectedBrand} commercial hospitality, kitchen and housekeeping products from Care4 Associates.`;
+    } else if (activeCategory !== 'All') {
+      dynamicTitle = `${activeCategory} | Hospitality Supplies | Care4 Associates`;
+      dynamicDesc =
+        SECTION_INTROS[activeCategory]?.writeup ||
+        SECTION_INTROS[activeCategory]?.tagline ||
+        `Browse ${activeCategory} products for hotels, resorts, restaurants and hospitals from Care4 Associates.`;
+    }
+
+    const canonicalParams = new URLSearchParams();
+    if (activeCategory !== 'All') canonicalParams.set('category', activeCategory);
+    if (selectedBrand) canonicalParams.set('brand', selectedBrand);
+    const canonicalQs = canonicalParams.toString();
+    const canonicalUrl = canonicalQs ? `${SITE_ORIGIN}/products/?${canonicalQs}` : `${SITE_ORIGIN}/products/`;
+
+    document.title = dynamicTitle;
+    const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
+      let el = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attribute, key);
+        document.head.append(el);
+      }
+      el.content = content;
+    };
+    setMeta('meta[name="description"]', 'name', 'description', dynamicDesc);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', dynamicTitle);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', dynamicDesc);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', dynamicTitle);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', dynamicDesc);
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.append(canonical);
+    }
+    canonical.href = canonicalUrl;
+  }, [activeCategory, selectedBrand, searchQuery, selectedDetailProduct]);
 
   // Handle classification change
   const handleSelectCategory = (cat: string) => {
