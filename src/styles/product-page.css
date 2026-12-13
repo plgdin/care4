@@ -1621,23 +1621,72 @@
     min-height: 42px;
   }
   .lookbook-content-layout {
-    padding: 28px 16px 24px;
+    padding: 22px 12px 24px;
   }
   .lookbook-results-count {
-    font-size: 15px;
+    font-size: 14.5px;
   }
   .lookbook-cards-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .lb-product-card {
+    border-radius: 14px;
+  }
+  .lb-card-cat-badge {
+    top: 8px;
+    left: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    gap: 4px;
+    border-radius: 6px;
+    max-width: calc(100% - 16px);
+  }
+  .lb-card-cat-badge span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lb-card-body {
+    padding: 12px;
+  }
+  .lb-card-title,
+  .lb-card-brand {
+    font-size: 16px;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+  .lb-card-product-name {
+    font-size: 12.5px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  .lb-card-product-sub {
+    font-size: 11.5px;
+  }
+  .lb-card-desc {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: 2px;
+    margin-bottom: 10px;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .lb-card-actions {
-    gap: 8px;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-top: 10px;
   }
   .btn-lb-catalog,
   .btn-lb-quote {
-    min-height: 44px;
-    padding: 10px 12px;
-    font-size: 14px;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    gap: 5px;
   }
 }
 
@@ -1645,7 +1694,7 @@
   .lookbook-search-controls {
     grid-template-columns: 1fr;
   }
-  .lb-card-actions {
-    grid-template-columns: 1fr;
+  .lookbook-cards-grid {
+    gap: 10px;
   }
 }
