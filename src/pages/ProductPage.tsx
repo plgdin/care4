@@ -429,6 +429,19 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
   const brandCatalogueUrl = selectedBrand ? findBrochure([selectedBrand]) : null;
 
+  // Keep URL query params (?category=, ?brand=, ?q=) synced for shareable links
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.location.pathname.startsWith('/products')) return;
+    const params = new URLSearchParams();
+    if (activeCategory !== 'All') params.set('category', activeCategory);
+    if (selectedBrand) params.set('brand', selectedBrand);
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    const qs = params.toString();
+    const nextUrl = qs ? `/products/?${qs}` : '/products/';
+    window.history.replaceState({}, '', nextUrl);
+  }, [activeCategory, selectedBrand, searchQuery]);
+
   // Handle classification change
   const handleSelectCategory = (cat: string) => {
     setActiveCategory(cat);
@@ -645,7 +658,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       </div>
 
       {/* ==================== 3. MAIN CONTENT AREA ==================== */}
-      <main className="lookbook-content-layout">
+      <main id="main-content" className="lookbook-content-layout">
         {SECTION_INTROS[activeCategory] && (
           <div className="category-intro">
             <p className="category-intro-tagline">{SECTION_INTROS[activeCategory].tagline}</p>
@@ -655,7 +668,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
 
         <div className="lookbook-results-header">
           <div className="lookbook-results-count">
-            Showing <strong>{filteredProducts.length}</strong> {filteredProducts.length === 1 ? 'commercial product' : 'commercial products'}
+            Showing <strong>{displayProducts.length}</strong> {displayProducts.length === 1 ? 'listing' : 'listings'}
+            {filteredProducts.length !== displayProducts.length && (
+              <span> ({filteredProducts.length} items)</span>
+            )}
             {activeCategory !== 'All' ? (
               <span> in <strong>{activeCategory}</strong></span>
             ) : (
@@ -768,16 +784,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 <div className="lb-card-body">
                   {product.brands[0] ? (
                     <>
-                      <h3
-                        className="lb-card-brand"
-                        onClick={() => setSelectedDetailProduct(product)}
-                      >
+                      <h3 className="lb-card-brand">
                         {product.brands[0]}
                       </h3>
-                      <p
-                        className="lb-card-product-name"
-                        onClick={() => setSelectedDetailProduct(product)}
-                      >
+                      <p className="lb-card-product-name">
                         {product.title}
                         {product.subtitle && (
                           <span className="lb-card-product-sub">{product.subtitle}</span>
@@ -786,10 +796,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     </>
                   ) : (
                     <>
-                      <h3
-                        className="lb-card-title"
-                        onClick={() => setSelectedDetailProduct(product)}
-                      >
+                      <h3 className="lb-card-title">
                         {product.title}
                       </h3>
                       <p className="lb-card-desc">

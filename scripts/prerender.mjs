@@ -116,18 +116,29 @@ async function run() {
 
     if (route.path === '/') {
       await writeFile(resolve(distDir, 'index.html'), html);
-      // Also write 404.html fallback for static hosts
-      const notFoundHtml = html.replace(
-        /<meta name="robots" content="[^"]*"\s*\/?>/,
-        '<meta name="robots" content="noindex, follow" />'
-      );
-      await writeFile(resolve(distDir, '404.html'), notFoundHtml);
     } else {
       const pageDir = resolve(distDir, route.path.slice(1));
       await mkdir(pageDir, { recursive: true });
       await writeFile(resolve(pageDir, 'index.html'), html);
     }
   }
+
+  // Pre-render dedicated 404.html with noindex, follow
+  const notFoundAppHtml = render('not-found');
+  const notFoundTitle = 'Page Not Found | Care4 Associates';
+  const notFoundDesc =
+    'The requested page could not be found. Browse Care4 Associates hospitality supplies, commercial kitchen equipment, or contact our team.';
+  const notFoundHtml = templateHtml
+    .replace(/<title>[^<]*<\/title>/, `<title>${notFoundTitle}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*("\s*\/?>)/, `$1${notFoundDesc}$2`)
+    .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow" />')
+    .replace(/(<link rel="canonical" href=")[^"]*("\s*\/?>)/, `$1${SITE_ORIGIN}/$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/, `$1${notFoundTitle}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*("\s*\/?>)/, `$1${notFoundDesc}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*("\s*\/?>)/, `$1${notFoundTitle}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*("\s*\/?>)/, `$1${notFoundDesc}$2`)
+    .replace('<div id="root"></div>', `<div id="root">${notFoundAppHtml}</div>`);
+  await writeFile(resolve(distDir, '404.html'), notFoundHtml);
 
   await rm(ssrDir, { recursive: true, force: true });
   console.log(`Pre-rendered ${ROUTES.length} static SEO routes + 404.html`);

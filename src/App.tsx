@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { ProductPage } from './pages/ProductPage';
 import { AboutPage } from './pages/AboutPage';
 import { LegalPage } from './pages/LegalPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const SITE_ORIGIN = 'https://care4associates.com';
 const PAGE_METADATA = {
@@ -34,17 +35,43 @@ const PAGE_METADATA = {
     path: '/terms/',
     title: 'Terms of Use | Care4 Associates',
     description: 'Review the terms for using the Care4 Associates website and submitting product or quotation enquiries.'
+  },
+  'not-found': {
+    path: '/404.html',
+    title: 'Page Not Found | Care4 Associates',
+    description: 'The requested page could not be found. Browse Care4 Associates hospitality supplies, commercial kitchen equipment, or contact our team.'
   }
 } as const;
 
-export type PageTab = 'home' | 'products' | 'about' | 'privacy' | 'terms';
+export type PageTab = 'home' | 'products' | 'about' | 'privacy' | 'terms' | 'not-found';
 
 interface AppProps {
   initialTab?: PageTab;
 }
 
+const LEGACY_REDIRECTS: Record<string, { tab: Exclude<PageTab, 'not-found'>; modal?: 'contact' | 'quote' }> = {
+  '/home': { tab: 'home' },
+  '/product': { tab: 'products' },
+  '/catalogue': { tab: 'products' },
+  '/catalog': { tab: 'products' },
+  '/shop': { tab: 'products' },
+  '/about-us': { tab: 'about' },
+  '/company': { tab: 'about' },
+  '/what-we-offer': { tab: 'about' },
+  '/privacy': { tab: 'privacy' },
+  '/privacy_policy': { tab: 'privacy' },
+  '/terms-of-use': { tab: 'terms' },
+  '/tos': { tab: 'terms' },
+  '/contact': { tab: 'home', modal: 'contact' },
+  '/contact-us': { tab: 'home', modal: 'contact' },
+  '/quote': { tab: 'home', modal: 'quote' }
+};
+
+const normalizePathname = (pathname: string): string =>
+  pathname.toLowerCase().replace(/\/+$/, '') || '/';
+
 const routeForPath = (pathname: string): PageTab | null => {
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
+  const normalizedPath = normalizePathname(pathname);
   const routeMap: Record<string, PageTab> = {
     '/': 'home',
     '/products': 'products',
@@ -52,20 +79,22 @@ const routeForPath = (pathname: string): PageTab | null => {
     '/privacy-policy': 'privacy',
     '/terms': 'terms'
   };
-  return routeMap[normalizedPath] ?? null;
+  if (routeMap[normalizedPath]) return routeMap[normalizedPath];
+  if (LEGACY_REDIRECTS[normalizedPath]) return LEGACY_REDIRECTS[normalizedPath].tab;
+  return null;
 };
 
 const resolveInitialTab = (initialTab?: PageTab): PageTab => {
   if (initialTab) return initialTab;
   if (typeof window === 'undefined') return 'home';
   const pathRoute = routeForPath(window.location.pathname);
-  if (pathRoute && pathRoute !== 'home') return pathRoute;
+  if (pathRoute) return pathRoute;
   const hash = window.location.hash.replace('#', '');
   if (hash === 'products' || hash === 'about' || hash === 'privacy' || hash === 'terms') {
     return hash;
   }
   if (hash === 'what-we-offer' || hash === 'offer') return 'about';
-  return 'home';
+  return 'not-found';
 };
 
 export const App: React.FC<AppProps> = ({ initialTab }) => {
@@ -84,9 +113,19 @@ export const App: React.FC<AppProps> = ({ initialTab }) => {
     setContactModalOpen(true);
   };
 
-  // Sync with browser URL hash if present
+  // Sync with browser URL path, legacy redirects, and hash
   useEffect(() => {
     const syncRoute = () => {
+      const normalized = normalizePathname(window.location.pathname);
+      const legacy = LEGACY_REDIRECTS[normalized];
+      if (legacy) {
+        setActiveTab(legacy.tab);
+        window.history.replaceState({}, '', PAGE_METADATA[legacy.tab].path);
+        if (legacy.modal === 'contact') setContactModalOpen(true);
+        if (legacy.modal === 'quote') setQuoteModalOpen(true);
+        return;
+      }
+
       const pathRoute = routeForPath(window.location.pathname);
       if (pathRoute && pathRoute !== 'home') {
         setActiveTab(pathRoute);
@@ -95,7 +134,7 @@ export const App: React.FC<AppProps> = ({ initialTab }) => {
 
       const hash = window.location.hash.replace('#', '');
       if (hash === 'products' || hash === 'about' || hash === 'privacy' || hash === 'terms') {
-        setActiveTab(hash === 'privacy' ? 'privacy' : hash === 'terms' ? 'terms' : hash);
+        setActiveTab(hash);
       } else if (hash === 'what-we-offer' || hash === 'offer') {
         setActiveTab('about');
         setTimeout(() => {
@@ -104,10 +143,10 @@ export const App: React.FC<AppProps> = ({ initialTab }) => {
         }, 100);
       } else if (hash === 'contact') {
         setContactModalOpen(true);
-      } else if (hash === 'home' || hash === '') {
-        setActiveTab('home');
       } else if (pathRoute) {
         setActiveTab(pathRoute);
+      } else {
+        setActiveTab('not-found');
       }
     };
     syncRoute();
@@ -134,6 +173,12 @@ export const App: React.FC<AppProps> = ({ initialTab }) => {
       element.content = content;
     };
 
+    setMeta(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      activeTab === 'not-found' ? 'noindex, follow' : 'index, follow, max-image-preview:large'
+    );
     setMeta('meta[name="description"]', 'name', 'description', metadata.description);
     setMeta('meta[property="og:title"]', 'property', 'og:title', metadata.title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', metadata.description);
@@ -175,6 +220,9 @@ export const App: React.FC<AppProps> = ({ initialTab }) => {
 
   return (
     <div className="app-root">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar 
         activeTab={activeTab} 
         onNavigate={handleNavigate} 
@@ -204,6 +252,14 @@ export const App: React.FC<AppProps> = ({ initialTab }) => {
 
       {(activeTab === 'privacy' || activeTab === 'terms') && (
         <LegalPage type={activeTab} />
+      )}
+
+      {activeTab === 'not-found' && (
+        <NotFoundPage
+          attemptedPath={typeof window !== 'undefined' ? window.location.pathname : undefined}
+          onNavigate={handleNavigate}
+          onOpenContact={handleOpenContact}
+        />
       )}
 
       <Footer 

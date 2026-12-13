@@ -77,7 +77,7 @@ const StatCountUp: React.FC<{ value: string; duration?: number }> = ({ value, du
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
   return (
-    <main className="about-page">
+    <main id="main-content" className="about-page">
       {/* Hero Banner Section */}
       <section className="about-hero-section">
         <div className="about-hero-bg-overlay" />

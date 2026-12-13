@@ -7,7 +7,7 @@ Care4 Associates supplies hotels, resorts, retreat centres, restaurants, cafes, 
 ## Website Pages
 
 - [Home](https://care4associates.com/): Company overview, industries served, client organizations, and partner brands.
-- [Product Catalogue](https://care4associates.com/products/): Complete hospitality supply catalogue across 8 classifications; supports `?category=` and `?q=` queries.
+- [Product Catalogue](https://care4associates.com/products/): Complete hospitality supply catalogue across 8 classifications (110 product entries); supports `?category=`, `?brand=`, and `?q=` queries.
 - [About Care4 Associates](https://care4associates.com/about/): Company background, service capabilities, and turnkey kitchen consultation.
 - [Privacy Policy](https://care4associates.com/privacy-policy/): Website privacy and analytics policy.
 - [Terms of Use](https://care4associates.com/terms/): Website terms and quotation policy.
@@ -25,7 +25,7 @@ Care4 Associates supplies hotels, resorts, retreat centres, restaurants, cafes, 
 
 ## Partner Brands
 
-Dinewell, Borosil, Ariane, Bharath Potteries, MILTON, Prestige, Varmora, Diversey, Ocean, Nilkamal, FRESH N FINE, SAC Chemicals, CONTA, Kimberly-Clark, 3M, Finware, Supreme, Venus, Poly Guard, Rudra, Sujata, Zanuff Corvus, KMW, Kenford, Claycraft Fine Tableware, FNS, Shapes, Union.
+All Time, Arcoroc, Ariane, Bakers, Bharath Potteries, Biotic, Borosil, Cello, Claycraft, Conta, Dabur, Dinewell, Diversey, Family Plastic, Finware, FNS, Fresh N Fine, Gala, Godrej Cartini, Hit, Indigo, JCPL, Kenford, Kimberly, KMW, Milton, Mosaic, Nilkamal, Ocean, Polyguard, Pradeep, Premier, Prestige, Reckitt, Rena, Roots, Rudra, SAC, Servewell, Shapes, Skylark, Sujata, Superware, Supreme, Union, V4, Varmora, Venus, Yera, Zanuff Corvus.
 
 ## Brand Catalogues (PDF)
 

@@ -77,7 +77,7 @@ export const LegalPage: React.FC<{ type: LegalPageType }> = ({ type }) => {
   const sections = isPrivacy ? privacySections : termsSections;
 
   return (
-    <main className="legal-page">
+    <main id="main-content" className="legal-page">
       <div className="legal-page-inner">
         <h1>{isPrivacy ? 'Privacy Policy' : 'Terms of Use'}</h1>
         <p className="legal-updated">Last updated: {LAST_UPDATED}</p>

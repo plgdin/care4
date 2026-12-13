@@ -14,7 +14,7 @@ interface HomePageProps {
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenQuote }) => {
   return (
-    <main className="home-page">
+    <main id="main-content" className="home-page">
       <Hero 
         onExplore={() => onNavigate('products')} 
         onTalkToTeam={onOpenQuote} 
