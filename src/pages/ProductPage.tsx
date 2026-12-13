@@ -28,9 +28,11 @@ import {
   SECTION_INTROS,
   ProductCatalogCard,
   brandColor,
+  findBrochure,
   productCopyFor
 } from '../data/siteData';
 import { ProductDetailModal } from '../components/ProductDetailModal';
+import { CatalogueViewerModal } from '../components/CatalogueViewerModal';
 import '../styles/product-page.css';
 
 
@@ -381,6 +383,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDetailProduct, setSelectedDetailProduct] = useState<ProductCatalogCard | null>(null);
+  const [brandCatalogueOpen, setBrandCatalogueOpen] = useState(false);
 
   // Paged pill carousel state (arrows + smooth slide)
   const tabs = usePagedTabs(CATEGORY_TABS.length);
@@ -424,10 +427,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     }
   }, [initialFilter, onClearInitialFilter]);
 
+  const brandCatalogueUrl = selectedBrand ? findBrochure([selectedBrand]) : null;
+
   // Handle classification change
   const handleSelectCategory = (cat: string) => {
     setActiveCategory(cat);
     setSelectedBrand(null);
+    setBrandCatalogueOpen(false);
   };
 
   // Brand pills for the active classification (sorted A→Z)
@@ -659,20 +665,38 @@ export const ProductPage: React.FC<ProductPageProps> = ({
             {searchQuery && <span> · Matching "<strong>{searchQuery}</strong>"</span>}
           </div>
 
-          {(activeCategory !== 'All' || selectedBrand || searchQuery) && (
-            <button
-              type="button"
-              className="btn-clear-all-filters"
-              onClick={() => {
-                setActiveCategory('All');
-                setSelectedBrand(null);
-                setSearchQuery('');
-              }}
-            >
-              <RotateCcw size={13} />
-              <span>Reset All Filters</span>
-            </button>
-          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            {brandCatalogueUrl && selectedBrand && (
+              <button
+                type="button"
+                className="btn-clear-all-filters"
+                style={{
+                  background: '#102843',
+                  color: '#ffffff',
+                  borderColor: '#102843'
+                }}
+                onClick={() => setBrandCatalogueOpen(true)}
+              >
+                <FileText size={13} />
+                <span>Search {selectedBrand} Catalogue (PDF)</span>
+              </button>
+            )}
+            {(activeCategory !== 'All' || selectedBrand || searchQuery) && (
+              <button
+                type="button"
+                className="btn-clear-all-filters"
+                onClick={() => {
+                  setActiveCategory('All');
+                  setSelectedBrand(null);
+                  setSearchQuery('');
+                  setBrandCatalogueOpen(false);
+                }}
+              >
+                <RotateCcw size={13} />
+                <span>Reset All Filters</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* ==================== HIGH-IMPACT CARDS GRID OR PROCURE LEDGER ==================== */}
@@ -810,6 +834,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({
           setSelectedDetailProduct(null);
           onOpenQuote(prodName);
         }}
+      />
+      <CatalogueViewerModal
+        isOpen={brandCatalogueOpen && Boolean(brandCatalogueUrl)}
+        url={brandCatalogueUrl}
+        title={selectedBrand ? `${selectedBrand} — Product Catalogue` : 'Product Catalogue'}
+        onClose={() => setBrandCatalogueOpen(false)}
       />
     </div>
   );

@@ -198,7 +198,10 @@
     ]
   ],
   "brandBrochures": {
-    "Dinewell": "/brochures/dinewell-catalogue.pdf"
+    "Dinewell": "/brochures/dinewell-catalogue.pdf",
+    "Claycraft": "/brochures/claycraft-catalogue.pdf",
+    "Ocean": "/brochures/ocean-catalogue.pdf",
+    "Union": "/brochures/union-glass-catalogue.pdf"
   },
   "products": [
     {

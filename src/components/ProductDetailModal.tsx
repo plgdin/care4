@@ -17,6 +17,7 @@ import {
 } from '../data/siteData';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 import { OriginButton } from './ui/origin-button';
+import { CatalogueViewerModal } from './CatalogueViewerModal';
 
 interface ProductDetailModalProps {
   product: ProductCatalogCard | null;
@@ -33,7 +34,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 }) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [portfolioCols, setPortfolioCols] = useState<2 | 3>(3);
-  const dialogRef = useAccessibleModal(Boolean(product), onClose);
+  const [catalogueOpen, setCatalogueOpen] = useState(false);
+  const dialogRef = useAccessibleModal(Boolean(product) && !catalogueOpen, onClose);
 
   // Match portfolio table column count to viewport width so last-row merges stay balanced
   useEffect(() => {
@@ -45,9 +47,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Reset gallery thumbnail index when switching products
+  // Reset gallery thumbnail index and viewer state when switching products
   useEffect(() => {
     setActiveImageIndex(0);
+    setCatalogueOpen(false);
   }, [product]);
 
   if (!product) return null;
@@ -313,16 +316,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               {backButtonLabel}
             </OriginButton>
             {brochure && (
-              <a
+              <button
+                type="button"
                 className="pdm-btn-viewpdf"
-                href={brochure}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="View brand catalogue (PDF)"
+                onClick={() => setCatalogueOpen(true)}
+                title="View and search brand catalogue (PDF)"
               >
                 <FileText size={16} />
                 <span>Product Catalogue</span>
-              </a>
+              </button>
             )}
             <button
               type="button"
@@ -335,6 +337,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           </div>
         </div>
       </div>
+
+      <CatalogueViewerModal
+        isOpen={catalogueOpen}
+        url={brochure}
+        title={`${product.brands[0] || product.title} — Product Catalogue`}
+        onClose={() => setCatalogueOpen(false)}
+      />
 
       <style>{`
         .pdm-backdrop {

@@ -177,9 +177,9 @@ describe('siteData catalog integrity', () => {
 
     // Mapped brands really resolve through the helper
     expect(findBrochure(['Dinewell'])).toBe('/brochures/dinewell-catalogue.pdf');
-    expect(findBrochure(['Claycraft'])).toBeNull();
-    expect(findBrochure(['Ocean'])).toBeNull();
-    expect(findBrochure(['Union'])).toBeNull();
+    expect(findBrochure(['Claycraft'])).toBe('/brochures/claycraft-catalogue.pdf');
+    expect(findBrochure(['Ocean'])).toBe('/brochures/ocean-catalogue.pdf');
+    expect(findBrochure(['Union'])).toBe('/brochures/union-glass-catalogue.pdf');
     expect(findBrochure(['Nobody Real'])).toBeNull();
   });
 
