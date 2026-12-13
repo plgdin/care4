@@ -41,6 +41,10 @@ body {
   min-height: 100dvh;
 }
 
+picture {
+  display: contents;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -156,7 +160,7 @@ h1, h2, h3, h4, h5, h6 {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *:not(.marquee-content), *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

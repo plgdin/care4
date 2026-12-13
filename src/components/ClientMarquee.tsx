@@ -98,13 +98,10 @@ const SERVED_SECTORS: { label: string; icon: LucideIcon }[] = [
   { label: 'Industrial Canteens', icon: Factory },
   { label: 'Homestays', icon: House },
 ];
-const MEDIA_BUCKET_BASE =
-  'https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media';
-
 function clientLogoSrc(file: string): string {
   return file.toLowerCase().endsWith('.svg')
     ? `/images/clients/${file}`
-    : `${MEDIA_BUCKET_BASE}/${file}`;
+    : `/images/opt/client-${file}`;
 }
 
 /* ─── component ─── */
@@ -136,8 +133,11 @@ export const ClientMarquee: React.FC = () => {
                   src={clientLogoSrc(logo.file)}
                   alt={logo.name}
                   className="marquee-logo-img"
+                  width={160}
+                  height={56}
                   style={logo.scale ? { transform: `scale(${logo.scale})`, transformOrigin: 'center center' } : undefined}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}
@@ -155,8 +155,11 @@ export const ClientMarquee: React.FC = () => {
                   src={clientLogoSrc(logo.file)}
                   alt={logo.name}
                   className="marquee-logo-img"
+                  width={160}
+                  height={56}
                   style={logo.scale ? { transform: `scale(${logo.scale})`, transformOrigin: 'center center' } : undefined}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}
@@ -300,6 +303,8 @@ export const ClientMarquee: React.FC = () => {
 
         /* ── logo image ── */
         .marquee-logo-img {
+          width: auto;
+          height: auto;
           max-height: 56px;
           max-width: 160px;
           object-fit: contain;
@@ -358,15 +363,6 @@ export const ClientMarquee: React.FC = () => {
           .marquee-logo-img {
             max-height: 36px;
             max-width: 105px;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .marquee-left .marquee-content,
-          .marquee-right .marquee-content {
-            animation: none;
-          }
-          .marquee-track {
-            overflow-x: auto;
           }
         }
       `}</style>

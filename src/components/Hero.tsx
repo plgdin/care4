@@ -16,13 +16,18 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Panel 1: Dining Essentials */}
         <div className="hero-panel hero-panel-1">
           <div className="panel-inner panel-inner-1">
-            <img 
-              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/FineDining.webp" 
-              alt="Dining Essentials" 
-              className="panel-img panel-img-dining"
-              decoding="async"
-              {...({ fetchpriority: 'high' } as Record<string, string>)}
-            />
+            <picture>
+              <source media="(max-width: 992px)" srcSet="/images/opt/FineDining-mobile.webp" width={480} height={270} />
+              <img 
+                src="/images/opt/FineDining-desktop.webp" 
+                alt="Dining Essentials" 
+                className="panel-img panel-img-dining"
+                width={1200}
+                height={675}
+                decoding="async"
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
+              />
+            </picture>
             <div className="panel-vignette-bottom" />
           </div>
           {/* Diagonal blur and white fade overlays following identical diagonal angle across full section */}
@@ -33,13 +38,18 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Panel 2: Professional Kitchen Equipment */}
         <div className="hero-panel hero-panel-2">
           <div className="panel-inner panel-inner-2">
-            <img 
-              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/KitchenEquipment.webp" 
-              alt="Professional Kitchen Equipment" 
-              className="panel-img panel-img-kitchen"
-              decoding="async"
-              {...({ fetchpriority: 'high' } as Record<string, string>)}
-            />
+            <picture>
+              <source media="(max-width: 992px)" srcSet="/images/opt/KitchenEquipment-mobile.webp" width={480} height={270} />
+              <img 
+                src="/images/opt/KitchenEquipment-desktop.webp" 
+                alt="Professional Kitchen Equipment" 
+                className="panel-img panel-img-kitchen"
+                width={1200}
+                height={675}
+                decoding="async"
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
+              />
+            </picture>
             <div className="panel-vignette-bottom" />
           </div>
         </div>
@@ -47,13 +57,18 @@ export const Hero: React.FC<HeroProps> = ({
         {/* Panel 3: Hotel & Guest Amenities */}
         <div className="hero-panel hero-panel-3">
           <div className="panel-inner panel-inner-3">
-            <img 
-              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/HotelAmenities.webp" 
-              alt="Hotel and Guest Amenities" 
-              className="panel-img panel-img-amenities"
-              decoding="async"
-              {...({ fetchpriority: 'high' } as Record<string, string>)}
-            />
+            <picture>
+              <source media="(max-width: 992px)" srcSet="/images/opt/HotelAmenities-mobile.webp" width={480} height={270} />
+              <img 
+                src="/images/opt/HotelAmenities-desktop.webp" 
+                alt="Hotel and Guest Amenities" 
+                className="panel-img panel-img-amenities"
+                width={1200}
+                height={675}
+                decoding="async"
+                {...({ fetchpriority: 'high' } as Record<string, string>)}
+              />
+            </picture>
             <div className="panel-vignette-bottom" />
           </div>
         </div>
@@ -129,27 +144,33 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="hero-industries-row">
             <div className="industry-item">
               <img 
-                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_hotel_lg.webp" 
+                src="/images/opt/icon_hotel_lg.webp" 
                 alt="Hotels" 
                 className="industry-icon-img" 
+                width={36}
+                height={36}
                 decoding="async"
               />
               <span className="industry-label">Hotels</span>
             </div>
             <div className="industry-item">
               <img 
-                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_restaurant_lg.webp" 
+                src="/images/opt/icon_restaurant_lg.webp" 
                 alt="Restaurants & Cafes" 
                 className="industry-icon-img" 
+                width={36}
+                height={36}
                 decoding="async"
               />
               <span className="industry-label">Restaurants &amp; Cafes</span>
             </div>
             <div className="industry-item">
               <img 
-                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_catering_lg.webp" 
+                src="/images/opt/icon_catering_lg.webp" 
                 alt="Catering" 
                 className="industry-icon-img" 
+                width={36}
+                height={36}
                 decoding="async"
               />
               <span className="industry-label">Catering</span>

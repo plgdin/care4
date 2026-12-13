@@ -44,13 +44,18 @@ export const AboutSnippet: React.FC<AboutSnippetProps> = ({ onLearnMore }) => {
         {/* Right Column Image */}
         <div className="about-snippet-right">
           <div className="about-image-card">
-            <img
-              src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/about_restaurant_setting.webp"
-              alt="Care4 Hospitality Table Setting"
-              className="about-snippet-img"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source media="(max-width: 640px)" srcSet="/images/opt/about_restaurant_setting-mobile.webp" width={640} height={480} />
+              <img
+                src="/images/opt/about_restaurant_setting-desktop.webp"
+                alt="Care4 Hospitality Table Setting"
+                className="about-snippet-img"
+                width={1000}
+                height={750}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
         </div>
       </div>

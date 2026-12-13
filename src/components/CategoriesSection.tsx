@@ -7,6 +7,24 @@ interface CategoriesSectionProps {
   onSelectCategory: (catId: string) => void;
 }
 
+const OPTIMIZED_CATEGORY_IMAGES = new Set([
+  'crockery_category_tableware.webp',
+  'cutlery_category_flatware.webp',
+  'luxury_hotel_linen.webp',
+  'hotel_bath_slippers.webp',
+  'kitchen_utensils_category.webp',
+  'category_housekeeping.webp',
+  'commercial_cleaning_chemicals.webp',
+  'commercial_kitchen_equipment.webp'
+]);
+
+function categoryImgSrc(url: string): string {
+  const fn = url.split('/').pop() ?? '';
+  return url.includes('/care4-media/media/') && OPTIMIZED_CATEGORY_IMAGES.has(fn)
+    ? `/images/opt/cat-${fn}`
+    : url;
+}
+
 export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll, onSelectCategory }) => {
   return (
     <section className="categories-section" id="categories-section">
@@ -51,7 +69,15 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
               }}
             >
               <div className="card-image-box">
-                <img src={cat.image} alt={cat.title} className="card-img" loading="lazy" decoding="async" />
+                <img
+                  src={categoryImgSrc(cat.image)}
+                  alt={cat.title}
+                  className="card-img"
+                  width={640}
+                  height={478}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="card-meta">
                 <h3 className="card-title">{cat.title}</h3>

@@ -47,9 +47,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
           <div className="footer-col col-brand">
             <div className="footer-brand-header">
               <img 
-                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/care4_logo.webp"
+                src="/images/opt/care4_logo.webp"
                 alt="Care4 Associates"
                 className="footer-brand-logo-img" 
+                width={180}
+                height={60}
                 loading="lazy"
                 decoding="async"
               />
@@ -167,9 +169,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
           <div className="footer-col col-motto">
             <div className="motto-box">
               <img 
-                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/hospitality_refined_clean.webp" 
+                src="/images/opt/hospitality_refined_clean.webp" 
                 alt="Hospitality refined. A cleaner. Safer. Better tomorrow." 
                 className="hospitality-refined-img"
+                width={420}
+                height={180}
                 loading="lazy"
                 decoding="async"
               />

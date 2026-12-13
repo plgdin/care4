@@ -94,9 +94,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           aria-label="Care4 Associates Home"
         >
           <img 
-            src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/care4_logo.webp" 
+            src="/images/opt/care4_logo.webp" 
             alt="Care4 Associates" 
             className="navbar-logo-img"
+            width={192}
+            height={64}
+            decoding="async"
           />
         </button>
 

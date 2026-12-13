@@ -10,13 +10,18 @@ export const ValueProps: React.FC<ValuePropsSectionProps> = ({ onGetQuote }) => 
     <section className="valueprops-section" id="supporting-hospitality">
       {/* Full-bleed background image across the entire banner */}
       <div className="valueprops-bg-wrapper">
-        <img 
-          src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/centerimage_f8709305.webp" 
-          alt="Hospitality Room Comfort" 
-          className="valueprops-bg-img" 
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source media="(max-width: 640px)" srcSet="/images/opt/centerimage_f8709305-mobile.webp" width={720} height={270} />
+          <img 
+            src="/images/opt/centerimage_f8709305-desktop.webp" 
+            alt="Hospitality Room Comfort" 
+            className="valueprops-bg-img" 
+            width={1400}
+            height={525}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <div className="valueprops-gradient-overlay" />
       </div>
 

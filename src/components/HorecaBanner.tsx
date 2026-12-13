@@ -16,9 +16,11 @@ export const HorecaBanner: React.FC = () => {
               {/* Exact user-provided HO|RE|CA| Logo */}
               <div className="horeca-brand-logo">
                 <img 
-                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/horeca_logo.webp" 
+                  src="/images/opt/horeca_logo.webp" 
                   alt="HO|RE|CA|" 
                   className="horeca-brand-logo-img" 
+                  width={296}
+                  height={71}
                   loading="lazy"
                   decoding="async"
                 />
@@ -47,9 +49,11 @@ export const HorecaBanner: React.FC = () => {
             <div className="horeca-pillar">
               <div className="pillar-icon-box">
                 <img 
-                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_hotel_lg.webp" 
+                  src="/images/opt/icon_hotel_lg.webp" 
                   alt="Hotels Icon" 
                   className="pillar-icon-img" 
+                  width={64}
+                  height={64}
                   loading="lazy"
                   decoding="async"
                 />
@@ -69,9 +73,11 @@ export const HorecaBanner: React.FC = () => {
             <div className="horeca-pillar">
               <div className="pillar-icon-box">
                 <img 
-                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_restaurant_lg.webp" 
+                  src="/images/opt/icon_restaurant_lg.webp" 
                   alt="Restaurants & Cafes Icon" 
                   className="pillar-icon-img" 
+                  width={64}
+                  height={64}
                   loading="lazy"
                   decoding="async"
                 />
@@ -91,9 +97,11 @@ export const HorecaBanner: React.FC = () => {
             <div className="horeca-pillar">
               <div className="pillar-icon-box">
                 <img 
-                  src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/icon_catering_lg.webp" 
+                  src="/images/opt/icon_catering_lg.webp" 
                   alt="Catering Icon" 
                   className="pillar-icon-img" 
+                  width={64}
+                  height={64}
                   loading="lazy"
                   decoding="async"
                 />

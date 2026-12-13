@@ -846,6 +846,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                     src={product.image}
                     alt={product.title}
                     className="lb-card-img"
+                    width={640}
+                    height={400}
                     loading="lazy"
                     decoding="async"
                   />

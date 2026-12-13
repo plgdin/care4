@@ -126,13 +126,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenQuote }) => {
           {/* Right Column Image & Floating Stats */}
           <div className="our-story-right">
             <div className="story-image-card">
-              <img
-                src="https://padcjnjhdyfhveodiqtq.supabase.co/storage/v1/object/public/care4-media/media/about_restaurant_setting.webp"
-                alt="Hospitality Dining Experience"
-                className="story-img"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source media="(max-width: 640px)" srcSet="/images/opt/about_restaurant_setting-mobile.webp" width={640} height={480} />
+                <img
+                  src="/images/opt/about_restaurant_setting-desktop.webp"
+                  alt="Hospitality Dining Experience"
+                  className="story-img"
+                  width={1000}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               {/* Floating Stats Card matching Figma */}
               <div className="floating-stats-card">
                 {ABOUT_STATS.map((stat, i) => (

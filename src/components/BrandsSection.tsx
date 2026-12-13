@@ -6,6 +6,24 @@ interface BrandsSectionProps {
   onViewAllBrands?: () => void;
 }
 
+const OPTIMIZED_BRAND_LOGOS = new Set([
+  'dinewell_logo_clean.webp',
+  'bharath_potteries_logo_clean.webp',
+  'milton_logo_clean.webp',
+  'fresh_n_fine_clean.webp',
+  'sac_chemicals_logo_clean.webp',
+  'conta_logo_clean.webp',
+  'kimberly_clark_logo_clean.webp',
+  '3m_logo_clean.webp'
+]);
+
+function brandLogoSrc(url: string): string {
+  const fn = url.split('/').pop() ?? '';
+  return url.includes('/care4-media/media/') && OPTIMIZED_BRAND_LOGOS.has(fn)
+    ? `/images/opt/brand-${fn}`
+    : url;
+}
+
 export const BrandsSection: React.FC<BrandsSectionProps> = ({ onViewAllBrands }) => {
   return (
     <section className="brands-section" id="brands-section">
@@ -35,9 +53,11 @@ export const BrandsSection: React.FC<BrandsSectionProps> = ({ onViewAllBrands })
                       className={`brand-logo-cell${row.length % 2 === 1 && i === row.length - 1 ? ' is-row-odd-last' : ''}`}
                     >
                       <img
-                        src={brand.logo}
+                        src={brandLogoSrc(brand.logo)}
                         alt={brand.name}
                         className="brand-logo-img"
+                        width={135}
+                        height={40}
                         loading="lazy"
                         decoding="async"
                         style={brand.scale ? { transform: `scale(${brand.scale})`, transformOrigin: 'center center' } : undefined}
