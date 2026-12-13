@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CATEGORIES_DATA } from '../data/siteData';
 
 interface CategoriesSectionProps {
@@ -26,6 +26,32 @@ function categoryImgSrc(url: string): string {
 }
 
 export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll, onSelectCategory }) => {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.children.length === 0) return;
+    const firstCard = track.children[0] as HTMLElement;
+    const step = firstCard.offsetWidth + 14;
+    if (step <= 0) return;
+    const idx = Math.round(track.scrollLeft / step);
+    setActiveIndex(Math.max(0, Math.min(CATEGORIES_DATA.length - 1, idx)));
+  };
+
+  const scrollToCard = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const clamped = Math.max(0, Math.min(CATEGORIES_DATA.length - 1, index));
+    const card = track.children[clamped] as HTMLElement | undefined;
+    if (!card) return;
+    track.scrollTo({
+      left: card.offsetLeft - 20,
+      behavior: 'smooth'
+    });
+    setActiveIndex(clamped);
+  };
+
   return (
     <section className="categories-section" id="categories-section">
       <div className="categories-container">
@@ -51,8 +77,13 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
           </div>
         </div>
 
-        {/* Categories Grid */}
-        <div className="categories-grid">
+        {/* Categories Grid (Desktop) / Swipe Carousel (Mobile) */}
+        <div
+          ref={trackRef}
+          className="categories-grid"
+          onScroll={handleTrackScroll}
+          aria-label="Product categories"
+        >
           {CATEGORIES_DATA.map((cat) => (
             <div 
               key={cat.id} 
@@ -90,6 +121,43 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Mobile Swipe Controls & Progress Dots */}
+        <div className="categories-mobile-controls" aria-label="Category carousel navigation">
+          <button
+            type="button"
+            className="cat-nav-arrow"
+            onClick={() => scrollToCard(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            aria-label="Previous category"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          <div className="cat-dots-row" role="tablist" aria-label="Category slide indicators">
+            {CATEGORIES_DATA.map((cat, idx) => (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={activeIndex === idx}
+                aria-label={`Show ${cat.title}`}
+                className={`cat-dot${activeIndex === idx ? ' active' : ''}`}
+                onClick={() => scrollToCard(idx)}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="cat-nav-arrow"
+            onClick={() => scrollToCard(activeIndex + 1)}
+            disabled={activeIndex === CATEGORIES_DATA.length - 1}
+            aria-label="Next category"
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
 
@@ -164,9 +232,19 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
           display: flex;
           flex-direction: column;
         }
-        .category-card:hover {
-          transform: translateY(-6px);
-          box-shadow: var(--shadow-hover);
+        @media (hover: hover) and (pointer: fine) {
+          .category-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+          }
+          .category-card:hover .card-img {
+            transform: scale(1.04);
+          }
+          .category-card:hover .arrow-btn {
+            background-color: var(--color-accent-red);
+            color: #ffffff;
+            transform: translateX(4px);
+          }
         }
         .card-image-box {
           width: 100%;
@@ -179,9 +257,6 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
           height: 100%;
           object-fit: cover;
           transition: transform 0.5s ease;
-        }
-        .category-card:hover .card-img {
-          transform: scale(1.04);
         }
         .card-meta {
           padding: 24px;
@@ -219,10 +294,8 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
           justify-content: center;
           transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
         }
-        .category-card:hover .arrow-btn {
-          background-color: var(--color-accent-red);
-          color: #ffffff;
-          transform: translateX(4px);
+        .categories-mobile-controls {
+          display: none;
         }
         @media (max-width: 1100px) {
           .categories-grid {
@@ -233,15 +306,95 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ onViewAll,
             align-items: flex-start;
           }
         }
-        @media (max-width: 600px) {
-          .categories-grid {
-            grid-template-columns: 1fr;
+        @media (max-width: 768px) {
+          .categories-section {
+            padding: 64px 0;
           }
           .categories-container {
             padding: 0 20px;
           }
+          .categories-header {
+            gap: 20px;
+            margin-bottom: 28px;
+          }
           .categories-title {
             font-size: 32px;
+          }
+          .categories-desc {
+            font-size: 16px;
+          }
+          .categories-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding-left: 20px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            margin: 0 -20px;
+            padding: 4px 20px 14px;
+          }
+          .categories-grid::-webkit-scrollbar {
+            display: none;
+          }
+          .category-card {
+            flex: 0 0 76%;
+            max-width: 300px;
+            scroll-snap-align: start;
+          }
+          .card-image-box {
+            height: 200px;
+          }
+          .card-meta {
+            padding: 18px;
+          }
+          .card-title {
+            font-size: 20px;
+          }
+          .card-subtitle {
+            font-size: 14.5px;
+            margin-bottom: 14px;
+          }
+          .categories-mobile-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+          }
+          .cat-nav-arrow {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--color-navy-dark);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(15, 28, 45, 0.06);
+            transition: opacity 0.15s ease, background-color 0.15s ease;
+          }
+          .cat-nav-arrow:disabled {
+            opacity: 0.35;
+            cursor: default;
+          }
+          .cat-dots-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          }
+          .cat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #cbd5e1;
+            transition: width 0.2s ease, background-color 0.2s ease;
+          }
+          .cat-dot.active {
+            width: 22px;
+            background: var(--color-accent-red);
           }
         }
       `}</style>
