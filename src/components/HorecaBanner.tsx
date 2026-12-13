@@ -94,7 +94,7 @@ export const HorecaBanner: React.FC = () => {
             <div className="pillar-divider" />
 
             {/* Pillar 3: Catering */}
-            <div className="horeca-pillar">
+            <div className="horeca-pillar horeca-pillar-catering">
               <div className="pillar-icon-box">
                 <img 
                   src="/images/opt/icon_catering_lg.webp" 
@@ -298,7 +298,7 @@ export const HorecaBanner: React.FC = () => {
             padding: 0 20px;
           }
           .horeca-card {
-            padding: 32px 20px;
+            padding: 32px 18px;
             border-radius: 18px;
           }
           .horeca-brand-logo-img {
@@ -311,8 +311,14 @@ export const HorecaBanner: React.FC = () => {
             font-size: 14.5px;
           }
           .horeca-pillars-grid {
-            grid-template-columns: 1fr;
-            gap: 28px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 14px;
+            row-gap: 28px;
+            align-items: flex-start;
+          }
+          .horeca-pillar-catering {
+            grid-column: 1 / -1;
+            justify-self: center;
           }
           .pillar-divider {
             display: none;
@@ -326,10 +332,20 @@ export const HorecaBanner: React.FC = () => {
             width: 48px;
           }
           .pillar-title {
-            font-size: 19px;
+            font-size: clamp(16.5px, 4.4vw, 19px);
+            white-space: normal;
+            height: auto;
+            min-height: 28px;
+            line-height: 1.25;
           }
           .pillar-list li {
-            font-size: 15px;
+            font-size: clamp(13px, 3.6vw, 15px);
+            white-space: normal;
+            align-items: flex-start;
+            gap: 7px;
+          }
+          .pillar-list li::before {
+            margin-top: 6px;
           }
         }
       `}</style>

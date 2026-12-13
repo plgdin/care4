@@ -129,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
           </div>
 
           {/* Col 2: Quick Links */}
-          <div className="footer-col">
+          <div className="footer-col col-quicklinks">
             <h3 className="footer-col-title">Quick Links</h3>
             <ul className="footer-links-list">
               <li><a href="/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}>Home</a></li>
@@ -141,7 +141,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
           </div>
 
           {/* Col 3: Industries */}
-          <div className="footer-col">
+          <div className="footer-col col-industries">
             <h3 className="footer-col-title">Industries</h3>
             <ul className="footer-links-list">
               <li><button onClick={() => onNavigate('products', undefined, 'Hotels')}>Hotels</button></li>
@@ -152,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
           </div>
 
           {/* Col 4: Products */}
-          <div className="footer-col">
+          <div className="footer-col col-products">
             <h3 className="footer-col-title">Products</h3>
             <ul className="footer-links-list">
               {CATEGORY_FILTERS.map(category => (
@@ -484,28 +484,69 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenC
             gap: 20px;
           }
           .footer-nav-grid {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 28px;
+          }
+          .col-motto {
+            grid-column: 1 / -1;
+            justify-content: center;
+            padding-top: 8px;
           }
           .motto-box {
             border-left: none;
             padding-left: 0;
+            justify-content: center;
           }
         }
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
           .site-footer {
-            padding: 32px 0 16px 0;
+            padding: 36px 0 18px 0;
           }
           .footer-container {
             padding: 0 20px;
           }
+          .cta-headline {
+            font-size: clamp(28px, 7vw, 36px);
+          }
           .footer-nav-grid {
-            grid-template-columns: 1fr;
-            gap: 24px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 20px;
+            row-gap: 22px;
+            padding-bottom: 24px;
+          }
+          .col-brand {
+            grid-column: 1 / -1;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5e7eb;
+          }
+          .col-brand .footer-contact-info-block,
+          .col-brand .footer-map-action {
+            margin-bottom: 0;
+          }
+          .col-products {
+            grid-column: 1 / -1;
+            padding-top: 18px;
+            border-top: 1px solid rgba(229, 231, 235, 0.75);
+          }
+          .col-products .footer-links-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 20px;
+            row-gap: 9px;
+          }
+          .col-motto {
+            grid-column: 1 / -1;
+            justify-content: center;
+            padding-top: 18px;
+            border-top: 1px solid rgba(229, 231, 235, 0.75);
+          }
+          .hospitality-refined-img {
+            max-width: 220px;
+            margin: 0 auto;
           }
           .footer-bottom-bar {
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             text-align: center;
           }
         }

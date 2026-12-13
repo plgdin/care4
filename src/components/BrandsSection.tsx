@@ -219,11 +219,15 @@ export const BrandsSection: React.FC<BrandsSectionProps> = ({ onViewAllBrands })
             padding: 0 20px;
           }
           .brands-row {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
           }
-          .brand-logo-cell.is-row-odd-last {
-            grid-column: 1 / -1;
-            border-right: none;
+          .brand-logo-cell {
+            height: 76px;
+            padding: 10px 10px;
+          }
+          .brand-logo-img {
+            max-width: 85%;
+            max-height: 32px;
           }
           .brands-title {
             font-size: 28px;
