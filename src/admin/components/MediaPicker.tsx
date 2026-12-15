@@ -326,7 +326,9 @@ export function BrochureField({ label, value, onChange, notify, hint }: Brochure
       notify({
         tone: 'success',
         title: 'Catalogue PDF uploaded',
-        message: `${file.name} (${formatBytes(result.size)})`
+        message: result.compressed
+          ? `${file.name} (compressed ${formatBytes(result.originalSize)} → ${formatBytes(result.size)})`
+          : `${file.name} (${formatBytes(result.size)})`
       });
     } catch (error) {
       notify({

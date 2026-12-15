@@ -3,25 +3,39 @@ import nodemailer from 'nodemailer';
 import { z } from 'zod';
 import {
   bodyObject,
+  clientIp,
   fail,
   methodNotAllowed,
   requireSameOrigin,
   sendJson
 } from '../server/lib/http';
+import { createRateLimiter } from '../server/lib/rateLimit';
 
 export const config = { api: { bodyParser: { sizeLimit: '128kb' } } };
 
 const DEFAULT_INQUIRY_EMAIL = 'carefour2027@gmail.com';
-const recentSubmissions = new Map<string, number[]>();
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_SUBMISSIONS = 6;
+const inquiryLimiter = createRateLimiter({
+  windowMs: 10 * 60 * 1000,
+  maxRequests: 6
+});
+
+const stripHeaderChars = (value: string): string =>
+  value.replace(/[\r\n\0\u000b\u000c]+/g, ' ').trim();
 
 const inquiryEmailSchema = z
   .object({
     type: z.enum(['quote', 'contact']).default('contact'),
     name: z.string().trim().min(1, 'Name is required').max(160),
     company: z.string().trim().max(240).optional().default(''),
-    email: z.string().trim().max(240).optional().default(''),
+    email: z
+      .string()
+      .trim()
+      .max(240)
+      .refine(val => val === '' || z.string().email().safeParse(val).success, {
+        message: 'Please enter a valid email address'
+      })
+      .optional()
+      .default(''),
     phone: z.string().trim().max(60).optional().default(''),
     industry: z.string().trim().max(160).optional().default(''),
     message: z.string().trim().max(5000).optional().default(''),
@@ -33,24 +47,6 @@ const inquiryEmailSchema = z
     message: 'An email address or phone number is required',
     path: ['email']
   });
-
-function clientIp(req: VercelRequest) {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string') return forwarded.split(',')[0].trim();
-  return req.socket?.remoteAddress ?? 'unknown';
-}
-
-function isThrottled(ip: string) {
-  const now = Date.now();
-  const recent = (recentSubmissions.get(ip) ?? []).filter(time => now - time < WINDOW_MS);
-  if (recent.length >= MAX_SUBMISSIONS) {
-    recentSubmissions.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  recentSubmissions.set(ip, recent);
-  return false;
-}
 
 function escapeHtml(value: string) {
   return value
@@ -65,7 +61,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
   if (!requireSameOrigin(req, res)) return;
 
-  if (isThrottled(clientIp(req))) {
+  if (inquiryLimiter.isLimited(clientIp(req))) {
     return fail(res, 429, 'Too many submissions. Please try again later.');
   }
 
@@ -103,7 +99,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const smtpHost = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com';
   const smtpPort = Number(process.env.SMTP_PORT || 465);
   const label = data.type === 'quote' ? 'Quote Request' : 'Inquiry';
-  const subject = `[Care4 ${label}] ${data.name}${data.company ? ` - ${data.company}` : ''}`;
+  const safeName = stripHeaderChars(data.name);
+  const safeCompany = stripHeaderChars(data.company);
+  const safeEmail = stripHeaderChars(data.email);
+  const subject = `[Care4 ${label}] ${safeName}${safeCompany ? ` - ${safeCompany}` : ''}`;
 
   const text = [
     `Care4 Associates - ${label}`,
@@ -146,7 +145,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     await transporter.sendMail({
       from: `"Care4 Website" <${smtpUser}>`,
       to: toEmail,
-      replyTo: data.email || undefined,
+      replyTo: safeEmail || undefined,
       subject,
       text,
       html

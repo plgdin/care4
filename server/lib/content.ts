@@ -8,6 +8,28 @@ export const DRAFT_KEY = 'draft';
 export const PUBLISHED_KEY = 'published';
 export const PUBLISH_STATE_KEY = 'publish_state';
 
+export function isSafeAssetUrl(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('/')) {
+    return !trimmed.startsWith('//');
+  }
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+const safeAssetUrlSchema = (max = 1000) =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(max)
+    .refine(isSafeAssetUrl, 'Must be a valid http(s) URL or root-relative path');
+
 const highlightSchema = z.object({
   label: z.string().trim().min(1).max(120),
   value: z.string().trim().min(1).max(2000)
@@ -31,15 +53,21 @@ const productSchema = z.object({
   title: z.string().trim().min(1).max(200),
   subtitle: z.string().trim().max(300).default(''),
   details: z.string().trim().max(4000).default(''),
-  image: z.string().trim().min(1).max(1000),
+  image: safeAssetUrlSchema(),
   category: z.string().trim().min(1).max(120),
   brands: z.array(z.string().trim().min(1).max(120)).max(10).default([]),
   industries: z.array(z.string().trim().min(1).max(120)).max(20).default([]),
   factors: z.array(z.string().trim().min(1).max(120)).max(20).default([]),
   detail: detailSchema.nullable().default(null),
-  galleryImages: z.array(z.string().trim().min(1).max(1000)).max(20).default([]),
+  galleryImages: z.array(safeAssetUrlSchema()).max(20).default([]),
   specs: z.array(highlightSchema).max(60).default([]),
-  brochure: z.string().trim().max(1000).nullable().default(null),
+  brochure: z
+    .string()
+    .trim()
+    .max(1000)
+    .refine(val => val === '' || isSafeAssetUrl(val), 'Must be a valid http(s) URL or root-relative path')
+    .nullable()
+    .default(null),
   hidden: z.boolean().default(false),
   order: z.number().int().min(0).max(100000).default(0)
 });
@@ -48,14 +76,14 @@ const categorySchema = z.object({
   id: z.string().trim().regex(/^[a-z0-9][a-z0-9-]*$/, 'Category id must be a lowercase slug'),
   title: z.string().trim().min(1).max(120),
   subtitle: z.string().trim().max(400).default(''),
-  image: z.string().trim().min(1).max(1000),
+  image: safeAssetUrlSchema(),
   catalogLabel: z.string().trim().min(1).max(120),
   order: z.number().int().min(0).max(10000).default(0)
 });
 
 const brandSchema = z.object({
   name: z.string().trim().min(1).max(120),
-  logo: z.string().trim().min(1).max(1000),
+  logo: safeAssetUrlSchema(),
   scale: z.number().min(0.2).max(3).optional()
 });
 
@@ -64,7 +92,7 @@ export const contentSchema = z.object({
   updatedAt: z.string().trim().min(1),
   categories: z.array(categorySchema).min(1).max(60),
   brandRows: z.array(z.array(brandSchema).max(60)).max(30),
-  brandBrochures: z.record(z.string(), z.string().trim().max(1000)).default({}),
+  brandBrochures: z.record(z.string(), safeAssetUrlSchema()).default({}),
   products: z.array(productSchema).max(5000)
 });
 
@@ -251,6 +279,53 @@ export async function getDraftContent(): Promise<StoredContent> {
   }
 
   return { content: seed, etag: null, savedAt: null, source: 'seed' };
+}
+
+export async function getPublishedContent(): Promise<ContentData | null> {
+  if (!isSupabaseConfigured()) return null;
+  try {
+    const published = await readDocument<ContentEnvelope>(PUBLISHED_KEY);
+    return published?.data?.content ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function findAssetReferences(
+  content: ContentData,
+  canonicalUrl: string,
+  prefix?: string
+): string[] {
+  const stripQuery = (raw: string): string => {
+    try {
+      const parsed = new URL(raw, 'https://care4associates.com');
+      return `${parsed.origin}${parsed.pathname}`;
+    } catch {
+      return raw.split('?')[0].split('#')[0];
+    }
+  };
+  const tag = (label: string) => (prefix ? `${prefix} ${label}` : label);
+  const refs: string[] = [];
+
+  for (const product of content.products) {
+    if (
+      stripQuery(product.image) === canonicalUrl ||
+      product.galleryImages.some(img => stripQuery(img) === canonicalUrl) ||
+      (product.brochure ? stripQuery(product.brochure) === canonicalUrl : false)
+    ) {
+      refs.push(tag(`product: ${product.title}`));
+    }
+  }
+  for (const category of content.categories) {
+    if (stripQuery(category.image) === canonicalUrl) refs.push(tag(`category: ${category.title}`));
+  }
+  for (const brand of content.brandRows.flat()) {
+    if (stripQuery(brand.logo) === canonicalUrl) refs.push(tag(`brand: ${brand.name}`));
+  }
+  for (const [brand, brochureUrl] of Object.entries(content.brandBrochures)) {
+    if (stripQuery(brochureUrl) === canonicalUrl) refs.push(tag(`brand catalogue: ${brand}`));
+  }
+  return refs;
 }
 
 export async function saveDraft(content: ContentData, ifMatch?: string) {

@@ -616,7 +616,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                 alt="Hospitality Tableware & Equipment Collection"
                 className="product-hero-img"
                 decoding="async"
-                {...({ fetchpriority: 'high' } as Record<string, string>)}
+                ref={img => {
+                  if (img) img.setAttribute('fetchpriority', 'high');
+                }}
               />
               <div className="product-hero-img-gradient" />
             </div>

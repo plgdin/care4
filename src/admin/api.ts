@@ -178,13 +178,17 @@ export const api = {
       throw new ApiError(415, 'Please choose a valid PDF file.');
     }
 
+    const { compressPdfForUpload } = await import('../utils/pdfCompressor');
+    const { uploadFile, originalSize, compressedSize, compressed } =
+      await compressPdfForUpload(file);
+
     const signed = await request<{ signedUrl: string; publicUrl: string; pathname: string }>(
       '/api/media/upload?kind=pdf',
       {
         method: 'POST',
         body: JSON.stringify({
-          filename: file.name,
-          size: file.size,
+          filename: uploadFile.name,
+          size: uploadFile.size,
           contentType: 'application/pdf'
         })
       }
@@ -193,13 +197,19 @@ export const api = {
     const uploadRes = await fetch(signed.signedUrl, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/pdf' },
-      body: file
+      body: uploadFile
     });
     if (!uploadRes.ok) {
       throw new ApiError(uploadRes.status, 'Could not upload the PDF to storage.');
     }
 
-    return { url: signed.publicUrl, pathname: signed.pathname, size: file.size };
+    return {
+      url: signed.publicUrl,
+      pathname: signed.pathname,
+      size: compressedSize,
+      originalSize,
+      compressed
+    };
   }
 };
 

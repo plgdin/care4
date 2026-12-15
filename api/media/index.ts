@@ -1,6 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { requireAuth } from '../../server/lib/auth';
-import { getDraftContent } from '../../server/lib/content';
+import {
+  findAssetReferences,
+  getDraftContent,
+  getPublishedContent
+} from '../../server/lib/content';
 import {
   fail,
   methodNotAllowed,
@@ -104,29 +108,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const objectPath = decodeURIComponent(parsed.pathname.slice(prefix.length));
-    const stored = await getDraftContent();
-    const usedIn: string[] = [];
-    const imageUrl = parsed.toString();
-    const content = stored.content;
-
-    for (const product of content.products) {
-      if (
-        product.image === imageUrl ||
-        product.galleryImages.includes(imageUrl) ||
-        product.brochure === imageUrl
-      ) {
-        usedIn.push(`product: ${product.title}`);
-      }
-    }
-    for (const category of content.categories) {
-      if (category.image === imageUrl) usedIn.push(`category: ${category.title}`);
-    }
-    for (const brand of content.brandRows.flat()) {
-      if (brand.logo === imageUrl) usedIn.push(`brand: ${brand.name}`);
-    }
-    for (const [brand, brochureUrl] of Object.entries(content.brandBrochures)) {
-      if (brochureUrl === imageUrl) usedIn.push(`brand catalogue: ${brand}`);
-    }
+    const canonicalUrl = `${parsed.origin}${parsed.pathname}`;
+    const [stored, published] = await Promise.all([getDraftContent(), getPublishedContent()]);
+    const usedIn = [
+      ...findAssetReferences(stored.content, canonicalUrl),
+      ...(published ? findAssetReferences(published, canonicalUrl, '[live]') : [])
+    ];
 
     const force = req.query.force === '1';
     if (usedIn.length > 0 && !force) {

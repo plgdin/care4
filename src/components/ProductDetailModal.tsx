@@ -4,7 +4,8 @@ import {
   FileText,
   ArrowRight,
   Utensils,
-  Package
+  Package,
+  ZoomIn
 } from 'lucide-react';
 import {
   ProductCatalogCard,
@@ -20,6 +21,9 @@ import { OriginButton } from './ui/origin-button';
 
 const CatalogueViewerModal = lazy(() =>
   import('./CatalogueViewerModal').then(m => ({ default: m.CatalogueViewerModal }))
+);
+const ImageLightboxModal = lazy(() =>
+  import('./ImageLightboxModal').then(m => ({ default: m.ImageLightboxModal }))
 );
 
 interface ProductDetailModalProps {
@@ -38,7 +42,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [portfolioCols, setPortfolioCols] = useState<2 | 3>(3);
   const [catalogueOpen, setCatalogueOpen] = useState(false);
-  const dialogRef = useAccessibleModal(Boolean(product) && !catalogueOpen, onClose);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const dialogRef = useAccessibleModal(Boolean(product) && !catalogueOpen && !lightboxOpen, onClose);
 
   // Match portfolio table column count to viewport width so last-row merges stay balanced
   useEffect(() => {
@@ -54,6 +59,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   useEffect(() => {
     setActiveImageIndex(0);
     setCatalogueOpen(false);
+    setLightboxOpen(false);
   }, [product]);
 
   if (!product) return null;
@@ -116,18 +122,28 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="pdm-body">
           {/* Left Column: Main Image & Gallery Thumbnails */}
           <div className="pdm-left-col">
-            <div className="pdm-main-img-card">
+            <button
+              type="button"
+              className="pdm-main-img-card"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`Open enlarged zoomable image of ${product.title}`}
+              title="Click to enlarge & zoom"
+            >
               <img
                 src={currentMainImage}
                 alt={product.title}
                 className="pdm-main-img pdm-main-img--cover"
               />
-            </div>
+              <span className="pdm-zoom-hint" aria-hidden="true">
+                <ZoomIn size={14} />
+                <span>Zoom</span>
+              </span>
+            </button>
 
             {/* Thumbnails Row */}
             {gallery.length > 1 && (
               <div className="pdm-thumbs-row">
-                {gallery.slice(0, 3).map((imgUrl, idx) => (
+                {gallery.map((imgUrl, idx) => (
                   <button
                     key={imgUrl}
                     type="button"
@@ -351,6 +367,18 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           />
         </Suspense>
       )}
+      {lightboxOpen && (
+        <Suspense fallback={null}>
+          <ImageLightboxModal
+            isOpen={lightboxOpen}
+            images={gallery}
+            activeIndex={activeImageIndex}
+            title={product.title}
+            onIndexChange={setActiveImageIndex}
+            onClose={() => setLightboxOpen(false)}
+          />
+        </Suspense>
+      )}
 
       <style>{`
         .pdm-backdrop {
@@ -481,17 +509,59 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           overflow: hidden;
           background: #f8fafc;
           border: 1px solid #e2e8f0;
+          padding: 0;
+          cursor: zoom-in;
           position: relative;
           display: flex;
           align-items: center;
           justify-content: center;
+          transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+          will-change: transform;
+        }
+
+        .pdm-zoom-hint {
+          position: absolute;
+          right: 12px;
+          bottom: 12px;
+          z-index: 2;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 6px 11px;
+          border-radius: 9999px;
+          background: rgba(15, 23, 42, 0.78);
+          color: #ffffff;
+          font-family: var(--font-body);
+          font-size: 12.5px;
+          font-weight: 600;
+          backdrop-filter: blur(6px);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          transition: background-color 0.2s ease, transform 0.2s ease;
+          pointer-events: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+          .pdm-main-img-card:hover .pdm-zoom-hint {
+            background: rgba(2, 52, 141, 0.92);
+            transform: scale(1.04);
+          }
+        }
+
+        .pdm-main-img-card::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+          transform: translateX(-120%);
+          transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+          pointer-events: none;
         }
 
         .pdm-main-img {
           width: 100%;
           height: 100%;
           display: block;
-          transition: transform 0.25s ease;
+          transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .pdm-main-img--cover {
@@ -500,17 +570,30 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           padding: 0;
         }
 
-        .pdm-main-img-card:hover .pdm-main-img {
-          transform: scale(1.015);
+        @media (hover: hover) and (pointer: fine) {
+          .pdm-main-img-card:hover {
+            transform: scale(1.03);
+            border-color: #93c5fd;
+            box-shadow: 0 22px 44px -12px rgba(2, 52, 141, 0.22), 0 8px 20px rgba(15, 28, 45, 0.08);
+          }
+
+          .pdm-main-img-card:hover::after {
+            transform: translateX(120%);
+          }
+
+          .pdm-main-img-card:hover .pdm-main-img {
+            transform: scale(1.06);
+          }
         }
 
         .pdm-thumbs-row {
           display: flex;
+          flex-wrap: wrap;
           gap: 12px;
         }
 
         .pdm-thumb-btn {
-          flex: 1;
+          flex: 1 1 96px;
           height: 94px;
           border-radius: 10px;
           overflow: hidden;
@@ -518,7 +601,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           background: #f8fafc;
           border: 2px solid transparent;
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .pdm-thumb-btn img {
@@ -526,10 +609,36 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           height: 100%;
           object-fit: cover;
           display: block;
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .pdm-thumb-btn:hover {
-          border-color: #cbd5e1;
+        @media (hover: hover) and (pointer: fine) {
+          .pdm-thumb-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            border-color: #cbd5e1;
+            box-shadow: 0 8px 18px -6px rgba(15, 28, 45, 0.16);
+          }
+
+          .pdm-thumb-btn:hover img {
+            transform: scale(1.06);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .pdm-main-img-card,
+          .pdm-main-img-card::after,
+          .pdm-main-img,
+          .pdm-thumb-btn,
+          .pdm-thumb-btn img {
+            transition: none;
+          }
+          .pdm-main-img-card:hover,
+          .pdm-main-img-card:hover::after,
+          .pdm-main-img-card:hover .pdm-main-img,
+          .pdm-thumb-btn:hover,
+          .pdm-thumb-btn:hover img {
+            transform: none;
+          }
         }
 
         .pdm-thumb-btn.active {

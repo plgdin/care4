@@ -18,20 +18,50 @@ function resolveApiHandlerPath(pathname: string): string | null {
   return null;
 }
 
-function readJsonBody(req: IncomingMessage): Promise<unknown> {
+function parseSizeLimit(limit?: string): number {
+  if (!limit) return 1024 * 1024;
+  const match = /^(\d+(?:\.\d+)?)\s*(b|kb|mb)$/i.exec(limit.trim());
+  if (!match) return 1024 * 1024;
+  const value = Number(match[1]);
+  const unit = match[2].toLowerCase();
+  if (unit === 'mb') return Math.floor(value * 1024 * 1024);
+  if (unit === 'kb') return Math.floor(value * 1024);
+  return Math.floor(value);
+}
+
+function readJsonBody(
+  req: IncomingMessage,
+  maxBytes: number
+): Promise<{ ok: true; value: unknown } | { ok: false; status: number; message: string }> {
   return new Promise((resolveBody, rejectBody) => {
     const chunks: Buffer[] = [];
-    req.on('data', (chunk: Buffer) => chunks.push(chunk));
+    let total = 0;
+    let settled = false;
+
+    req.on('data', (chunk: Buffer) => {
+      if (settled) return;
+      total += chunk.length;
+      if (total > maxBytes) {
+        settled = true;
+        req.destroy();
+        resolveBody({ ok: false, status: 413, message: 'Payload too large' });
+        return;
+      }
+      chunks.push(chunk);
+    });
     req.on('end', () => {
-      if (chunks.length === 0) return resolveBody(undefined);
+      if (settled) return;
+      if (chunks.length === 0) return resolveBody({ ok: true, value: undefined });
       const raw = Buffer.concat(chunks).toString('utf8');
       try {
-        resolveBody(JSON.parse(raw));
+        resolveBody({ ok: true, value: JSON.parse(raw) });
       } catch {
-        resolveBody(undefined);
+        resolveBody({ ok: false, status: 400, message: 'Invalid JSON body' });
       }
     });
-    req.on('error', rejectBody);
+    req.on('error', err => {
+      if (!settled) rejectBody(err);
+    });
   });
 }
 
@@ -114,7 +144,16 @@ export default defineConfig(({ isSsrBuild }) => ({
               String(req.headers['content-type'] ?? '').includes('application/json');
 
             if (shouldParseBody) {
-              reqWithExtras.body = await readJsonBody(req);
+              const bodyConfig = mod.config?.api?.bodyParser;
+              const limitBytes = parseSizeLimit(
+                typeof bodyConfig === 'object' ? bodyConfig.sizeLimit : undefined
+              );
+              const parsedBody = await readJsonBody(req, limitBytes);
+              if (!parsedBody.ok) {
+                enhanceResponse(res).status(parsedBody.status).json({ error: parsedBody.message });
+                return;
+              }
+              reqWithExtras.body = parsedBody.value;
             }
 
             await mod.default(reqWithExtras, enhanceResponse(res));

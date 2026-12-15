@@ -19,22 +19,43 @@ export function methodNotAllowed(res: VercelResponse, allowed: string[]) {
   fail(res, 405, 'Method not allowed');
 }
 
+export function clientIp(req: VercelRequest): string {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim();
+  }
+  return req.socket?.remoteAddress ?? 'unknown';
+}
+
 /**
  * Rejects state-changing requests coming from another origin. Cookies are
- * SameSite=Lax, and this adds a second layer for deployed environments.
+ * SameSite=Lax, and this checks Origin (or Referer when Origin is absent).
  */
 export function isSameOrigin(req: VercelRequest): boolean {
+  const host = req.headers.host ?? req.headers['x-forwarded-host'];
+  const expectedHost = Array.isArray(host) ? host[0] : host;
+
   const origin = req.headers.origin;
-  if (!origin) return true;
-
-  const host = req.headers['x-forwarded-host'] ?? req.headers.host;
-  if (!host) return false;
-
-  try {
-    return new URL(origin).host === String(host);
-  } catch {
-    return false;
+  if (origin) {
+    if (!expectedHost) return false;
+    try {
+      return new URL(origin).host === String(expectedHost);
+    } catch {
+      return false;
+    }
   }
+
+  const referer = req.headers.referer;
+  if (referer) {
+    if (!expectedHost) return false;
+    try {
+      return new URL(referer).host === String(expectedHost);
+    } catch {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 export function requireSameOrigin(req: VercelRequest, res: VercelResponse): boolean {

@@ -90,6 +90,12 @@ function buildRouteJsonLd(route) {
   })}</script>`;
 }
 
+const escapeHtmlText = value =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const escapeHtmlAttr = value =>
+  escapeHtmlText(value).replace(/"/g, '&quot;');
+
 async function run() {
   const rootDir = process.cwd();
   const distDir = resolve(rootDir, 'dist');
@@ -101,18 +107,22 @@ async function run() {
     const appHtml = render(route.tab);
     const canonicalUrl = `${SITE_ORIGIN}${route.path}`;
     const routeLd = buildRouteJsonLd(route);
+    const safeTitle = escapeHtmlText(route.title);
+    const safeTitleAttr = escapeHtmlAttr(route.title);
+    const safeDescAttr = escapeHtmlAttr(route.description);
+    const safeUrlAttr = escapeHtmlAttr(canonicalUrl);
 
     let html = templateHtml
-      .replace(/<title>[^<]*<\/title>/, `<title>${route.title}</title>`)
-      .replace(/(<meta name="description" content=")[^"]*("\s*\/?>)/, `$1${route.description}$2`)
-      .replace(/(<link rel="canonical" href=")[^"]*("\s*\/?>)/, `$1${canonicalUrl}$2`)
-      .replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/, `$1${route.title}$2`)
-      .replace(/(<meta property="og:description" content=")[^"]*("\s*\/?>)/, `$1${route.description}$2`)
-      .replace(/(<meta property="og:url" content=")[^"]*("\s*\/?>)/, `$1${canonicalUrl}$2`)
-      .replace(/(<meta name="twitter:title" content=")[^"]*("\s*\/?>)/, `$1${route.title}$2`)
-      .replace(/(<meta name="twitter:description" content=")[^"]*("\s*\/?>)/, `$1${route.description}$2`)
-      .replace('</head>', `  ${routeLd}\n  </head>`)
-      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+      .replace(/<title>[^<]*<\/title>/, () => `<title>${safeTitle}</title>`)
+      .replace(/(<meta name="description" content=")[^"]*("\s*\/?>)/, (_, a, b) => `${a}${safeDescAttr}${b}`)
+      .replace(/(<link rel="canonical" href=")[^"]*("\s*\/?>)/, (_, a, b) => `${a}${safeUrlAttr}${b}`)
+      .replace(/(<meta property="og:title" content=")[^"]*("\s*\/?>)/, (_, a, b) => `${a}${safeTitleAttr}${b}`)
+      .replace(/(<meta property="og:description" content=")[^"]*("\s*\/?>)/, (_, a, b) => `${a}${safeDescAttr}${b}`)
+      .replace(/(<meta property="og:url" content=")[^"]*("\s*\/?>)/, (_, a, b) => `${a}${safeUrlAttr}${b}`)
+      .replace(/(<meta name="twitter:title" content=")[^"]*("\s*\/?>)/, (_, a, b) => `${a}${safeTitleAttr}${b}`)
+      .replace(/(<meta name="twitter:description" content=")[^"]*("\s*\/?>)/, (_, a, b) => `${a}${safeDescAttr}${b}`)
+      .replace('</head>', () => `  ${routeLd}\n  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
     if (route.path === '/') {
       await writeFile(resolve(distDir, 'index.html'), html);

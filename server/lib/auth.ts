@@ -41,12 +41,16 @@ export function parseCookies(req: VercelRequest): Record<string, string> {
   );
 }
 
+function cookieSecurityFlag(): string {
+  return process.env.NODE_ENV === 'production' || process.env.VERCEL === '1' ? '; Secure' : '';
+}
+
 export function setSessionCookies(
   res: VercelResponse,
   accessToken: string,
   refreshToken?: string
 ) {
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const secure = cookieSecurityFlag();
   const cookies = [
     `${SESSION_COOKIE}=${encodeURIComponent(accessToken)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_MAX_AGE_SECONDS}${secure}`
   ];
@@ -59,9 +63,10 @@ export function setSessionCookies(
 }
 
 export function clearSessionCookies(res: VercelResponse) {
+  const secure = cookieSecurityFlag();
   res.setHeader('Set-Cookie', [
-    `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`,
-    `${REFRESH_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`
+    `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`,
+    `${REFRESH_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`
   ]);
 }
 

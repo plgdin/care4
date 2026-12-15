@@ -13,31 +13,23 @@ import {
   ZoomOut
 } from 'lucide-react';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
+import {
+  buildPageTextEntry,
+  ensureAllPagesIndexed,
+  getOrCreatePdfIndex,
+  indexPage,
+  queryPdfIndex,
+  type PageTextEntry,
+  type PdfSearchIndex,
+  type SearchMatch,
+  type TextItemRecord
+} from '../utils/pdfSearchIndex';
 
 interface CatalogueViewerModalProps {
   isOpen: boolean;
   url: string | null;
   title?: string;
   onClose: () => void;
-}
-
-interface TextItemRecord {
-  str: string;
-  transform: number[];
-  width: number;
-  height: number;
-}
-
-interface PageTextEntry {
-  pageNumber: number;
-  items: TextItemRecord[];
-  itemRanges: Array<{ start: number; end: number }>;
-  combined: string;
-}
-
-interface SearchMatch {
-  pageNumber: number;
-  itemIndices: number[];
 }
 
 interface HighlightBox {
@@ -61,7 +53,9 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
   const manualZoomRef = useRef(false);
   const renderTaskRef = useRef<{ cancel: () => void; promise: Promise<void> } | null>(null);
   const pdfDocRef = useRef<import('pdfjs-dist').PDFDocumentProxy | null>(null);
-  const pageTextCacheRef = useRef<Map<number, PageTextEntry>>(new Map());
+  const pdfIndexRef = useRef<PdfSearchIndex | null>(null);
+  const searchSeqRef = useRef(0);
+  const navigatedDuringSearchRef = useRef(false);
 
   const getInitialScale = () => {
     if (typeof window === 'undefined') return 1.15;
@@ -91,6 +85,8 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     if (!isOpen || !url) return;
 
     let cancelled = false;
+    searchSeqRef.current += 1;
+    navigatedDuringSearchRef.current = false;
     manualZoomRef.current = false;
     setLoadingDoc(true);
     setLoadError(null);
@@ -104,7 +100,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     setActiveMatchIdx(0);
     setHighlightBoxes([]);
     setSearchProgress(null);
-    pageTextCacheRef.current.clear();
+    pdfIndexRef.current = null;
 
     let loadingTask: import('pdfjs-dist').PDFDocumentLoadingTask | null = null;
     (async () => {
@@ -129,6 +125,8 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
           return;
         }
         pdfDocRef.current = doc;
+        const index = getOrCreatePdfIndex(url, doc.numPages);
+        pdfIndexRef.current = index;
         if (!manualZoomRef.current && bodyRef.current) {
           const baseViewport = firstPage.getViewport({ scale: 1 });
           const availW = Math.max(240, bodyRef.current.clientWidth - 36);
@@ -136,6 +134,18 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
           setScale(fitScale);
         }
         setNumPages(doc.numPages);
+
+        // Pre-index all pages concurrently in the background so searches hit memory immediately
+        const extractPageFromDoc = async (pageNumber: number): Promise<PageTextEntry> => {
+          const page = await doc.getPage(pageNumber);
+          const content = await page.getTextContent();
+          return buildPageTextEntry(pageNumber, content.items);
+        };
+        void ensureAllPagesIndexed(index, extractPageFromDoc, {
+          concurrency: 6,
+          shouldStop: () => cancelled || pdfDocRef.current !== doc,
+          yieldBetweenBatches: true
+        });
       } catch (err) {
         if (!cancelled) {
           setLoadError(
@@ -149,6 +159,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
 
     return () => {
       cancelled = true;
+      searchSeqRef.current += 1;
       renderTaskRef.current?.cancel();
       pdfDocRef.current = null;
       if (loadingTask) {
@@ -157,43 +168,20 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     };
   }, [isOpen, url]);
 
-  const readPageText = useCallback(async (pageNumber: number): Promise<PageTextEntry> => {
-    const cached = pageTextCacheRef.current.get(pageNumber);
-    if (cached) return cached;
-
+  const extractPage = useCallback(async (pageNumber: number): Promise<PageTextEntry> => {
     const doc = pdfDocRef.current;
-    if (!doc) return { pageNumber, items: [], itemRanges: [], combined: '' };
-
+    if (!doc) return buildPageTextEntry(pageNumber, []);
     const page = await doc.getPage(pageNumber);
     const content = await page.getTextContent();
-    const items: TextItemRecord[] = [];
-    const itemRanges: Array<{ start: number; end: number }> = [];
-    const parts: string[] = [];
-    let cursor = 0;
-
-    for (const raw of content.items) {
-      if ('str' in raw) {
-        const cleaned = raw.str.trim().replace(/\s+/g, ' ');
-        if (!cleaned) continue;
-        items.push({
-          str: raw.str,
-          transform: raw.transform,
-          width: raw.width,
-          height: raw.height
-        });
-        if (parts.length > 0) cursor += 1; // space separator
-        const start = cursor;
-        const end = start + cleaned.length;
-        itemRanges.push({ start, end });
-        parts.push(cleaned);
-        cursor = end;
-      }
-    }
-    const combined = parts.join(' ');
-    const entry = { pageNumber, items, itemRanges, combined };
-    pageTextCacheRef.current.set(pageNumber, entry);
-    return entry;
+    return buildPageTextEntry(pageNumber, content.items);
   }, []);
+
+  const readPageText = useCallback(async (pageNumber: number): Promise<PageTextEntry> => {
+    const index = pdfIndexRef.current;
+    if (!index) return buildPageTextEntry(pageNumber, []);
+    const entry = await indexPage(index, pageNumber, extractPage);
+    return entry ?? buildPageTextEntry(pageNumber, []);
+  }, [extractPage]);
 
   // Render active page + search highlight boxes
   useEffect(() => {
@@ -268,10 +256,18 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
           );
           const [vx1, vy1] = viewport.convertToViewportPoint(x0, y0 + itemH);
           const [vx2, vy2] = viewport.convertToViewportPoint(x0 + item.width, y0);
-          const left = Math.min(vx1, vx2);
-          const top = Math.min(vy1, vy2);
-          const w = Math.max(8, Math.abs(vx2 - vx1));
-          const h = Math.max(10, Math.abs(vy2 - vy1));
+          const rawLeft = Math.min(vx1, vx2);
+          const rawTop = Math.min(vy1, vy2);
+          const rawW = Math.max(8, Math.abs(vx2 - vx1));
+          const rawH = Math.max(10, Math.abs(vy2 - vy1));
+          // Expand outward around the matched text so the frame/border never clips or overlaps product codes
+          const padX = Math.max(7, Math.round(rawH * 0.45));
+          const padTop = Math.max(5, Math.round(rawH * 0.32));
+          const padBottom = Math.max(6, Math.round(rawH * 0.42));
+          const left = Math.max(0, rawLeft - padX);
+          const top = Math.max(0, rawTop - padTop);
+          const w = Math.min(viewport.width - left, rawW + padX * 2);
+          const h = Math.min(viewport.height - top, rawH + padTop + padBottom);
           return {
             leftPct: (left / viewport.width) * 100,
             topPct: (top / viewport.height) * 100,
@@ -324,10 +320,11 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
   const runSearch = async (event?: React.FormEvent) => {
     if (event) event.preventDefault();
     const doc = pdfDocRef.current;
+    const index = pdfIndexRef.current;
     const raw = queryInput.trim();
     const needle = raw.toLowerCase().replace(/\s+/g, ' ');
 
-    if (!doc || !needle) {
+    if (!doc || !index || !needle) {
       setActiveQuery('');
       setMatches([]);
       setActiveMatchIdx(0);
@@ -341,48 +338,65 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
       return;
     }
 
-    setSearching(true);
+    const seq = ++searchSeqRef.current;
+    navigatedDuringSearchRef.current = false;
     setActiveQuery(raw);
-    setMatches([]);
-    setActiveMatchIdx(0);
-    setSearchProgress({ done: 0, total: doc.numPages });
 
-    const found: SearchMatch[] = [];
-    try {
-      for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
-        const entry = await readPageText(pageNumber);
-        const normalizedPage = entry.combined.toLowerCase();
-        let pos = 0;
-        while ((pos = normalizedPage.indexOf(needle, pos)) !== -1) {
-          const matchEnd = pos + needle.length;
-          const itemIndices: number[] = [];
-          entry.itemRanges.forEach((range, idx) => {
-            if (range.end > pos && range.start < matchEnd) {
-              itemIndices.push(idx);
-            }
-          });
-          if (itemIndices.length > 0) {
-            found.push({ pageNumber, itemIndices });
-          }
-          pos = matchEnd;
-        }
-        if (pageNumber % 4 === 0 || pageNumber === doc.numPages) {
-          setSearchProgress({ done: pageNumber, total: doc.numPages });
-        }
-      }
-
+    // Fast path: index already populated in background or cached from earlier open
+    if (index.complete) {
+      const found = queryPdfIndex(index, raw);
       setMatches(found);
       setActiveMatchIdx(0);
       if (found.length > 0) {
         setCurrentPage(found[0].pageNumber);
       }
+      return;
+    }
+
+    setSearching(true);
+    setMatches([]);
+    setActiveMatchIdx(0);
+    setSearchProgress({ done: index.pages.size, total: doc.numPages });
+
+    try {
+      await ensureAllPagesIndexed(index, extractPage, {
+        concurrency: 6,
+        shouldStop: () => searchSeqRef.current !== seq,
+        onProgress: (done, total) => {
+          if (searchSeqRef.current === seq) {
+            setSearchProgress({ done, total });
+          }
+        }
+      });
+
+      if (searchSeqRef.current !== seq) return;
+      const found = queryPdfIndex(index, raw);
+      setMatches(found);
+      setActiveMatchIdx(0);
+      if (found.length > 0 && !navigatedDuringSearchRef.current) {
+        setCurrentPage(found[0].pageNumber);
+      }
     } finally {
-      setSearching(false);
-      setSearchProgress(null);
+      if (searchSeqRef.current === seq) {
+        setSearching(false);
+        setSearchProgress(null);
+      }
+    }
+  };
+
+  const goToManualPage = (target: number | ((prev: number) => number)) => {
+    navigatedDuringSearchRef.current = true;
+    setCurrentPage(target);
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
     }
   };
 
   const clearSearch = () => {
+    searchSeqRef.current += 1;
+    navigatedDuringSearchRef.current = false;
+    setSearching(false);
+    setSearchProgress(null);
     setQueryInput('');
     setActiveQuery('');
     setMatches([]);
@@ -392,17 +406,46 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
 
   const jumpMatch = (delta: number) => {
     if (matches.length === 0) return;
-    const next = (activeMatchIdx + delta + matches.length) % matches.length;
+    let next: number;
+    if (matches[activeMatchIdx]?.pageNumber !== currentPage) {
+      if (delta >= 0) {
+        const idx = matches.findIndex(m => m.pageNumber >= currentPage);
+        next = idx !== -1 ? idx : 0;
+      } else {
+        let idx = -1;
+        for (let i = matches.length - 1; i >= 0; i -= 1) {
+          if (matches[i].pageNumber <= currentPage) {
+            idx = i;
+            break;
+          }
+        }
+        next = idx !== -1 ? idx : matches.length - 1;
+      }
+    } else {
+      next = (activeMatchIdx + delta + matches.length) % matches.length;
+    }
     setActiveMatchIdx(next);
     setCurrentPage(matches[next].pageNumber);
   };
 
   const firstActiveBoxIdx = highlightBoxes.findIndex(box => box.isActive);
 
-  const downloadUrl = useMemo(() => {
+  const safeHref = useMemo(() => {
     if (!url) return '';
+    const trimmed = url.trim();
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
     try {
-      const parsed = new URL(url, 'https://care4associates.com');
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.toString() : '#';
+    } catch {
+      return '#';
+    }
+  }, [url]);
+
+  const downloadUrl = useMemo(() => {
+    if (!safeHref || safeHref === '#') return '#';
+    try {
+      const parsed = new URL(safeHref, 'https://care4associates.com');
       if (parsed.pathname.includes('/storage/v1/object/public/') && !parsed.searchParams.has('download')) {
         const filename = parsed.pathname.split('/').pop() || 'catalogue.pdf';
         parsed.searchParams.set('download', filename);
@@ -411,8 +454,8 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
     } catch {
       // Fallback to original url for relative/non-standard paths
     }
-    return url;
-  }, [url]);
+    return safeHref;
+  }, [safeHref]);
 
   if (!isOpen || !url) return null;
 
@@ -507,7 +550,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
 
           <div className="cv-header-actions">
             <a
-              href={url}
+              href={safeHref}
               target="_blank"
               rel="noopener noreferrer"
               className="cv-action-btn"
@@ -545,7 +588,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
           ) : loadError ? (
             <div className="cv-state cv-state-error">
               <p>{loadError}</p>
-              <a href={url} target="_blank" rel="noopener noreferrer" className="cv-search-btn">
+              <a href={safeHref} target="_blank" rel="noopener noreferrer" className="cv-search-btn">
                 <ExternalLink size={15} aria-hidden="true" />
                 <span>Open PDF directly</span>
               </a>
@@ -583,7 +626,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
             <button
               type="button"
               disabled={currentPage <= 1 || loadingDoc}
-              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              onClick={() => goToManualPage(p => Math.max(1, p - 1))}
               aria-label="Previous page"
             >
               <ChevronLeft size={16} aria-hidden="true" />
@@ -595,7 +638,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
                 e.preventDefault();
                 const parsed = Number.parseInt(pageInput, 10);
                 if (!Number.isNaN(parsed) && parsed >= 1 && parsed <= numPages) {
-                  setCurrentPage(parsed);
+                  goToManualPage(parsed);
                 } else {
                   setPageInput(String(currentPage));
                 }
@@ -613,7 +656,7 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
             <button
               type="button"
               disabled={currentPage >= numPages || loadingDoc}
-              onClick={() => setCurrentPage(p => Math.min(numPages, p + 1))}
+              onClick={() => goToManualPage(p => Math.min(numPages, p + 1))}
               aria-label="Next page"
             >
               <span>Next</span>
@@ -981,14 +1024,16 @@ export const CatalogueViewerModal: React.FC<CatalogueViewerModalProps> = ({
         }
         .cv-highlight-box {
           position: absolute;
-          background: rgba(250, 204, 21, 0.28);
-          border: 1px solid rgba(217, 119, 6, 0.55);
-          border-radius: 2px;
+          box-sizing: border-box;
+          background: rgba(250, 204, 21, 0.14);
+          border: 1.5px solid rgba(217, 119, 6, 0.65);
+          border-radius: 5px;
         }
         .cv-highlight-box.is-active {
-          background: rgba(245, 158, 11, 0.44);
-          border: 2px solid #02348d;
-          box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.22);
+          background: rgba(245, 158, 11, 0.16);
+          border: 2.5px solid #02348d;
+          border-radius: 6px;
+          box-shadow: 0 0 0 3px rgba(2, 52, 141, 0.2);
         }
         .cv-rendering-badge {
           position: absolute;

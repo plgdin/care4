@@ -15,6 +15,8 @@ const FOCUSABLE_SELECTOR = [
  */
 export function useAccessibleModal(isOpen: boolean, onClose: () => void) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -37,7 +39,7 @@ export function useAccessibleModal(isOpen: boolean, onClose: () => void) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (!e.defaultPrevented) {
-          onClose();
+          onCloseRef.current();
         }
         return;
       }
@@ -74,7 +76,7 @@ export function useAccessibleModal(isOpen: boolean, onClose: () => void) {
         previousFocus.focus();
       }
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return dialogRef;
 }

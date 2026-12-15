@@ -84,7 +84,7 @@ export function MediaView({ notify }: MediaViewProps) {
       notify({
         tone: 'success',
         title: `${totalUploaded} file${totalUploaded === 1 ? '' : 's'} uploaded`,
-        message: 'Stored in the care4-media Supabase Storage bucket (images converted to high-quality WebP).'
+        message: 'Stored in the care4-media Supabase Storage bucket (images converted to WebP and PDFs compressed automatically).'
       });
       await load();
       setSource(uploadedPdfs > 0 && uploadedImages === 0 ? 'brochures' : 'uploads');
