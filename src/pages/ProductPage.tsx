@@ -25,6 +25,7 @@ import {
 import {
   CATALOG_PRODUCTS,
   CATEGORY_FILTERS,
+  PRODUCT_SPECS_MAP,
   SECTION_INTROS,
   ProductCatalogCard,
   brandColor,
@@ -32,6 +33,15 @@ import {
   productCopyFor
 } from '../data/siteData';
 import '../styles/product-page.css';
+import { NorthStarBullet } from '../components/NorthStarBullet';
+import { buildProductSearchEntry, scoreProductMatch } from '../utils/productSearch';
+
+const PRODUCT_SEARCH_INDEX = new Map(
+  CATALOG_PRODUCTS.map(product => [
+    product.id,
+    buildProductSearchEntry(product, PRODUCT_SPECS_MAP[product.id], productCopyFor(product.id))
+  ])
+);
 
 const ProductDetailModal = lazy(() =>
   import('../components/ProductDetailModal').then(m => ({ default: m.ProductDetailModal }))
@@ -529,41 +539,33 @@ export const ProductPage: React.FC<ProductPageProps> = ({
     return Array.from(new Set(brands)).sort((a, b) => a.localeCompare(b));
   }, [activeCategory]);
 
-  // Filter by classification, brand pill & search, then group brands A→Z
+  // Filter by classification, brand pill & search, then group brands A→Z (relevance first when searching)
   const filteredProducts = useMemo(() => {
+    const hasQuery = Boolean(searchQuery.trim());
     return CATALOG_PRODUCTS
-      .filter(product => {
-        // 1. Category classification match
-        if (activeCategory !== 'All') {
-          if (product.category !== activeCategory) return false;
-        }
+      .map(product => {
+        if (activeCategory !== 'All' && product.category !== activeCategory) return null;
+        if (selectedBrand && !product.brands.includes(selectedBrand)) return null;
 
-        // 2. Brand pill match
-        if (selectedBrand && !product.brands.includes(selectedBrand)) {
-          return false;
-        }
-
-        // 3. Search query match
-        if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase().trim();
-          const matchTitle = product.title.toLowerCase().includes(q);
-          const matchSubtitle = product.subtitle.toLowerCase().includes(q);
-          const matchDetails = product.details.toLowerCase().includes(q);
-          const matchCategory = product.category.toLowerCase().includes(q);
-          const matchBrands = product.brands.some(b => b.toLowerCase().includes(q));
-          if (!matchTitle && !matchSubtitle && !matchDetails && !matchCategory && !matchBrands) {
-            return false;
-          }
-        }
-
-        return true;
+        const score = hasQuery
+          ? scoreProductMatch(
+              PRODUCT_SEARCH_INDEX.get(product.id) ??
+                buildProductSearchEntry(product, PRODUCT_SPECS_MAP[product.id], productCopyFor(product.id)),
+              searchQuery
+            )
+          : 1;
+        if (score <= 0) return null;
+        return { product, score };
       })
+      .filter((entry): entry is { product: ProductCatalogCard; score: number } => entry !== null)
       .sort((a, b) => {
-        const aName = a.brands[0] ?? a.title;
-        const bName = b.brands[0] ?? b.title;
+        if (hasQuery && b.score !== a.score) return b.score - a.score;
+        const aName = a.product.brands[0] ?? a.product.title;
+        const bName = b.product.brands[0] ?? b.product.title;
         const byName = aName.localeCompare(bName);
-        return byName !== 0 ? byName : a.title.localeCompare(b.title);
-      });
+        return byName !== 0 ? byName : a.product.title.localeCompare(b.product.title);
+      })
+      .map(entry => entry.product);
   }, [activeCategory, selectedBrand, searchQuery]);
 
   // One card per brand.
@@ -736,7 +738,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
       <main id="main-content" className="lookbook-content-layout">
         {SECTION_INTROS[activeCategory] && (
           <div className="category-intro">
-            <p className="category-intro-tagline">{SECTION_INTROS[activeCategory].tagline}</p>
+            <p className="category-intro-tagline">
+              <NorthStarBullet size={20} className="category-tagline-star" />
+              <span>{SECTION_INTROS[activeCategory].tagline}</span>
+            </p>
             <p className="category-intro-copy">{SECTION_INTROS[activeCategory].writeup}</p>
           </div>
         )}
@@ -868,7 +873,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                       <p className="lb-card-product-name">
                         {product.title}
                         {product.subtitle && (
-                          <span className="lb-card-product-sub">{product.subtitle}</span>
+                          <span className="lb-card-product-sub">
+                            <NorthStarBullet size={13} className="lb-tagline-star" />
+                            <span>{product.subtitle}</span>
+                          </span>
                         )}
                       </p>
                     </>
@@ -878,7 +886,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({
                         {product.title}
                       </h3>
                       <p className="lb-card-desc">
-                        {product.subtitle || productCopyFor(product.id)?.tagline || product.details}
+                        <NorthStarBullet size={13} className="lb-tagline-star" />
+                        <span className="lb-card-desc-text">
+                          {product.subtitle || productCopyFor(product.id)?.tagline || product.details}
+                        </span>
                       </p>
                     </>
                   )}

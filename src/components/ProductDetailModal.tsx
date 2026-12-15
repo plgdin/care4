@@ -18,6 +18,7 @@ import {
 } from '../data/siteData';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 import { OriginButton } from './ui/origin-button';
+import { NorthStarBullet } from './NorthStarBullet';
 
 const CatalogueViewerModal = lazy(() =>
   import('./CatalogueViewerModal').then(m => ({ default: m.CatalogueViewerModal }))
@@ -163,7 +164,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="pdm-right-col">
             <h2 id="pdm-modal-title" className="pdm-title">{product.title}</h2>
             {(copyDetail?.tagline || specSheet.tagline) && (
-              <p className="pdm-tagline">{copyDetail?.tagline || specSheet.tagline}</p>
+              <p className="pdm-tagline">
+                <NorthStarBullet size={14} className="pdm-tagline-star" />
+                <span>{copyDetail?.tagline || specSheet.tagline}</span>
+              </p>
             )}
 
             {/* Brand Pills — red across all branded categories */}
@@ -662,10 +666,17 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         }
 
         .pdm-tagline {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
           font-size: 16px;
           color: #64748b;
           line-height: 1.5;
           margin: 0 0 16px 0;
+        }
+
+        .pdm-tagline-star {
+          margin-top: 5px;
         }
 
         /* Brand Pills */
